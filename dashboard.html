@@ -29,7 +29,7 @@
             --border-color: #fdba74;      /* Soft Orange Hairline Border */
             --partial-amber: #f59e0b;     /* Warm Amber Highlight */
         }
-        
+
         html { font-size: 13.5px; }
         @media (min-width: 640px)  { html { font-size: 15px; } }
         @media (min-width: 1024px) { html { font-size: 16px; } }
@@ -1363,8 +1363,22 @@ Thank you!`
             await loadStudentsFromFirebase();
         }
 
+        function setProtectedShellVisible(visible) {
+            const shell = document.getElementById("protectedPageShell");
+            if (shell) {
+                shell.style.display = visible ? "block" : "none";
+            }
+        }
+
         // Expose functions for HTML onclick handlers
-        window.logoutAdmin = logoutAdminUser;
+        window.logoutAdmin = async function () {
+            setProtectedShellVisible(false);
+            try {
+                await logoutAdminUser();
+            } finally {
+                window.location.replace("login.html");
+            }
+        };
         window.openSeatMapModal = openSeatMapModal;
         window.closeSeatMapModal = closeSeatMapModal;
         window.inspectSeat = inspectSeat;
@@ -1394,19 +1408,19 @@ Thank you!`
             if (event.target === document.getElementById('studentDetailModal')) closeStudentModal();
         };
 
-        // Start Auth Guard -> Load Firestore data once verified
         // Start Auth Guard -> Show page & load Firestore data once verified
+        setProtectedShellVisible(false);
         protectAdminPage(() => {
-            const shell = document.getElementById("protectedPageShell");
-            if (shell) shell.style.display = "block";
+            setProtectedShellVisible(true);
             loadStudentsFromFirebase();
         });
 
         // Agar logout ke baad browser Back se cached page dikhaye toh auth dobara check karo
         window.addEventListener("pageshow", () => {
+            setProtectedShellVisible(false);
             protectAdminPage(() => {
-                const shell = document.getElementById("protectedPageShell");
-                if (shell) shell.style.display = "block";
+                setProtectedShellVisible(true);
+                loadStudentsFromFirebase();
             });
         });
     </script>
