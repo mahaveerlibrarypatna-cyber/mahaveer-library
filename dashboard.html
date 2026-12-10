@@ -107,6 +107,9 @@
         .modal-animate {
             animation: modalPop 0.2s cubic-bezier(0.16, 1, 0.3, 1);
         }
+        #protectedPageShell {
+            display: none;
+        }
     </style>
 
     <!-- Tailwind Config Mapped to CSS Variables -->
@@ -134,7 +137,9 @@
 </head>
 <body class="min-h-[100dvh] flex flex-col justify-between antialiased selection:bg-themeAccent selection:text-themeWhite">
 
+    
     <!-- ==================== 1. SLEEK OWNER HEADER (LOGOUT ONLY) ==================== -->
+    <div id="protectedPageShell">
     <header class="sticky top-0 z-40 w-full bg-themeWhite/95 backdrop-blur-md border-b border-themeBorder">
         <div class="app-container px-3 sm:px-6 lg:px-10 h-13 sm:h-15 py-2 flex justify-between items-center gap-2">
             
@@ -309,6 +314,7 @@
             <p>&copy; 2026 Rajendra Nagar, Patna</p>
         </div>
     </footer>
+    </div>
 
     <!-- ==================== 6. POPUP MODAL 1: 181-SEAT FLOOR MAP & INSPECTOR ==================== -->
     <div id="seatMapModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-slate-900/70 backdrop-blur-xs p-0 sm:p-4 lg:p-6">
@@ -1389,8 +1395,19 @@ Thank you!`
         };
 
         // Start Auth Guard -> Load Firestore data once verified
+        // Start Auth Guard -> Show page & load Firestore data once verified
         protectAdminPage(() => {
+            const shell = document.getElementById("protectedPageShell");
+            if (shell) shell.style.display = "block";
             loadStudentsFromFirebase();
+        });
+
+        // Agar logout ke baad browser Back se cached page dikhaye toh auth dobara check karo
+        window.addEventListener("pageshow", () => {
+            protectAdminPage(() => {
+                const shell = document.getElementById("protectedPageShell");
+                if (shell) shell.style.display = "block";
+            });
         });
     </script>
 
