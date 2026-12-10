@@ -286,6 +286,12 @@
                 card.classList.add("shake-error");
             }
         });
+
+        // Logout ke baad Back button dabane par bhi login page par hi roke rakhega
+  history.pushState(null, null, location.href);
+  window.onpopstate = function () {
+      history.go(1);
+  };
     </script>
 
 </body>
