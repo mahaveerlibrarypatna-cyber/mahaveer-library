@@ -1378,12 +1378,23 @@ Thank you!`
         }
 
         // Expose functions for HTML onclick handlers
+       function lockBackToIndexAfterLogout() {
+            sessionStorage.setItem("mahaveerLoggedOut", "1");
+            history.pushState({ loggedOut: true }, "", window.location.href);
+            window.addEventListener("popstate", () => {
+                if (sessionStorage.getItem("mahaveerLoggedOut") === "1") {
+                    window.location.replace("index.html");
+                }
+            });
+        }
+
         window.logoutAdmin = async function () {
             setProtectedShellVisible(false);
             try {
                 await logoutAdminUser();
             } finally {
-                window.location.replace("admin.html");
+                lockBackToIndexAfterLogout();
+                window.location.replace("index.html");
             }
         };
         window.openSeatMapModal = openSeatMapModal;
