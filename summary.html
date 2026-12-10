@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fee & Student Summary | Mahaveer Library</title>
+
+    <!-- Tailwind CSS Framework -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- MASTER COLOR VARIABLES -->
+    <style>
+        :root {
+            --bg-white: #fffdf9;          /* Warm Ivory-White Surface */
+            --bg-subtle: #fff1e6;         /* Soft Warm Orange Background */
+            --primary-blue: #7c2d12;      /* Deep Rich Burnt Orange (Main Dark) */
+            --blue-hover: #9a3412;        /* Elevated Deep Orange Hover */
+            --accent-blue: #ea580c;       /* Vibrant Warm Orange Accent */
+            --accent-hover: #c2410c;      /* Rich Darker Orange Hover */
+            --light-blue: #fed7aa;        /* Soft Peach-Orange Tint */
+            --text-main: #1c1917;         /* Warm Dark Charcoal Text */
+            --text-muted: #57534e;        /* Warm Slate-Gray Muted Text */
+            --border-color: #fdba74;      /* Soft Orange Hairline Border */
+            --partial-amber: #f59e0b;     /* Warm Amber Highlight */
+        }
+
+        html { font-size: 13.5px; }
+        @media (min-width: 640px)  { html { font-size: 15px; } }
+        @media (min-width: 1024px) { html { font-size: 16px; } }
+
+        html, body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-subtle);
+            color: var(--text-main);
+            -webkit-tap-highlight-color: transparent;
+            overflow-x: hidden;
+            width: 100%;
+        }
+
+        .app-container {
+            width: 100%;
+            margin-left: auto;
+            margin-right: auto;
+            max-width: 1280px;
+        }
+
+        h1, h2, h3, h4, .font-heading {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        @keyframes pulseRed {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.45; }
+        }
+        .overdue-blink {
+            animation: pulseRed 1.4s infinite ease-in-out;
+        }
+
+        #protectedPageShell {
+            display: none;
+        }
+    </style>
+
+    <!-- Tailwind Config Mapped to CSS Variables -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        themeWhite: 'var(--bg-white)',
+                        themeSubtle: 'var(--bg-subtle)',
+                        themeBlue: 'var(--primary-blue)',
+                        themeBlueHover: 'var(--blue-hover)',
+                        themeAccent: 'var(--accent-blue)',
+                        themeAccentHover: 'var(--accent-hover)',
+                        themeLightBlue: 'var(--light-blue)',
+                        themeText: 'var(--text-main)',
+                        themeMuted: 'var(--text-muted)',
+                        themeBorder: 'var(--border-color)',
+                        themeAmber: 'var(--partial-amber)',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="min-h-[100dvh] flex flex-col justify-between antialiased selection:bg-themeAccent selection:text-themeWhite">
+
+    <div id="protectedPageShell">
+        <!-- HEADER -->
+        <header class="sticky top-0 z-40 w-full bg-themeWhite/95 backdrop-blur-md border-b border-themeBorder">
+            <div class="app-container px-3 sm:px-6 lg:px-10 py-2.5 flex justify-between items-center gap-2">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <a href="dashboard.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-themeSubtle border border-themeBorder text-themeBlue text-xs font-bold hover:bg-themeBlue hover:text-themeWhite transition shrink-0">
+                        <i class="fa-solid fa-arrow-left"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <div class="leading-tight min-w-0">
+                        <span class="font-heading text-sm sm:text-lg font-extrabold text-themeBlue block truncate">
+                            Library <span class="text-themeAccent">Summary</span>
+                        </span>
+                        <p class="text-[9px] font-semibold text-themeMuted tracking-widest uppercase truncate">Live Counts & Fee Collection</p>
+                    </div>
+                </div>
+
+                <button type="button" id="refreshSummaryBtn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-themeAccent text-themeWhite text-xs font-bold hover:bg-themeAccentHover transition cursor-pointer shrink-0">
+                    <i class="fa-solid fa-rotate-right"></i>
+                    <span class="hidden sm:inline">Refresh</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- MAIN CONTENT -->
+        <main class="flex-1 app-container px-3 sm:px-6 lg:px-10 py-4 sm:py-6 space-y-5">
+
+            <!-- Top Banner -->
+            <div class="bg-themeBlue text-themeWhite rounded-2xl p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                <div>
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-orange-200">Mahaveer Library • Live Firestore Analytics</span>
+                    <h1 class="font-heading text-lg sm:text-2xl font-extrabold mt-0.5">Student & Dues Overview</h1>
+                </div>
+                <span id="lastUpdatedBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-white/10 text-[11px] font-semibold text-orange-100 self-start sm:self-auto">
+                    <i class="fa-solid fa-circle-dot text-emerald-400 text-[9px]"></i> Syncing live data...
+                </span>
+            </div>
+
+            <!-- SECTION 1: STUDENT COUNTS (1 to 4) -->
+            <section class="space-y-2.5">
+                <h2 class="font-heading text-xs sm:text-sm font-extrabold uppercase tracking-wider text-themeBlue px-0.5">
+                    1. Student Counts
+                </h2>
+
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+                    <!-- 1. Total Students -->
+                    <div class="bg-themeWhite rounded-2xl border border-themeBorder p-4 shadow-xs">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-themeMuted">Total Students</span>
+                            <span class="w-8 h-8 rounded-xl bg-themeSubtle text-themeBlue flex items-center justify-center text-sm">
+                                <i class="fa-solid fa-users"></i>
+                            </span>
+                        </div>
+                        <p id="statTotalStudents" class="font-heading text-2xl sm:text-3xl font-extrabold text-themeBlue mt-2.5">0</p>
+                        <p class="text-[11px] text-themeMuted mt-1">All registered records</p>
+                    </div>
+
+                    <!-- 2. Active Students -->
+                    <div class="bg-themeWhite rounded-2xl border border-emerald-200 p-4 shadow-xs relative overflow-hidden">
+                        <div class="absolute top-0 inset-x-0 h-1 bg-emerald-500"></div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-700">Active Students</span>
+                            <span class="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-sm">
+                                <i class="fa-solid fa-user-check"></i>
+                            </span>
+                        </div>
+                        <p id="statActiveStudents" class="font-heading text-2xl sm:text-3xl font-extrabold text-emerald-700 mt-2.5">0</p>
+                        <p class="text-[11px] text-themeMuted mt-1">Paid & valid membership</p>
+                    </div>
+
+                    <!-- 3. Overdue Count -->
+                    <div class="bg-themeWhite rounded-2xl border border-red-200 p-4 shadow-xs relative overflow-hidden">
+                        <div class="absolute top-0 inset-x-0 h-1 bg-red-600"></div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-red-600">Overdue Students</span>
+                            <span class="w-8 h-8 rounded-xl bg-red-50 text-red-600 flex items-center justify-center text-sm overdue-blink">
+                                <i class="fa-solid fa-clock-rotate-left"></i>
+                            </span>
+                        </div>
+                        <p id="statOverdueCount" class="font-heading text-2xl sm:text-3xl font-extrabold text-red-600 mt-2.5 overdue-blink">0</p>
+                        <p class="text-[11px] text-themeMuted mt-1">Validity date crossed</p>
+                    </div>
+
+                    <!-- 4. Pending Dues Count -->
+                    <div class="bg-themeWhite rounded-2xl border border-orange-300 p-4 shadow-xs relative overflow-hidden">
+                        <div class="absolute top-0 inset-x-0 h-1 bg-orange-500"></div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-orange-700">Pending Dues</span>
+                            <span class="w-8 h-8 rounded-xl bg-orange-50 text-orange-600 flex items-center justify-center text-sm">
+                                <i class="fa-solid fa-hourglass-half"></i>
+                            </span>
+                        </div>
+                        <p id="statPendingDuesCount" class="font-heading text-2xl sm:text-3xl font-extrabold text-orange-600 mt-2.5">0</p>
+                        <p class="text-[11px] text-themeMuted mt-1">Half / partial balance left</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 2: MONEY & DUES TO COLLECT (5 to 7) -->
+            <section class="space-y-2.5">
+                <h2 class="font-heading text-xs sm:text-sm font-extrabold uppercase tracking-wider text-themeBlue px-0.5">
+                    2. Total Money & Pending Collection
+                </h2>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 sm:gap-4">
+                    <!-- 5. Total Money Across All Students -->
+                    <div class="bg-themeWhite rounded-2xl border-2 border-themeBorder p-4 sm:p-5 shadow-xs">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-themeBlue">Total Money (All Students)</span>
+                            <span class="w-9 h-9 rounded-xl bg-themeLightBlue/70 text-themeBlue flex items-center justify-center text-base">
+                                <i class="fa-solid fa-sack-dollar"></i>
+                            </span>
+                        </div>
+                        <p id="statTotalMoneyAll" class="font-heading text-2xl sm:text-3xl font-extrabold text-themeBlue mt-3">₹0</p>
+                        <div class="mt-2.5 pt-2.5 border-t border-themeBorder flex items-center justify-between text-[11px] text-themeMuted">
+                            <span>Collected so far:</span>
+                            <strong id="statCollectedMoney" class="text-emerald-700">₹0</strong>
+                        </div>
+                    </div>
+
+                    <!-- 6. Overdue Amount To Collect -->
+                    <div class="bg-themeWhite rounded-2xl border-2 border-red-300 p-4 sm:p-5 shadow-xs">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-red-600">Overdue Amount To Collect</span>
+                            <span class="w-9 h-9 rounded-xl bg-red-50 text-red-600 flex items-center justify-center text-base overdue-blink">
+                                <i class="fa-solid fa-circle-exclamation"></i>
+                            </span>
+                        </div>
+                        <p id="statOverdueAmount" class="font-heading text-2xl sm:text-3xl font-extrabold text-red-600 mt-3 overdue-blink">₹0</p>
+                        <p class="text-[11px] text-themeMuted mt-2.5 pt-2.5 border-t border-red-100">
+                            Amount to recover from overdue students
+                        </p>
+                    </div>
+
+                    <!-- 7. Half Payment / Pending Dues Amount To Collect -->
+                    <div class="bg-themeWhite rounded-2xl border-2 border-orange-300 p-4 sm:p-5 shadow-xs">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-orange-700">Half / Pending Dues To Collect</span>
+                            <span class="w-9 h-9 rounded-xl bg-orange-50 text-orange-600 flex items-center justify-center text-base">
+                                <i class="fa-solid fa-coins"></i>
+                            </span>
+                        </div>
+                        <p id="statHalfPendingAmount" class="font-heading text-2xl sm:text-3xl font-extrabold text-orange-600 mt-3">₹0</p>
+                        <p class="text-[11px] text-themeMuted mt-2.5 pt-2.5 border-t border-orange-100">
+                            Pending half/partial balances to collect
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- FOOTER -->
+        <footer class="bg-themeBlue text-themeWhite border-t-2 border-themeAccent py-3 mt-6 w-full">
+            <div class="app-container px-4 sm:px-6 lg:px-10 flex flex-col sm:flex-row justify-between items-center gap-1 text-[11px] text-orange-100 text-center">
+                <p><strong class="text-themeWhite">Mahaveer Library</strong> • Summary View</p>
+                <p>&copy; 2026 Rajendra Nagar, Patna</p>
+            </div>
+        </footer>
+    </div>
+
+    <script type="module">
+        import {
+            db,
+            collection,
+            getDocs,
+            protectAdminPage
+        } from "./firebase-config.js";
+
+        function setProtectedShellVisible(visible) {
+            const shell = document.getElementById("protectedPageShell");
+            if (shell) shell.style.display = visible ? "block" : "none";
+        }
+
+        function formatINR(amount) {
+            const num = Number(amount) || 0;
+            return "₹" + num.toLocaleString("en-IN");
+        }
+
+        function computeEffectiveStatus(stu) {
+            if (stu.validTill) {
+                const today = new Date();
+                today.setHours(0, 0, 0, 0);
+                const exp = new Date(stu.validTill);
+                exp.setHours(0, 0, 0, 0);
+                if (exp < today) return "overdue";
+            }
+            if (Number(stu.dueAmount) > 0) return "dues";
+            return "paid";
+        }
+
+        async function loadAndRenderSummary() {
+            const badge = document.getElementById("lastUpdatedBadge");
+            if (badge) {
+                badge.innerHTML = `<i class="fa-solid fa-spinner fa-spin text-orange-200 text-[10px]"></i> Updating...`;
+            }
+
+            try {
+                const snap = await getDocs(collection(db, "students"));
+                const students = snap.docs.map(d => {
+                    const data = d.data();
+                    return {
+                        ...data,
+                        feeStatus: computeEffectiveStatus(data)
+                    };
+                });
+
+                const totalStudents = students.length;
+                const activeStudents = students.filter(s => s.feeStatus === "paid").length;
+                const overdueList = students.filter(s => s.feeStatus === "overdue");
+                const duesList = students.filter(s => s.feeStatus === "dues");
+
+                // 5. Total money across all students (sum of totalFee; fallback paidFee + dueAmount if totalFee missing)
+                const totalMoneyAll = students.reduce((sum, s) => {
+                    const paid = Number(s.paidFee) || 0;
+                    const due = Number(s.dueAmount) || 0;
+                    const total = (s.totalFee !== undefined && s.totalFee !== null && s.totalFee !== "")
+                        ? Number(s.totalFee) || 0
+                        : paid + due;
+                    return sum + total;
+                }, 0);
+
+                const collectedMoney = students.reduce((sum, s) => sum + (Number(s.paidFee) || 0), 0);
+
+                // 6. Overdue amount to collect
+                const overdueAmountToCollect = overdueList.reduce((sum, s) => {
+                    const due = Number(s.dueAmount) || 0;
+                    const total = Number(s.totalFee) || 0;
+                    const paid = Number(s.paidFee) || 0;
+                    const collectible = due > 0 ? due : Math.max(0, total - paid);
+                    return sum + collectible;
+                }, 0);
+
+                // 7. Half / pending dues amount to collect
+                const halfPendingAmountToCollect = duesList.reduce((sum, s) => {
+                    const due = Number(s.dueAmount) || 0;
+                    const total = Number(s.totalFee) || 0;
+                    const paid = Number(s.paidFee) || 0;
+                    const collectible = due > 0 ? due : Math.max(0, total - paid);
+                    return sum + collectible;
+                }, 0);
+
+                document.getElementById("statTotalStudents").innerText = totalStudents;
+                document.getElementById("statActiveStudents").innerText = activeStudents;
+                document.getElementById("statOverdueCount").innerText = overdueList.length;
+                document.getElementById("statPendingDuesCount").innerText = duesList.length;
+
+                document.getElementById("statTotalMoneyAll").innerText = formatINR(totalMoneyAll);
+                document.getElementById("statCollectedMoney").innerText = formatINR(collectedMoney);
+                document.getElementById("statOverdueAmount").innerText = formatINR(overdueAmountToCollect);
+                document.getElementById("statHalfPendingAmount").innerText = formatINR(halfPendingAmountToCollect);
+
+                if (badge) {
+                    const nowTime = new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" });
+                    badge.innerHTML = `<i class="fa-solid fa-circle-dot text-emerald-400 text-[9px]"></i> Live at ${nowTime}`;
+                }
+            } catch (err) {
+                console.error("Summary load error:", err);
+                if (badge) {
+                    badge.innerHTML = `<i class="fa-solid fa-triangle-exclamation text-red-300 text-[10px]"></i> Sync error`;
+                }
+            }
+        }
+
+        document.getElementById("refreshSummaryBtn")?.addEventListener("click", loadAndRenderSummary);
+
+        setProtectedShellVisible(false);
+        protectAdminPage(() => {
+            setProtectedShellVisible(true);
+            loadAndRenderSummary();
+        });
+
+        window.addEventListener("pageshow", () => {
+            setProtectedShellVisible(false);
+            protectAdminPage(() => {
+                setProtectedShellVisible(true);
+                loadAndRenderSummary();
+            });
+        });
+    </script>
+</body>
+</html>
