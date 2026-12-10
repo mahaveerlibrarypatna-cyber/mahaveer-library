@@ -7,8 +7,8 @@
     
     <!-- Tailwind CSS Framework -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#ea580c">
+    <link rel="manifest" href="manifest.json" />
+<meta name="theme-color" content="#ea580c" />
     
     <!-- Google Fonts: Plus Jakarta Sans & Inter -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
@@ -115,38 +115,22 @@
         }
     </script>
 </head>
-
 <body class="antialiased selection:bg-themeAccent selection:text-themeWhite">
-
-    <div id="topGetAppBar" class="w-full bg-themeBlue text-themeWhite border-b border-themeAccent/40 px-3 py-2 flex items-center justify-between gap-2 z-50">
-    <div class="flex items-center gap-2 min-w-0">
-        <span class="w-6 h-6 rounded-md bg-themeAccent text-themeWhite flex items-center justify-center text-xs shrink-0">
-            <i class="fa-solid fa-mobile-screen-button"></i>
-        </span>
-        <span class="text-xs font-semibold truncate">Mahaveer Library App</span>
-    </div>
-    <button type="button" id="getAppBtn" onclick="triggerGetApp()" class="px-3 py-1 rounded-lg bg-themeAccent hover:bg-themeAccentHover text-themeWhite text-xs font-extrabold transition cursor-pointer shrink-0">
-        Get App
+    <header class="w-full bg-themeWhite border-b border-themeBorder py-3 px-4 sm:px-6 flex items-center justify-between gap-3 sticky top-0 z-50">
+  <div class="flex items-center gap-2.5 min-w-0">
+    <a href="index.html" class="font-heading text-base sm:text-xl font-extrabold text-themeBlue truncate">
+      Mahaveer <span class="text-themeAccent">Library</span>
+    </a>
+    <button
+      type="button"
+      id="mahaveer-install-btn"
+      class="px-3 py-1.5 rounded-lg bg-themeSubtle hover:bg-themeLightBlue text-themeBlue border border-themeBorder text-xs font-extrabold flex items-center gap-1.5 cursor-pointer shrink-0"
+    >
+      <i class="fa-solid fa-circle-down text-themeAccent"></i>
+      <span>Get App</span>
     </button>
-</div>
-
-<!-- Agar browser automatic install box na dikhaye toh manual install guide -->
-<div id="installGuideModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 p-4">
-    <div class="bg-themeWhite border border-themeBorder rounded-2xl max-w-sm w-full p-5 space-y-3 shadow-xl">
-        <div class="flex items-center justify-between">
-            <h3 class="font-heading text-base font-extrabold text-themeBlue">Install Mahaveer Library App</h3>
-            <button type="button" onclick="closeInstallGuide()" class="text-themeMuted hover:text-themeText text-sm cursor-pointer">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-        </div>
-        <p class="text-xs text-themeMuted leading-relaxed">
-            Chrome / Edge mein menu (<i class="fa-solid fa-ellipsis-vertical"></i>) khol kar <strong>"Install app"</strong> ya <strong>"Add to Home screen"</strong> dabayein. iPhone (Safari) mein <strong>Share</strong> (<i class="fa-solid fa-arrow-up-from-bracket"></i>) → <strong>"Add to Home Screen"</strong> chunein.
-        </p>
-        <button type="button" onclick="closeInstallGuide()" class="w-full py-2 rounded-xl bg-themeAccent text-themeWhite text-xs font-bold cursor-pointer">
-            Samajh Gaya
-        </button>
-    </div>
-</div>
+  </div>
+</header>
 
     <!-- ==================== 1. TOP ANNOUNCEMENT STRIP ==================== -->
     <div class="bg-themeBlue text-themeWhite text-xs py-2 px-3 sm:px-6 lg:px-10 border-b border-white/10">
@@ -772,45 +756,36 @@
         });
 
 
-
         let deferredInstallPrompt = null;
+  const installBtn = document.getElementById("mahaveer-install-btn");
 
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("./sw.js").catch(() => {});
+      navigator.serviceWorker.register("sw.js").catch(() => {});
     });
   }
 
-  window.addEventListener("beforeinstallprompt", (e) => {
-    e.preventDefault();
-    deferredInstallPrompt = e;
+  window.addEventListener("beforeinstallprompt", (event) => {
+    event.preventDefault();
+    deferredInstallPrompt = event;
   });
 
-  async function triggerGetApp() {
-    if (deferredInstallPrompt) {
-      deferredInstallPrompt.prompt();
-      await deferredInstallPrompt.userChoice;
-      deferredInstallPrompt = null;
-    } else {
-      const modal = document.getElementById("installGuideModal");
-      if (modal) {
-        modal.classList.remove("hidden");
-        modal.classList.add("flex");
+  if (installBtn) {
+    installBtn.addEventListener("click", async () => {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+      } else {
+        alert("Open browser menu and tap 'Install app' or 'Add to Home Screen'.");
       }
-    }
-  }
-
-  function closeInstallGuide() {
-    const modal = document.getElementById("installGuideModal");
-    if (modal) {
-      modal.classList.add("hidden");
-      modal.classList.remove("flex");
-    }
+    });
   }
 
   window.addEventListener("appinstalled", () => {
-    const bar = document.getElementById("topGetAppBar");
-    if (bar) bar.style.display = "none";
+    if (installBtn) {
+      installBtn.style.display = "none";
+    }
   });
     </script>
 
