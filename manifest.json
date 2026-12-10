@@ -1,7 +1,7 @@
 {
   "name": "Mahaveer Library",
-  "short_name": "Mahaveer Lib",
-  "description": "Digital seat booking and library management portal for Mahaveer Library.",
+  "short_name": "Mahaveer Library",
+  "description": "Digital Seat Booking & Library Management Portal",
   "start_url": "/index.html",
   "scope": "/",
   "display": "standalone",
@@ -9,14 +9,16 @@
   "theme_color": "#ea580c",
   "icons": [
     {
-      "src": "https://i.postimg.cc/0y8X1v7P/library-icon-192.png",
+      "src": "favicon.png",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
-      "src": "https://i.postimg.cc/0y8X1v7P/library-icon-512.png",
+      "src": "favicon.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     }
   ]
 }

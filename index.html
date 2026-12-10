@@ -7,8 +7,9 @@
     
     <!-- Tailwind CSS Framework -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="manifest" href="manifest.json" />
-<meta name="theme-color" content="#ea580c" />
+    <link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="favicon.png">
+<meta name="theme-color" content="#ea580c">
     
     <!-- Google Fonts: Plus Jakarta Sans & Inter -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
@@ -756,28 +757,29 @@
         });
 
 
-        let deferredInstallPrompt = null;
-  const installBtn = document.getElementById("mahaveer-install-btn");
-
+       
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("sw.js").catch(() => {});
+      navigator.serviceWorker.register("./sw.js");
     });
   }
 
-  window.addEventListener("beforeinstallprompt", (event) => {
-    event.preventDefault();
-    deferredInstallPrompt = event;
+  let deferredPrompt;
+  const installBtn = document.getElementById("mahaveer-install-btn");
+
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
   });
 
   if (installBtn) {
     installBtn.addEventListener("click", async () => {
-      if (deferredInstallPrompt) {
-        deferredInstallPrompt.prompt();
-        await deferredInstallPrompt.userChoice;
-        deferredInstallPrompt = null;
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        const { outcome } = await deferredPrompt.userChoice;
+        deferredPrompt = null;
       } else {
-        alert("Open browser menu and tap 'Install app' or 'Add to Home Screen'.");
+        alert("App is already installed or open in Chrome to install.");
       }
     });
   }
@@ -787,6 +789,7 @@
       installBtn.style.display = "none";
     }
   });
+
     </script>
 
 </body>
