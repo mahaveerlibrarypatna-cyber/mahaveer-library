@@ -1,45 +1,87 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>All Students Directory | Mahaveer Library</title>
-    
+
     <!-- Tailwind CSS Framework -->
     <script src="https://cdn.tailwindcss.com"></script>
 
-    
-    
+
+
     <!-- Google Fonts: Plus Jakarta Sans & Inter -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-    
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+        rel="stylesheet">
+
     <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
     <!-- MASTER COLOR VARIABLES & TRUE ALL-SCREEN SCALING (320px to 2560px+) -->
     <style>
-         :root {
-            --bg-white: #fffdf9;          /* Warm Ivory-White Surface */
-            --bg-subtle: #fff1e6;         /* Soft Warm Orange Background */
-            --primary-blue: #7c2d12;      /* Deep Rich Burnt Orange (Main Dark) */
-            --blue-hover: #9a3412;        /* Elevated Deep Orange Hover */
-            --accent-blue: #ea580c;       /* Vibrant Warm Orange Accent */
-            --accent-hover: #c2410c;      /* Rich Darker Orange Hover */
-            --light-blue: #fed7aa;        /* Soft Peach-Orange Tint */
-            --text-main: #1c1917;         /* Warm Dark Charcoal Text */
-            --text-muted: #57534e;        /* Warm Slate-Gray Muted Text */
-            --border-color: #fdba74;      /* Soft Orange Hairline Border */
-            --partial-amber: #f59e0b;     /* Warm Amber Highlight */
+        :root {
+            --bg-white: #fffdf9;
+            /* Warm Ivory-White Surface */
+            --bg-subtle: #fff1e6;
+            /* Soft Warm Orange Background */
+            --primary-blue: #7c2d12;
+            /* Deep Rich Burnt Orange (Main Dark) */
+            --blue-hover: #9a3412;
+            /* Elevated Deep Orange Hover */
+            --accent-blue: #ea580c;
+            /* Vibrant Warm Orange Accent */
+            --accent-hover: #c2410c;
+            /* Rich Darker Orange Hover */
+            --light-blue: #fed7aa;
+            /* Soft Peach-Orange Tint */
+            --text-main: #1c1917;
+            /* Warm Dark Charcoal Text */
+            --text-muted: #57534e;
+            /* Warm Slate-Gray Muted Text */
+            --border-color: #fdba74;
+            /* Soft Orange Hairline Border */
+            --partial-amber: #f59e0b;
+            /* Warm Amber Highlight */
         }
 
-        html { font-size: 13.5px; }
-        @media (min-width: 640px)  { html { font-size: 15px; } }
-        @media (min-width: 1024px) { html { font-size: 16px; } }
-        @media (min-width: 1440px) { html { font-size: 17px; } }
-        @media (min-width: 1920px) { html { font-size: 19px; } }
-        @media (min-width: 2400px) { html { font-size: 22px; } }
+        html {
+            font-size: 13.5px;
+        }
 
-        html, body {
+        @media (min-width: 640px) {
+            html {
+                font-size: 15px;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            html {
+                font-size: 16px;
+            }
+        }
+
+        @media (min-width: 1440px) {
+            html {
+                font-size: 17px;
+            }
+        }
+
+        @media (min-width: 1920px) {
+            html {
+                font-size: 19px;
+            }
+        }
+
+        @media (min-width: 2400px) {
+            html {
+                font-size: 22px;
+            }
+        }
+
+        html,
+        body {
             font-family: 'Inter', sans-serif;
             background-color: var(--bg-subtle);
             color: var(--text-main);
@@ -54,26 +96,61 @@
             margin-right: auto;
             max-width: 1320px;
         }
-        @media (min-width: 1440px) { .app-container { max-width: 1440px; } }
-        @media (min-width: 1920px) { .app-container { max-width: 1720px; } }
-        @media (min-width: 2400px) { .app-container { max-width: 2100px; } }
 
-        h1, h2, h3, h4, .font-heading {
+        @media (min-width: 1440px) {
+            .app-container {
+                max-width: 1440px;
+            }
+        }
+
+        @media (min-width: 1920px) {
+            .app-container {
+                max-width: 1720px;
+            }
+        }
+
+        @media (min-width: 2400px) {
+            .app-container {
+                max-width: 2100px;
+            }
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        .font-heading {
             font-family: 'Plus Jakarta Sans', sans-serif;
         }
 
         @keyframes pulseRed {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.45; }
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.45;
+            }
         }
+
         .overdue-blink {
             animation: pulseRed 1.6s infinite ease-in-out;
         }
 
         @keyframes modalPop {
-            from { opacity: 0; transform: translateY(12px) scale(0.98); }
-            to { opacity: 1; transform: translateY(0) scale(1); }
+            from {
+                opacity: 0;
+                transform: translateY(12px) scale(0.98);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
         }
+
         .modal-animate {
             animation: modalPop 0.2s cubic-bezier(0.16, 1, 0.3, 1);
         }
@@ -102,31 +179,38 @@
         }
     </script>
 </head>
-<body class="min-h-[100dvh] flex flex-col justify-between antialiased selection:bg-themeAccent selection:text-themeWhite">
+
+<body
+    class="min-h-[100dvh] flex flex-col justify-between antialiased selection:bg-themeAccent selection:text-themeWhite">
 
     <!-- ==================== 1. SLEEK ADAPTIVE TOP HEADER ==================== -->
     <header class="sticky top-0 z-40 w-full bg-themeWhite/95 backdrop-blur-md border-b border-themeBorder">
         <div class="app-container px-3 sm:px-6 lg:px-10 h-13 sm:h-15 py-2 flex items-center justify-between gap-2">
-            
+
             <div class="flex items-center gap-2 sm:gap-3 select-none min-w-0">
-                <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl bg-themeBlue text-themeWhite flex items-center justify-center text-xs sm:text-sm shadow-sm relative overflow-hidden shrink-0">
+                <div
+                    class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl bg-themeBlue text-themeWhite flex items-center justify-center text-xs sm:text-sm shadow-sm relative overflow-hidden shrink-0">
                     <i class="fa-solid fa-users-viewfinder"></i>
                     <span class="absolute bottom-0 inset-x-0 h-1 bg-themeAccent"></span>
                 </div>
                 <div class="leading-tight min-w-0">
-                    <span class="font-heading text-sm sm:text-lg lg:text-xl font-extrabold text-themeBlue tracking-tight block truncate">
+                    <span
+                        class="font-heading text-sm sm:text-lg lg:text-xl font-extrabold text-themeBlue tracking-tight block truncate">
                         Student <span class="text-themeAccent">Directory</span>
                     </span>
-                    <p class="text-[9px] font-semibold text-themeMuted tracking-widest uppercase truncate">Mahaveer Library</p>
+                    <p class="text-[9px] font-semibold text-themeMuted tracking-widest uppercase truncate">Mahaveer
+                        Library</p>
                 </div>
             </div>
 
             <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
-                <a href="add-student.html" class="inline-flex items-center justify-center gap-1.5 px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg sm:rounded-xl bg-themeAccent text-themeWhite text-xs font-bold hover:bg-themeAccentHover shadow-xs transition">
+                <a href="add-student.html"
+                    class="inline-flex items-center justify-center gap-1.5 px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg sm:rounded-xl bg-themeAccent text-themeWhite text-xs font-bold hover:bg-themeAccentHover shadow-xs transition">
                     <i class="fa-solid fa-user-plus"></i>
                     <span>Add</span>
                 </a>
-                <a href="dashboard.html" class="inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-lg sm:rounded-xl bg-themeSubtle border border-themeBorder text-themeBlue text-xs font-bold hover:border-themeAccent hover:text-themeAccent transition">
+                <a href="dashboard.html"
+                    class="inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-lg sm:rounded-xl bg-themeSubtle border border-themeBorder text-themeBlue text-xs font-bold hover:border-themeAccent hover:text-themeAccent transition">
                     <i class="fa-solid fa-arrow-left text-themeAccent"></i>
                     <span class="hidden sm:inline">Dashboard</span>
                 </a>
@@ -140,45 +224,53 @@
 
         <!-- Compact Filter Tabs & Search Box -->
         <div class="bg-themeWhite rounded-2xl border border-themeBorder p-3 sm:p-4 lg:p-5 shadow-xs space-y-3">
-            
+
             <div class="grid grid-cols-4 gap-1.5 sm:gap-3" id="statusFilterTabs">
-                <button type="button" onclick="setStatusFilter('all', this)" class="status-tab py-2 px-2 sm:p-3 rounded-xl border-2 border-themeBlue bg-themeBlue text-themeWhite text-center sm:text-left transition cursor-pointer">
+                <button type="button" onclick="setStatusFilter('all', this)"
+                    class="status-tab py-2 px-2 sm:p-3 rounded-xl border-2 border-themeBlue bg-themeBlue text-themeWhite text-center sm:text-left transition cursor-pointer">
                     <span class="block text-[9px] sm:text-[10px] font-bold uppercase opacity-80 truncate">All</span>
                     <span id="countAll" class="font-heading text-base sm:text-xl font-extrabold leading-tight">0</span>
                 </button>
 
-                <button type="button" onclick="setStatusFilter('paid', this)" class="status-tab py-2 px-2 sm:p-3 rounded-xl border border-themeBorder bg-themeSubtle text-themeText hover:border-emerald-500 text-center sm:text-left transition cursor-pointer">
-                    <span class="block text-[9px] sm:text-[10px] font-bold uppercase text-emerald-700 truncate">Paid</span>
-                    <span id="countPaid" class="font-heading text-base sm:text-xl font-extrabold text-emerald-700 leading-tight">0</span>
+                <button type="button" onclick="setStatusFilter('paid', this)"
+                    class="status-tab py-2 px-2 sm:p-3 rounded-xl border border-themeBorder bg-themeSubtle text-themeText hover:border-emerald-500 text-center sm:text-left transition cursor-pointer">
+                    <span
+                        class="block text-[9px] sm:text-[10px] font-bold uppercase text-emerald-700 truncate">Paid</span>
+                    <span id="countPaid"
+                        class="font-heading text-base sm:text-xl font-extrabold text-emerald-700 leading-tight">0</span>
                 </button>
 
-                <button type="button" onclick="setStatusFilter('dues', this)" class="status-tab py-2 px-2 sm:p-3 rounded-xl border border-themeBorder bg-themeSubtle text-themeText hover:border-orange-500 text-center sm:text-left transition cursor-pointer">
-                    <span class="block text-[9px] sm:text-[10px] font-bold uppercase text-orange-700 truncate">Dues</span>
-                    <span id="countDues" class="font-heading text-base sm:text-xl font-extrabold text-orange-600 leading-tight">0</span>
+                <button type="button" onclick="setStatusFilter('dues', this)"
+                    class="status-tab py-2 px-2 sm:p-3 rounded-xl border border-themeBorder bg-themeSubtle text-themeText hover:border-orange-500 text-center sm:text-left transition cursor-pointer">
+                    <span
+                        class="block text-[9px] sm:text-[10px] font-bold uppercase text-orange-700 truncate">Dues</span>
+                    <span id="countDues"
+                        class="font-heading text-base sm:text-xl font-extrabold text-orange-600 leading-tight">0</span>
                 </button>
 
-                <button type="button" onclick="setStatusFilter('overdue', this)" class="status-tab py-2 px-2 sm:p-3 rounded-xl border border-themeBorder bg-themeSubtle text-themeText hover:border-red-500 text-center sm:text-left transition cursor-pointer">
-                    <span class="block text-[9px] sm:text-[10px] font-bold uppercase text-red-600 truncate">Overdue</span>
-                    <span id="countOverdue" class="font-heading text-base sm:text-xl font-extrabold text-red-600 leading-tight">0</span>
+                <button type="button" onclick="setStatusFilter('overdue', this)"
+                    class="status-tab py-2 px-2 sm:p-3 rounded-xl border border-themeBorder bg-themeSubtle text-themeText hover:border-red-500 text-center sm:text-left transition cursor-pointer">
+                    <span
+                        class="block text-[9px] sm:text-[10px] font-bold uppercase text-red-600 truncate">Overdue</span>
+                    <span id="countOverdue"
+                        class="font-heading text-base sm:text-xl font-extrabold text-red-600 leading-tight">0</span>
                 </button>
             </div>
 
             <div class="grid grid-cols-12 gap-2 sm:gap-3">
                 <div class="col-span-7 sm:col-span-8 relative">
-                    <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-themeMuted text-xs pointer-events-none">
+                    <span
+                        class="absolute inset-y-0 left-0 pl-3 flex items-center text-themeMuted text-xs pointer-events-none">
                         <i class="fa-solid fa-magnifying-glass"></i>
                     </span>
-                    <input 
-                        type="text" 
-                        id="searchInput" 
-                        oninput="renderStudentsList()" 
-                        placeholder="Search Name, Seat, Phone, Locker..." 
-                        class="w-full pl-8 pr-3 py-2 sm:py-2.5 rounded-xl border border-themeBorder bg-themeSubtle/50 focus:bg-themeWhite focus:outline-none focus:border-themeAccent text-xs sm:text-sm font-medium"
-                    >
+                    <input type="text" id="searchInput" oninput="renderStudentsList()"
+                        placeholder="Search Name, Seat, Phone, Locker..."
+                        class="w-full pl-8 pr-3 py-2 sm:py-2.5 rounded-xl border border-themeBorder bg-themeSubtle/50 focus:bg-themeWhite focus:outline-none focus:border-themeAccent text-xs sm:text-sm font-medium">
                 </div>
 
                 <div class="col-span-5 sm:col-span-4">
-                    <select id="shiftFilterSelect" onchange="renderStudentsList()" class="w-full px-2.5 sm:px-3.5 py-2 sm:py-2.5 rounded-xl border border-themeBorder bg-themeSubtle/50 focus:bg-themeWhite focus:outline-none focus:border-themeAccent text-xs sm:text-sm font-bold text-themeBlue">
+                    <select id="shiftFilterSelect" onchange="renderStudentsList()"
+                        class="w-full px-2.5 sm:px-3.5 py-2 sm:py-2.5 rounded-xl border border-themeBorder bg-themeSubtle/50 focus:bg-themeWhite focus:outline-none focus:border-themeAccent text-xs sm:text-sm font-bold text-themeBlue">
                         <option value="all">All Shifts</option>
                     </select>
                 </div>
@@ -187,7 +279,8 @@
         </div>
 
         <div class="flex flex-wrap items-center justify-between gap-2 px-0.5">
-            <span id="showingCountLabel" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-themeBlue text-themeWhite text-[11px] sm:text-xs font-extrabold tracking-wide shadow-xs">
+            <span id="showingCountLabel"
+                class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-themeBlue text-themeWhite text-[11px] sm:text-xs font-extrabold tracking-wide shadow-xs">
                 <i class="fa-solid fa-users text-sky-300 text-[10px]"></i>
                 <span>Loading Students...</span>
             </span>
@@ -202,36 +295,50 @@
 
     <!-- ==================== 3. COMPACT FOOTER ==================== -->
     <footer class="bg-themeBlue text-themeWhite border-t-2 border-themeAccent py-3 mt-5 w-full">
-        <div class="app-container px-4 sm:px-6 lg:px-10 flex flex-col sm:flex-row justify-between items-center gap-1 text-[11px] text-blue-200 text-center">
+        <div
+            class="app-container px-4 sm:px-6 lg:px-10 flex flex-col sm:flex-row justify-between items-center gap-1 text-[11px] text-blue-200 text-center">
             <p><strong class="text-themeWhite">Mahaveer Library</strong> • Student Records</p>
             <p>&copy; 2026 Rajendra Nagar, Patna</p>
         </div>
     </footer>
 
     <!-- ==================== 4. FULL COLOR-THEMED STUDENT PROFILE MODAL ==================== -->
-    <div id="studentDetailModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-slate-900/70 backdrop-blur-xs p-0 sm:p-5">
-        <div id="detailModalContainer" class="bg-themeWhite w-full max-w-xl rounded-t-3xl sm:rounded-3xl border-t-2 sm:border-2 border-emerald-500 shadow-2xl overflow-hidden modal-animate max-h-[90dvh] flex flex-col">
-            
-            <div id="detailModalHeader" class="px-4 sm:px-6 py-3.5 sm:py-4 bg-emerald-600 text-themeWhite flex items-center justify-between gap-2 shrink-0">
+    <div id="studentDetailModal"
+        class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-slate-900/70 backdrop-blur-xs p-0 sm:p-5">
+        <div id="detailModalContainer"
+            class="bg-themeWhite w-full max-w-xl rounded-t-3xl sm:rounded-3xl border-t-2 sm:border-2 border-emerald-500 shadow-2xl overflow-hidden modal-animate max-h-[90dvh] flex flex-col">
+
+            <div id="detailModalHeader"
+                class="px-4 sm:px-6 py-3.5 sm:py-4 bg-emerald-600 text-themeWhite flex items-center justify-between gap-2 shrink-0">
                 <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
-                    <div id="detailAvatarBox" class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-white/20 flex flex-col items-center justify-center font-heading font-extrabold shrink-0 overflow-hidden border border-white/30"></div>
+                    <div id="detailAvatarBox"
+                        class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-white/20 flex flex-col items-center justify-center font-heading font-extrabold shrink-0 overflow-hidden border border-white/30">
+                    </div>
                     <div class="min-w-0">
                         <div class="flex flex-wrap items-center gap-1.5">
-                            <span id="detailIdBadge" class="px-2 py-0.5 rounded bg-black/20 text-[9px] sm:text-[10px] font-bold uppercase">S.NO: 001</span>
-                            <span id="detailSeatPill" class="px-2 py-0.5 rounded bg-black/25 text-[9px] sm:text-[10px] font-extrabold uppercase">SEAT #12</span>
-                            <span id="detailStatusBadge" class="px-2 py-0.5 rounded bg-white text-emerald-700 text-[9px] sm:text-[10px] font-extrabold uppercase">PAID</span>
+                            <span id="detailIdBadge"
+                                class="px-2 py-0.5 rounded bg-black/20 text-[9px] sm:text-[10px] font-bold uppercase">S.NO:
+                                001</span>
+                            <span id="detailSeatPill"
+                                class="px-2 py-0.5 rounded bg-black/25 text-[9px] sm:text-[10px] font-extrabold uppercase">SEAT
+                                #12</span>
+                            <span id="detailStatusBadge"
+                                class="px-2 py-0.5 rounded bg-white text-emerald-700 text-[9px] sm:text-[10px] font-extrabold uppercase">PAID</span>
                         </div>
-                        <h2 id="detailNameText" class="font-heading text-base sm:text-xl font-extrabold mt-0.5 truncate">Student Name</h2>
+                        <h2 id="detailNameText"
+                            class="font-heading text-base sm:text-xl font-extrabold mt-0.5 truncate">Student Name</h2>
                     </div>
                 </div>
-                <button type="button" onclick="closeStudentModal()" aria-label="Close" class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-white/20 hover:bg-white/30 text-themeWhite flex items-center justify-center text-sm sm:text-base shrink-0 cursor-pointer">
+                <button type="button" onclick="closeStudentModal()" aria-label="Close"
+                    class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-white/20 hover:bg-white/30 text-themeWhite flex items-center justify-center text-sm sm:text-base shrink-0 cursor-pointer">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
 
             <div id="detailModalBody" class="p-3.5 sm:p-5 overflow-y-auto space-y-3.5 text-xs flex-1"></div>
 
-            <div id="detailModalFooter" class="px-3.5 sm:px-5 py-3 border-t flex flex-wrap items-center justify-between gap-2 shrink-0"></div>
+            <div id="detailModalFooter"
+                class="px-3.5 sm:px-5 py-3 border-t flex flex-wrap items-center justify-between gap-2 shrink-0"></div>
 
         </div>
     </div>
@@ -249,11 +356,11 @@
         } from "./firebase-config.js";
 
         const SHIFT_OPTIONS = [
-            { id: "morning", name: "Morning Shift", time: "06:00 AM - 11:00 AM" },
-            { id: "afternoon", name: "Afternoon Shift", time: "11:00 AM - 04:00 PM" },
-            { id: "evening", name: "Evening Shift", time: "04:00 PM - 09:00 PM" },
-            { id: "fullday", name: "Full-Day Reserved", time: "Open 24 Hours" },
-            { id: "custom", name: "Customize Shift", time: "Custom Time" }
+            {id: "morning", name: "Morning Shift", time: "06:00 AM - 11:00 AM"},
+            {id: "afternoon", name: "Afternoon Shift", time: "11:00 AM - 04:00 PM"},
+            {id: "evening", name: "Evening Shift", time: "04:00 PM - 09:00 PM"},
+            {id: "fullday", name: "Full-Day Reserved", time: "Open 24 Hours"},
+            {id: "custom", name: "Customize Shift", time: "Custom Time"}
         ];
 
         const LIB_NAME = "Mahaveer Library";
@@ -302,7 +409,7 @@
                     };
                 });
                 // Sort by numeric S.NO
-                studentsCache.sort((a, b) => String(a.id).localeCompare(String(b.id), undefined, { numeric: true }));
+                studentsCache.sort((a, b) => String(a.id).localeCompare(String(b.id), undefined, {numeric: true}));
                 renderStudentsList();
             } catch (err) {
                 console.error("Firestore load error:", err);
@@ -598,7 +705,7 @@
 
                 const waLocker = stu.hasLocker ? `\n*Locker Deposit (Refundable):* ₹${stu.lockerDeposit || 0}${stu.lockerNo ? ' (' + stu.lockerNo + ')' : ''}` : '';
                 const waText = encodeURIComponent(
-`Hello *${stu.name}* (S.NO: ${stu.id}),
+                    `Hello *${stu.name}* (S.NO: ${stu.id}),
 Greetings from *${LIB_NAME}*!
 
 *Seat:* #${stu.seat} | *Shift:* ${shiftFullLabel}
@@ -895,7 +1002,7 @@ Thank you!`
             document.getElementById('editLockerFields').classList.toggle('hidden', !checked);
         };
 
-        window.onclick = function(event) {
+        window.onclick = function (event) {
             if (event.target === document.getElementById('studentDetailModal')) closeStudentModal();
         };
 
@@ -906,4 +1013,5 @@ Thank you!`
     </script>
 
 </body>
+
 </html>
