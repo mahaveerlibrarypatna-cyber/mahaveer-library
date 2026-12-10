@@ -7,8 +7,9 @@
     
     <!-- Tailwind CSS Framework -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="manifest" href="manifest.json" />
-<meta name="theme-color" content="#ea580c" />
+    <link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="favicon.png">
+<meta name="theme-color" content="#ea580c">
     
     <!-- Google Fonts: Plus Jakarta Sans & Inter -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
@@ -116,21 +117,6 @@
     </script>
 </head>
 <body class="antialiased selection:bg-themeAccent selection:text-themeWhite">
-    <header class="w-full bg-themeWhite border-b border-themeBorder py-3 px-4 sm:px-6 flex items-center justify-between gap-3 sticky top-0 z-50">
-  <div class="flex items-center gap-2.5 min-w-0">
-    <a href="index.html" class="font-heading text-base sm:text-xl font-extrabold text-themeBlue truncate">
-      Mahaveer <span class="text-themeAccent">Library</span>
-    </a>
-    <button
-      type="button"
-      id="mahaveer-install-btn"
-      class="px-3 py-1.5 rounded-lg bg-themeSubtle hover:bg-themeLightBlue text-themeBlue border border-themeBorder text-xs font-extrabold flex items-center gap-1.5 cursor-pointer shrink-0"
-    >
-      <i class="fa-solid fa-circle-down text-themeAccent"></i>
-      <span>Get App</span>
-    </button>
-  </div>
-</header>
 
     <!-- ==================== 1. TOP ANNOUNCEMENT STRIP ==================== -->
     <div class="bg-themeBlue text-themeWhite text-xs py-2 px-3 sm:px-6 lg:px-10 border-b border-white/10">
@@ -148,6 +134,13 @@
 
     <!-- ==================== 2. NAVIGATION BAR ==================== -->
     <header class="sticky top-0 z-40 w-full bg-themeWhite/95 backdrop-blur-md border-b border-themeBorder">
+        <button
+  type="button"
+  id="mahaveer-install-btn"
+  class="px-3 py-1.5 rounded-lg bg-themeAccent hover:bg-themeAccentHover text-themeWhite text-xs font-extrabold cursor-pointer shrink-0"
+>
+  Get App
+</button>
         <div class="app-container px-3 sm:px-6 lg:px-10">
             <div class="flex justify-between items-center py-3 sm:py-3.5 gap-2">
                 
@@ -756,27 +749,35 @@
         });
 
 
-        const CACHE_NAME = "mahaveer-library-cache-v1";
+        if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    });
+  }
 
-self.addEventListener("install", (event) => {
-  self.skipWaiting();
-});
+  let deferredPrompt = null;
+  const installBtn = document.getElementById("mahaveer-install-btn");
 
-self.addEventListener("activate", (event) => {
-  event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key)))
-    )
-  );
-  self.clients.claim();
-});
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+  });
 
-self.addEventListener("fetch", (event) => {
-  if (event.request.method !== "GET") return;
-  event.respondWith(
-    fetch(event.request).catch(() => caches.match(event.request))
-  );
-});
+  if (installBtn) {
+    installBtn.addEventListener("click", async () => {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        await deferredPrompt.userChoice;
+        deferredPrompt = null;
+      } else {
+        alert("Open browser menu and tap Install app or Add to Home Screen.");
+      }
+    });
+  }
+
+  window.addEventListener("appinstalled", () => {
+    if (installBtn) installBtn.style.display = "none";
+  });
     </script>
 
 </body>
