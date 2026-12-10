@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Owner Admin Login | Mahaveer Library</title>
+    
+    <!-- Tailwind CSS Framework -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- MASTER COLOR VARIABLES & ALL-SCREEN SCALING -->
+    <style>
+        :root {
+            --bg-white: #ffffff;          /* Pure White Surface */
+            --bg-subtle: #f0f7ff;         /* Soft Ice-Blue Background */
+            --primary-blue: #0b1f3a;      /* Deep Executive Dark Blue */
+            --blue-hover: #16325b;        /* Elevated Dark Blue Hover */
+            --accent-blue: #2563eb;       /* Vibrant Royal/Sky Blue */
+            --accent-hover: #1d4ed8;      /* Deep Vibrant Blue Hover */
+            --light-blue: #dbeafe;        /* Soft Light Blue Tint */
+            --text-main: #0f172a;         /* Rich Dark Slate Text */
+            --text-muted: #475569;        /* Balanced Muted Gray */
+            --border-color: #dbe6f5;      /* Clean Light-Blue Hairline Border */
+        }
+
+        html { font-size: 13.5px; }
+        @media (min-width: 640px)  { html { font-size: 15px; } }
+        @media (min-width: 1024px) { html { font-size: 16px; } }
+        @media (min-width: 1440px) { html { font-size: 17px; } }
+        @media (min-width: 1920px) { html { font-size: 19px; } }
+        @media (min-width: 2400px) { html { font-size: 22px; } }
+
+        html, body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-subtle);
+            color: var(--text-main);
+            -webkit-tap-highlight-color: transparent;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, .font-heading {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        /* Hide browser's default password reveal icon to prevent double eye icons */
+        input[type="password"]::-ms-reveal,
+        input[type="password"]::-ms-clear {
+            display: none;
+        }
+
+        /* Subtle Shake Animation for Invalid Login Attempt */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-6px); }
+            40%, 80% { transform: translateX(6px); }
+        }
+        .shake-error {
+            animation: shake 0.35s ease-in-out;
+        }
+    </style>
+
+    <!-- Tailwind Config Mapped to CSS Variables -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        themeWhite: 'var(--bg-white)',
+                        themeSubtle: 'var(--bg-subtle)',
+                        themeBlue: 'var(--primary-blue)',
+                        themeBlueHover: 'var(--blue-hover)',
+                        themeAccent: 'var(--accent-blue)',
+                        themeAccentHover: 'var(--accent-hover)',
+                        themeLightBlue: 'var(--light-blue)',
+                        themeText: 'var(--text-main)',
+                        themeMuted: 'var(--text-muted)',
+                        themeBorder: 'var(--border-color)',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="min-h-[100dvh] w-full flex flex-col justify-between antialiased selection:bg-themeAccent selection:text-themeWhite relative">
+
+    <!-- Subtle Background Dot Pattern -->
+    <div class="fixed inset-0 bg-[radial-gradient(#93c5fd_1.2px,transparent_1.2px)] [background-size:24px_24px] opacity-50 pointer-events-none"></div>
+
+    <!-- ==================== 1. MINIMAL TOP BAR ==================== -->
+    <header class="relative z-10 w-full bg-themeWhite/95 backdrop-blur-md border-b border-themeBorder">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-center sm:justify-start">
+            
+            <!-- Brand Identity (Non-Clickable) -->
+            <div class="flex items-center gap-2.5 select-none">
+                <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-themeBlue text-themeWhite flex items-center justify-center text-xs sm:text-sm shadow-sm relative overflow-hidden shrink-0">
+                    <i class="fa-solid fa-book-open-reader"></i>
+                    <span class="absolute bottom-0 inset-x-0 h-1 bg-themeAccent"></span>
+                </div>
+                <div class="leading-tight">
+                    <span class="font-heading text-base sm:text-xl font-extrabold text-themeBlue tracking-tight block">
+                        Mahaveer <span class="text-themeAccent">Library</span>
+                    </span>
+                    <p class="text-[9px] font-semibold text-themeMuted tracking-widest uppercase">Owner Administration</p>
+                </div>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- ==================== 2. CENTERED ADMIN LOGIN CARD ==================== -->
+    <main class="relative z-10 flex-1 w-full flex items-center justify-center px-3.5 sm:px-6 py-6 sm:py-10">
+        <div id="loginCard" class="w-full max-w-[420px] bg-themeWhite rounded-2xl sm:rounded-3xl border border-themeBorder shadow-[0_16px_40px_rgba(11,31,58,0.09)] overflow-hidden">
+            
+            <!-- Top Dual-Tone Accent Strip -->
+            <div class="h-1.5 w-full bg-gradient-to-r from-themeBlue via-themeAccent to-themeBlue"></div>
+
+            <!-- Card Header -->
+            <div class="px-5 sm:px-8 pt-6 sm:pt-8 pb-5 sm:pb-6 text-center border-b border-themeBorder bg-themeSubtle/60">
+                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-themeBlue text-themeWhite flex items-center justify-center text-xl sm:text-2xl mx-auto mb-3 sm:mb-4 shadow-md relative">
+                    <i class="fa-solid fa-user-shield"></i>
+                    <span class="w-3 h-3 sm:w-3.5 sm:h-3.5 rounded-full bg-themeAccent border-2 border-themeWhite absolute -top-1 -right-1"></span>
+                </div>
+                
+                <span class="inline-block px-3 py-1 rounded-full bg-themeLightBlue border border-themeAccent/20 text-themeAccent text-[10px] font-bold uppercase tracking-widest mb-2">
+                    Restricted Access
+                </span>
+                <h1 class="font-heading text-xl sm:text-2xl font-extrabold text-themeBlue">
+                    Owner Portal Login
+                </h1>
+                <p class="text-xs text-themeMuted mt-1">
+                    Sign in with authorized administrator credentials
+                </p>
+            </div>
+
+            <!-- Login Form -->
+            <form id="adminLoginForm" class="p-5 sm:p-8 space-y-4 sm:space-y-5">
+                
+                <!-- Email Input -->
+                <div>
+                    <label for="adminEmail" class="block text-[11px] font-bold uppercase tracking-wider text-themeText mb-1.5">
+                        Administrator Email
+                    </label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-themeMuted text-sm pointer-events-none">
+                            <i class="fa-solid fa-envelope"></i>
+                        </span>
+                        <input 
+                            type="email" 
+                            id="adminEmail" 
+                            required 
+                            autocomplete="username"
+                            placeholder="Enter owner email" 
+                            class="w-full pl-10 pr-4 py-2.5 sm:py-3 rounded-xl border border-themeBorder bg-themeSubtle/50 focus:bg-themeWhite focus:outline-none focus:border-themeAccent text-base sm:text-sm font-medium transition"
+                        >
+                    </div>
+                </div>
+
+                <!-- Password Input -->
+                <div>
+                    <label for="adminPassword" class="block text-[11px] font-bold uppercase tracking-wider text-themeText mb-1.5">
+                        Security Password
+                    </label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-themeMuted text-sm pointer-events-none">
+                            <i class="fa-solid fa-lock"></i>
+                        </span>
+                        <input 
+                            type="password" 
+                            id="adminPassword" 
+                            required 
+                            autocomplete="current-password"
+                            placeholder="••••••••••••" 
+                            class="w-full pl-10 pr-11 py-2.5 sm:py-3 rounded-xl border border-themeBorder bg-themeSubtle/50 focus:bg-themeWhite focus:outline-none focus:border-themeAccent text-base sm:text-sm font-medium transition"
+                        >
+                        <button 
+                            type="button" 
+                            id="togglePassBtn"
+                            aria-label="Toggle Password Visibility"
+                            class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-themeMuted hover:text-themeAccent text-sm cursor-pointer"
+                        >
+                            <i id="passEyeIcon" class="fa-regular fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Error / Success Status Alert -->
+                <div id="authAlert" class="hidden text-xs font-semibold p-3 rounded-xl flex items-start sm:items-center gap-2.5 leading-snug">
+                    <i id="authAlertIcon" class="fa-solid fa-circle-exclamation text-sm shrink-0 mt-0.5 sm:mt-0"></i>
+                    <span id="authAlertText">Invalid administrator email or password.</span>
+                </div>
+
+                <!-- Submit Button -->
+                <button 
+                    type="submit" 
+                    id="loginBtn"
+                    class="w-full py-3 sm:py-3.5 px-5 rounded-xl bg-themeBlue text-themeWhite font-heading font-bold text-sm hover:bg-themeBlueHover shadow-md active:scale-[0.99] transition flex items-center justify-center gap-2.5 cursor-pointer"
+                >
+                    <i class="fa-solid fa-right-to-bracket text-sky-400"></i>
+                    <span>Access Owner Dashboard</span>
+                </button>
+
+                <div class="pt-3 border-t border-themeBorder text-center text-[11px] text-themeMuted">
+                    <i class="fa-solid fa-shield-halved text-themeBlue mr-1"></i> Secured by Firebase Authentication
+                </div>
+
+            </form>
+        </div>
+    </main>
+
+    <!-- ==================== 3. COMPACT FOOTER ==================== -->
+    <footer class="relative z-10 w-full py-3.5 px-4 text-center text-[11px] text-themeMuted border-t border-themeBorder bg-themeWhite/90">
+        <p class="leading-relaxed">&copy; 2026 <strong class="text-themeBlue">Mahaveer Library</strong> • Rajendra Nagar, Patna • Authorized Access Only</p>
+    </footer>
+
+    <!-- ==================== 4. FIREBASE AUTHENTICATION SCRIPT ==================== -->
+    <script type="module">
+        import {
+            auth,
+            signInWithEmailAndPassword,
+            onAuthStateChanged
+        } from "./firebase-config.js";
+
+        // If already logged in, jump straight to dashboard
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                window.location.replace("dashboard.html");
+            }
+        });
+
+        // Toggle Password Visibility
+        document.getElementById("togglePassBtn").addEventListener("click", () => {
+            const passInput = document.getElementById("adminPassword");
+            const eyeIcon = document.getElementById("passEyeIcon");
+            if (passInput.type === "password") {
+                passInput.type = "text";
+                eyeIcon.className = "fa-regular fa-eye-slash";
+            } else {
+                passInput.type = "password";
+                eyeIcon.className = "fa-regular fa-eye";
+            }
+        });
+
+        // Handle Firebase Login
+        document.getElementById("adminLoginForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+
+            const emailInput = document.getElementById("adminEmail").value.trim();
+            const passInput  = document.getElementById("adminPassword").value;
+            const alertBox   = document.getElementById("authAlert");
+            const alertIcon  = document.getElementById("authAlertIcon");
+            const alertText  = document.getElementById("authAlertText");
+            const card       = document.getElementById("loginCard");
+            const loginBtn   = document.getElementById("loginBtn");
+
+            loginBtn.disabled = true;
+            loginBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>Verifying...</span>';
+            alertBox.classList.add("hidden");
+
+            try {
+                await signInWithEmailAndPassword(auth, emailInput, passInput);
+
+                alertBox.classList.remove("hidden");
+                alertBox.className = "text-xs font-semibold p-3 rounded-xl flex items-start sm:items-center gap-2.5 leading-snug bg-emerald-50 text-emerald-800 border border-emerald-200";
+                alertIcon.className = "fa-solid fa-circle-check text-emerald-600 text-sm shrink-0 mt-0.5 sm:mt-0";
+                alertText.innerText = "Verified! Opening Owner Dashboard...";
+
+                window.location.replace("dashboard.html");
+            } catch (error) {
+                alertBox.classList.remove("hidden");
+                alertBox.className = "text-xs font-semibold p-3 rounded-xl flex items-start sm:items-center gap-2.5 leading-snug bg-red-50 text-red-600 border border-red-200";
+                alertIcon.className = "fa-solid fa-circle-exclamation text-red-600 text-sm shrink-0 mt-0.5 sm:mt-0";
+                alertText.innerText = "Access Denied! Invalid owner email or password.";
+
+                loginBtn.disabled = false;
+                loginBtn.innerHTML = '<i class="fa-solid fa-right-to-bracket text-sky-400"></i><span>Access Owner Dashboard</span>';
+
+                card.classList.remove("shake-error");
+                void card.offsetWidth;
+                card.classList.add("shake-error");
+            }
+        });
+    </script>
+
+</body>
+</html>

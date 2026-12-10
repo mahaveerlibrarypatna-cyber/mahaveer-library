@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mahaveer Library | 24×7 Self-Study Zone, Rajendra Nagar, Patna</title>
+    
+    <!-- Tailwind CSS Framework -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- MASTER COLOR VARIABLES & TRUE ALL-SCREEN SCALING (320px to 2560px+) -->
+    <style>
+        :root {
+            --bg-white: #ffffff;          /* Pure White Surface */
+            --bg-subtle: #f0f7ff;         /* Soft Ice-Blue Background */
+            --primary-blue: #0b1f3a;      /* Deep Executive Dark Blue */
+            --blue-hover: #16325b;        /* Elevated Dark Blue Hover */
+            --accent-blue: #2563eb;       /* Vibrant Royal/Sky Blue */
+            --accent-hover: #1d4ed8;      /* Deep Vibrant Blue Hover */
+            --light-blue: #dbeafe;        /* Soft Light Blue Tint */
+            --text-main: #0f172a;         /* Rich Dark Slate Text */
+            --text-muted: #475569;        /* Balanced Muted Gray */
+            --border-color: #dbe6f5;      /* Clean Light-Blue Hairline Border */
+        }
+
+        /* Proportional Root Scaling: Mobile -> Tablet -> Laptop -> 1440px -> 2560px */
+        html {
+            font-size: 13.5px;
+        }
+        @media (min-width: 640px) {
+            html { font-size: 15px; }
+        }
+        @media (min-width: 1024px) {
+            html { font-size: 16px; }
+        }
+        @media (min-width: 1440px) {
+            html { font-size: 17px; }
+        }
+        @media (min-width: 1920px) {
+            html { font-size: 19px; }
+        }
+        @media (min-width: 2400px) {
+            html { font-size: 22px; }
+        }
+
+        html, body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-white);
+            color: var(--text-main);
+            -webkit-tap-highlight-color: transparent;
+            overflow-x: hidden;
+            width: 100%;
+        }
+
+        /* Fluid Container for All Screens */
+        .app-container {
+            width: 100%;
+            margin-left: auto;
+            margin-right: auto;
+            max-width: 1320px;
+        }
+        @media (min-width: 1440px) {
+            .app-container { max-width: 1440px; }
+        }
+        @media (min-width: 1920px) {
+            .app-container { max-width: 1720px; }
+        }
+        @media (min-width: 2400px) {
+            .app-container { max-width: 2100px; }
+        }
+
+        h1, h2, h3, h4, .font-heading {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        .card-hover {
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        @media (hover: hover) {
+            .card-hover:hover {
+                transform: translateY(-4px);
+                box-shadow: 0 20px 25px -5px rgba(11, 31, 58, 0.08), 0 8px 10px -6px rgba(37, 99, 235, 0.06);
+            }
+        }
+    </style>
+
+    <!-- Tailwind Config Mapped to CSS Variables -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        themeWhite: 'var(--bg-white)',
+                        themeSubtle: 'var(--bg-subtle)',
+                        themeBlue: 'var(--primary-blue)',
+                        themeBlueHover: 'var(--blue-hover)',
+                        themeAccent: 'var(--accent-blue)',
+                        themeAccentHover: 'var(--accent-hover)',
+                        themeLightBlue: 'var(--light-blue)',
+                        themeText: 'var(--text-main)',
+                        themeMuted: 'var(--text-muted)',
+                        themeBorder: 'var(--border-color)',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="antialiased selection:bg-themeAccent selection:text-themeWhite">
+
+    <!-- ==================== 1. TOP ANNOUNCEMENT STRIP ==================== -->
+    <div class="bg-themeBlue text-themeWhite text-xs py-2 px-3 sm:px-6 lg:px-10 border-b border-white/10">
+        <div class="app-container flex flex-wrap justify-between items-center gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+                <span class="inline-block w-2 h-2 rounded-full bg-sky-400 animate-ping shrink-0"></span>
+                <span class="font-medium tracking-wide truncate">Admissions Open • Bahadurpur Rd, Rajendra Nagar, Patna</span>
+            </div>
+            <div class="hidden sm:flex items-center gap-4 text-blue-100 shrink-0">
+                <span><i class="fa-regular fa-clock text-sky-400 mr-1"></i> Open 24 Hours</span>
+                <span><i class="fa-solid fa-phone text-sky-400 mr-1"></i> +91 92960 85123</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 2. NAVIGATION BAR ==================== -->
+    <header class="sticky top-0 z-40 w-full bg-themeWhite/95 backdrop-blur-md border-b border-themeBorder">
+        <div class="app-container px-3 sm:px-6 lg:px-10">
+            <div class="flex justify-between items-center py-3 sm:py-3.5 gap-2">
+                
+                <!-- Brand Identity (Non-Clickable) -->
+                <div class="flex items-center gap-2.5 sm:gap-3 select-none min-w-0">
+                    <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-themeBlue text-themeWhite flex items-center justify-center text-sm sm:text-base shadow-sm relative overflow-hidden shrink-0">
+                        <i class="fa-solid fa-book-open-reader"></i>
+                        <span class="absolute bottom-0 inset-x-0 h-1 bg-themeAccent"></span>
+                    </div>
+                    <div class="leading-tight min-w-0">
+                        <span class="font-heading text-lg sm:text-xl lg:text-2xl font-extrabold text-themeBlue tracking-tight block truncate">
+                            Mahaveer <span class="text-themeAccent">Library</span>
+                        </span>
+                        <p class="text-[9px] sm:text-[10px] font-semibold text-themeMuted tracking-widest uppercase truncate">24×7 Self-Study Zone</p>
+                    </div>
+                </div>
+
+                <!-- Clean Navigation Links -->
+                <nav class="hidden md:flex items-center gap-7 lg:gap-9 text-sm font-medium text-themeMuted">
+                    <a href="#home" class="hover:text-themeAccent transition">Home</a>
+                    <a href="#tour" class="hover:text-themeAccent transition">Campus Tour</a>
+                    <a href="#facilities" class="hover:text-themeAccent transition">Facilities</a>
+                    <a href="#shifts" class="hover:text-themeAccent transition">Shifts</a>
+                    <a href="#location" class="hover:text-themeAccent transition">Location</a>
+                </nav>
+
+                <!-- Quick Contact Pill -->
+                <div class="hidden sm:flex items-center shrink-0">
+                    <a href="#location" class="px-4 py-2 rounded-lg border border-themeBorder bg-themeSubtle text-themeBlue text-xs font-bold uppercase tracking-wider hover:border-themeAccent hover:text-themeAccent transition">
+                        <i class="fa-solid fa-location-dot text-themeAccent mr-1.5"></i> Visit Campus
+                    </a>
+                </div>
+
+                <!-- Mobile Hamburger -->
+                <button onclick="toggleMobileMenu()" aria-label="Menu" class="md:hidden p-2 text-themeBlue text-xl focus:outline-none">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-themeWhite border-t border-themeBorder px-4 pt-2.5 pb-4 space-y-1.5 shadow-lg">
+            <a href="#home" onclick="toggleMobileMenu()" class="block py-2 text-sm font-medium text-themeText hover:text-themeAccent">Home</a>
+            <a href="#tour" onclick="toggleMobileMenu()" class="block py-2 text-sm font-medium text-themeText hover:text-themeAccent">Campus Tour</a>
+            <a href="#facilities" onclick="toggleMobileMenu()" class="block py-2 text-sm font-medium text-themeText hover:text-themeAccent">Facilities</a>
+            <a href="#shifts" onclick="toggleMobileMenu()" class="block py-2 text-sm font-medium text-themeText hover:text-themeAccent">Shifts</a>
+            <a href="#location" onclick="toggleMobileMenu()" class="block py-2 text-sm font-medium text-themeText hover:text-themeAccent">Location</a>
+        </div>
+    </header>
+
+    <!-- ==================== 3. HERO SECTION (ADMIN PORTAL ONLY) ==================== -->
+    <section id="home" class="relative bg-themeSubtle border-b border-themeBorder overflow-hidden">
+        <!-- Subtle Blue Dot Pattern -->
+        <div class="absolute inset-0 bg-[radial-gradient(#93c5fd_1.2px,transparent_1.2px)] [background-size:24px_24px] opacity-50"></div>
+
+        <div class="relative app-container px-4 sm:px-6 lg:px-10 py-12 sm:py-20 lg:py-24 text-center">
+            
+            <!-- Location Pill -->
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-themeWhite border border-themeBorder shadow-sm mb-5">
+                <span class="px-2 py-0.5 rounded-full bg-themeAccent text-themeWhite text-[10px] font-bold uppercase">Patna</span>
+                <span class="text-xs font-semibold text-themeBlue">Bahadurpur Rd, Rajendra Nagar</span>
+            </div>
+
+            <!-- Main Headline -->
+            <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-themeBlue tracking-tight leading-[1.15] max-w-4xl mx-auto">
+                Focused Study Space for <span class="text-themeAccent">Serious Aspirants.</span>
+            </h1>
+
+            <!-- Short, Crisp Subtitle -->
+            <p class="text-sm sm:text-lg text-themeMuted max-w-2xl mx-auto mt-4 leading-relaxed">
+                Air-conditioned, pin-drop silent 24-hour reading hall built for UPSC, BPSC, SSC, Banking & University students.
+            </p>
+
+            <!-- SINGLE ACTION BUTTON: ADMIN PORTAL -->
+            <div class="flex flex-wrap items-center justify-center gap-4 mt-8">
+                <a href="admin.html" class="inline-flex items-center justify-center gap-3 px-8 py-3.5 sm:py-4 rounded-2xl bg-themeAccent text-themeWhite font-heading font-bold text-sm sm:text-base shadow-md hover:bg-themeAccentHover hover:-translate-y-0.5 transition-all duration-200">
+                    <i class="fa-solid fa-sliders text-base sm:text-lg"></i>
+                    <span>Admin Portal</span>
+                </a>
+            </div>
+
+            <!-- Quick Visual Badges -->
+            <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 mt-8 sm:mt-10">
+                <span class="inline-flex items-center gap-2 px-3 sm:px-3.5 py-2 rounded-xl bg-themeWhite border border-themeBorder text-xs font-semibold text-themeText shadow-sm">
+                    <i class="fa-solid fa-snowflake text-themeAccent"></i> Full AC Hall
+                </span>
+                <span class="inline-flex items-center gap-2 px-3 sm:px-3.5 py-2 rounded-xl bg-themeWhite border border-themeBorder text-xs font-semibold text-themeText shadow-sm">
+                    <i class="fa-solid fa-wifi text-themeBlue"></i> 5G Fiber Wi-Fi
+                </span>
+                <span class="inline-flex items-center gap-2 px-3 sm:px-3.5 py-2 rounded-xl bg-themeWhite border border-themeBorder text-xs font-semibold text-themeText shadow-sm">
+                    <i class="fa-solid fa-chair text-themeAccent"></i> Reserved Desks
+                </span>
+                <span class="inline-flex items-center gap-2 px-3 sm:px-3.5 py-2 rounded-xl bg-themeWhite border border-themeBorder text-xs font-semibold text-themeText shadow-sm">
+                    <i class="fa-solid fa-bolt text-themeBlue"></i> 24×7 Backup
+                </span>
+            </div>
+
+            <!-- Clean Stats Bar -->
+            <div class="grid grid-cols-3 gap-3 sm:gap-4 max-w-xl mx-auto pt-8 sm:pt-10 mt-8 sm:mt-10 border-t border-themeBorder">
+                <div>
+                    <p class="font-heading text-2xl sm:text-3xl font-extrabold text-themeBlue">4.8<span class="text-themeAccent">★</span></p>
+                    <p class="text-xs text-themeMuted font-medium mt-0.5">Google Rating</p>
+                </div>
+                <div>
+                    <p class="font-heading text-2xl sm:text-3xl font-extrabold text-themeBlue">24<span class="text-themeAccent"> Hrs</span></p>
+                    <p class="text-xs text-themeMuted font-medium mt-0.5">Open Daily</p>
+                </div>
+                <div>
+                    <p class="font-heading text-2xl sm:text-3xl font-extrabold text-themeBlue">100<span class="text-themeAccent">%</span></p>
+                    <p class="text-xs text-themeMuted font-medium mt-0.5">CCTV Secured</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==================== 4. AUTO-PLAY CAMPUS TOUR VIDEO SECTION ==================== -->
+    <section id="tour" class="py-12 sm:py-16 bg-themeWhite border-b border-themeBorder">
+        <div class="app-container px-4 sm:px-6 lg:px-10">
+            
+            <div class="text-center max-w-2xl mx-auto mb-7 sm:mb-9">
+                <span class="text-xs font-bold uppercase tracking-widest text-themeAccent">Inside Mahaveer Library</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-themeBlue mt-1">
+                    Take a Quick <span class="text-themeAccent">Campus Tour</span>
+                </h2>
+                <p class="text-xs sm:text-sm text-themeMuted mt-2">
+                    See our silent study cabins, lighting, and peaceful reading environment.
+                </p>
+            </div>
+
+            <!-- Sleek Responsive Video Frame -->
+            <div class="max-w-5xl mx-auto relative rounded-2xl sm:rounded-3xl overflow-hidden border-2 border-themeBorder bg-themeBlue shadow-xl">
+                
+                <!-- Floating Sound Status Button -->
+                <button 
+                    type="button" 
+                    id="videoSoundBtn" 
+                    onclick="toggleVideoSound()" 
+                    class="absolute top-3 right-3 sm:top-4 sm:right-4 z-10 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-themeBlue/80 hover:bg-themeAccent text-themeWhite text-[11px] font-bold backdrop-blur-md border border-white/20 transition cursor-pointer shadow-md"
+                >
+                    <i id="videoSoundIcon" class="fa-solid fa-volume-high"></i>
+                    <span id="videoSoundLabel">Sound On</span>
+                </button>
+
+                <!-- Auto-Play on Scroll Video (Tries Unmuted First) -->
+                <video 
+                    id="campusVideo" 
+                    class="w-full max-h-[72dvh] object-contain bg-black block" 
+                    loop 
+                    playsinline 
+                    controls 
+                    preload="metadata"
+                >
+                    <source src="library-tour.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==================== 5. FACILITIES ==================== -->
+    <section id="facilities" class="py-12 sm:py-16 bg-themeSubtle border-b border-themeBorder">
+        <div class="app-container px-4 sm:px-6 lg:px-10">
+            
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 sm:mb-10 gap-3">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-themeAccent">Campus Amenities</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-themeBlue mt-1">
+                        Built for Comfort & Focus
+                    </h2>
+                </div>
+                <p class="text-xs sm:text-sm text-themeMuted max-w-md">
+                    Modern infrastructure designed for long, distraction-free study hours.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+                
+                <div class="p-5 sm:p-6 rounded-2xl bg-themeWhite border border-themeBorder card-hover flex items-start gap-4">
+                    <div class="w-11 h-11 rounded-xl bg-themeBlue text-themeWhite flex items-center justify-center text-lg shrink-0">
+                        <i class="fa-solid fa-snowflake"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-base font-bold text-themeText">Central Air Conditioning</h3>
+                        <p class="text-xs text-themeMuted mt-1 leading-relaxed">Cool, ventilated reading hall throughout all seasons.</p>
+                    </div>
+                </div>
+
+                <div class="p-5 sm:p-6 rounded-2xl bg-themeWhite border border-themeBorder card-hover flex items-start gap-4">
+                    <div class="w-11 h-11 rounded-xl bg-themeAccent text-themeWhite flex items-center justify-center text-lg shrink-0">
+                        <i class="fa-solid fa-wifi"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-base font-bold text-themeText">High-Speed 5G Wi-Fi</h3>
+                        <p class="text-xs text-themeMuted mt-1 leading-relaxed">Buffer-free fiber internet for online classes & mock tests.</p>
+                    </div>
+                </div>
+
+                <div class="p-5 sm:p-6 rounded-2xl bg-themeWhite border border-themeBorder card-hover flex items-start gap-4">
+                    <div class="w-11 h-11 rounded-xl bg-themeBlue text-themeWhite flex items-center justify-center text-lg shrink-0">
+                        <i class="fa-solid fa-lightbulb"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-base font-bold text-themeText">Desk Lamp & Power Socket</h3>
+                        <p class="text-xs text-themeMuted mt-1 leading-relaxed">Dedicated charging port and LED light at every cabin.</p>
+                    </div>
+                </div>
+
+                <div class="p-5 sm:p-6 rounded-2xl bg-themeWhite border border-themeBorder card-hover flex items-start gap-4">
+                    <div class="w-11 h-11 rounded-xl bg-themeAccent text-themeWhite flex items-center justify-center text-lg shrink-0">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-base font-bold text-themeText">24×7 Power Backup</h3>
+                        <p class="text-xs text-themeMuted mt-1 leading-relaxed">Instant inverter & generator support with zero downtime.</p>
+                    </div>
+                </div>
+
+                <div class="p-5 sm:p-6 rounded-2xl bg-themeWhite border border-themeBorder card-hover flex items-start gap-4">
+                    <div class="w-11 h-11 rounded-xl bg-themeBlue text-themeWhite flex items-center justify-center text-lg shrink-0">
+                        <i class="fa-solid fa-droplet"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-base font-bold text-themeText">RO Water & Clean Washroom</h3>
+                        <p class="text-xs text-themeMuted mt-1 leading-relaxed">Purified drinking water and hygienic sanitized facilities.</p>
+                    </div>
+                </div>
+
+                <div class="p-5 sm:p-6 rounded-2xl bg-themeWhite border border-themeBorder card-hover flex items-start gap-4">
+                    <div class="w-11 h-11 rounded-xl bg-themeAccent text-themeWhite flex items-center justify-center text-lg shrink-0">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-base font-bold text-themeText">CCTV & Personal Lockers</h3>
+                        <p class="text-xs text-themeMuted mt-1 leading-relaxed">24-hour camera monitoring with secure book storage.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 6. SHIFT TIMINGS (3 REGULAR + FULL DAY + CUSTOM TIME) ==================== -->
+    <section id="shifts" class="py-12 sm:py-16 bg-themeWhite border-b border-themeBorder">
+        <div class="app-container px-4 sm:px-6 lg:px-10">
+            
+            <div class="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
+                <span class="text-xs font-bold uppercase tracking-widest text-themeAccent">Flexible Schedule</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-themeBlue mt-1">
+                    Library <span class="text-themeAccent">Shift Timings</span>
+                </h2>
+                <p class="text-xs sm:text-sm text-themeMuted mt-2">
+                    Choose from our regular shifts, 24-hour full-day pass, or customize your own study hours.
+                </p>
+            </div>
+
+            <!-- Row 1: 3 Regular Shifts -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5">
+                
+                <div class="bg-themeSubtle p-5 sm:p-6 rounded-2xl border border-themeBorder card-hover">
+                    <span class="inline-block px-2.5 py-1 rounded-md bg-themeLightBlue text-themeBlue text-[11px] font-bold uppercase">Shift 01</span>
+                    <h3 class="text-lg font-bold text-themeText mt-3">Morning Batch</h3>
+                    <p class="text-sm font-semibold text-themeAccent mt-1">06:00 AM – 11:00 AM</p>
+                    <p class="text-xs text-themeMuted mt-2">5 Hours • Peaceful early start</p>
+                </div>
+
+                <div class="bg-themeSubtle p-5 sm:p-6 rounded-2xl border border-themeBorder card-hover">
+                    <span class="inline-block px-2.5 py-1 rounded-md bg-themeLightBlue text-themeBlue text-[11px] font-bold uppercase">Shift 02</span>
+                    <h3 class="text-lg font-bold text-themeText mt-3">Afternoon Batch</h3>
+                    <p class="text-sm font-semibold text-themeAccent mt-1">11:00 AM – 04:00 PM</p>
+                    <p class="text-xs text-themeMuted mt-2">5 Hours • Cool AC comfort</p>
+                </div>
+
+                <div class="bg-themeSubtle p-5 sm:p-6 rounded-2xl border border-themeBorder card-hover">
+                    <span class="inline-block px-2.5 py-1 rounded-md bg-themeLightBlue text-themeBlue text-[11px] font-bold uppercase">Shift 03</span>
+                    <h3 class="text-lg font-bold text-themeText mt-3">Evening Batch</h3>
+                    <p class="text-sm font-semibold text-themeAccent mt-1">04:00 PM – 09:00 PM</p>
+                    <p class="text-xs text-themeMuted mt-2">5 Hours • Focused evening study</p>
+                </div>
+
+            </div>
+
+            <!-- Row 2: Full-Day & Custom Time Options -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5 mt-4 sm:mt-5">
+                
+                <div class="bg-themeBlue text-themeWhite p-5 sm:p-6 rounded-2xl border-2 border-themeAccent shadow-md card-hover flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block px-2.5 py-1 rounded-md bg-themeAccent text-themeWhite text-[11px] font-bold uppercase">24×7 Access</span>
+                        <h3 class="text-xl font-bold mt-3">Full-Day Reserved</h3>
+                        <p class="text-sm font-semibold text-sky-300 mt-1">Open 24 Hours</p>
+                        <p class="text-xs text-blue-200 mt-2 leading-relaxed">Permanent fixed desk anytime—study day or night without shift limits.</p>
+                    </div>
+                </div>
+
+                <div class="bg-themeSubtle p-5 sm:p-6 rounded-2xl border-2 border-dashed border-themeAccent card-hover flex flex-col justify-between gap-4">
+                    <div>
+                        <span class="inline-block px-2.5 py-1 rounded-md bg-themeAccent text-themeWhite text-[11px] font-bold uppercase">
+                            <i class="fa-solid fa-sliders mr-1"></i> Flexible Plan
+                        </span>
+                        <h3 class="text-xl font-bold text-themeBlue mt-3">Customize Your Timing</h3>
+                        <p class="text-sm font-semibold text-themeAccent mt-1">Choose Your Own Hours</p>
+                        <p class="text-xs text-themeMuted mt-2 leading-relaxed">Need a double shift, late-night slot, or custom study hours? We offer tailored timings to fit your schedule.</p>
+                    </div>
+                    <div>
+                        <a href="https://wa.me/919296085123?text=Hello%20Mahaveer%20Library%2C%20I%20want%20to%20inquire%20about%20a%20Custom%20Shift%20Timing." target="_blank" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-themeBlue hover:bg-themeAccent text-themeWhite text-xs font-bold transition shadow-sm">
+                            <i class="fa-brands fa-whatsapp text-sm text-emerald-400"></i>
+                            <span>Ask for Custom Timing</span>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 7. GOOGLE MAP & LOCATION ==================== -->
+    <section id="location" class="py-12 sm:py-16 bg-themeSubtle">
+        <div class="app-container px-4 sm:px-6 lg:px-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center">
+                
+                <!-- Location Info -->
+                <div class="lg:col-span-5 space-y-4 sm:space-y-5">
+                    <span class="text-xs font-bold uppercase tracking-widest text-themeAccent">Campus Location</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-themeBlue">
+                        Find Us in Rajendra Nagar, Patna
+                    </h2>
+
+                    <div class="space-y-3">
+                        <div class="flex items-start gap-3.5 p-3.5 rounded-xl bg-themeWhite border border-themeBorder">
+                            <i class="fa-solid fa-location-dot text-themeAccent text-lg mt-0.5"></i>
+                            <div>
+                                <h4 class="text-xs font-bold uppercase text-themeBlue">Address</h4>
+                                <p class="text-sm text-themeText font-medium mt-0.5">1, Bahadurpur Rd, Rajendra Nagar, Patna, Bihar 800006</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3.5 p-3.5 rounded-xl bg-themeWhite border border-themeBorder">
+                            <i class="fa-solid fa-phone text-themeBlue text-lg mt-0.5"></i>
+                            <div>
+                                <h4 class="text-xs font-bold uppercase text-themeBlue">Contact Number</h4>
+                                <p class="text-sm text-themeText font-medium mt-0.5">+91 92960 85123</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3.5 p-3.5 rounded-xl bg-themeWhite border border-themeBorder">
+                            <i class="fa-regular fa-clock text-themeAccent text-lg mt-0.5"></i>
+                            <div>
+                                <h4 class="text-xs font-bold uppercase text-themeBlue">Opening Hours</h4>
+                                <p class="text-sm text-themeText font-medium mt-0.5">Open 24 Hours (All 7 Days)</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="https://www.google.com/maps/search/?api=1&query=MAHAVEER+LIBRARY+1+Bahadurpur+Rd+Rajendra+Nagar+Patna+Bihar+800006" target="_blank" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-themeBlue text-themeWhite text-xs font-bold uppercase tracking-wider hover:bg-themeBlueHover transition shadow-sm">
+                        <i class="fa-solid fa-diamond-turn-right text-sky-400"></i>
+                        <span>Open in Google Maps</span>
+                    </a>
+                </div>
+
+                <!-- Embedded Google Map -->
+                <div class="lg:col-span-7">
+                    <div class="rounded-2xl overflow-hidden border border-themeBorder shadow-lg h-[300px] sm:h-[380px] lg:h-[420px]">
+                        <iframe 
+                            src="https://maps.google.com/maps?q=MAHAVEER%20LIBRARY,%201,%20Bahadurpur%20Rd,%20Rajendra%20Nagar,%20Patna,%20Bihar%20800006&t=&z=16&ie=UTF8&iwloc=&output=embed" 
+                            class="w-full h-full border-0" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 8. FOOTER WITH TERMS & POLICIES ==================== -->
+    <footer class="bg-themeBlue text-themeWhite border-t-4 border-themeAccent w-full">
+        <div class="app-container px-4 sm:px-6 lg:px-10 py-10 sm:py-12">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                
+                <!-- Brand -->
+                <div class="space-y-3 select-none">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-8 h-8 rounded-lg bg-themeWhite text-themeBlue flex items-center justify-center text-sm font-bold">
+                            <i class="fa-solid fa-book-open-reader"></i>
+                        </div>
+                        <span class="font-heading text-lg font-extrabold tracking-tight">
+                            Mahaveer <span class="text-sky-400">Library</span>
+                        </span>
+                    </div>
+                    <p class="text-blue-200 text-xs leading-relaxed">
+                        Peaceful, air-conditioned 24-hour self-study center at 1, Bahadurpur Rd, Rajendra Nagar, Patna.
+                    </p>
+                    <div class="flex items-center gap-2.5 pt-1">
+                        <a href="https://wa.me/919296085123" target="_blank" aria-label="WhatsApp" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-themeAccent flex items-center justify-center text-xs transition"><i class="fa-brands fa-whatsapp"></i></a>
+                        <a href="tel:+919296085123" aria-label="Call" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-themeAccent flex items-center justify-center text-xs transition"><i class="fa-solid fa-phone"></i></a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-themeWhite mb-3">Quick Links</h4>
+                    <ul class="space-y-2 text-xs text-blue-200">
+                        <li><a href="#home" class="hover:text-themeWhite transition">Home</a></li>
+                        <li><a href="#tour" class="hover:text-themeWhite transition">Campus Tour</a></li>
+                        <li><a href="#facilities" class="hover:text-themeWhite transition">Facilities</a></li>
+                        <li><a href="#shifts" class="hover:text-themeWhite transition">Shift Timings</a></li>
+                        <li><a href="#location" class="hover:text-themeWhite transition">Location Map</a></li>
+                    </ul>
+                </div>
+
+                <!-- Terms & Policies -->
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-themeWhite mb-3">Legal & Policies</h4>
+                    <ul class="space-y-2 text-xs text-blue-200">
+                        <li><button onclick="openPolicyModal('terms')" class="hover:text-themeWhite transition cursor-pointer">Terms & Conditions</button></li>
+                        <li><button onclick="openPolicyModal('privacy')" class="hover:text-themeWhite transition cursor-pointer">Privacy Policy</button></li>
+                        <li><button onclick="openPolicyModal('rules')" class="hover:text-themeWhite transition cursor-pointer">Library Rules & Conduct</button></li>
+                        <li><button onclick="openPolicyModal('refund')" class="hover:text-themeWhite transition cursor-pointer">Membership & Refund Policy</button></li>
+                    </ul>
+                </div>
+
+                <!-- Direct Portal Link -->
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-themeWhite mb-3">Portal</h4>
+                    <ul class="space-y-2 text-xs text-blue-200">
+                        <li>
+                            <a href="admin.html" class="hover:text-themeWhite transition flex items-center gap-2">
+                                <i class="fa-solid fa-angle-right text-sky-400"></i>
+                                <span>Admin Portal</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <!-- Copyright & Legal Strip -->
+            <div class="mt-8 sm:mt-10 pt-5 border-t border-white/15 flex flex-col sm:flex-row justify-between items-center text-[11px] text-blue-200 gap-3 text-center">
+                <p>&copy; 2026 <strong class="text-themeWhite">Mahaveer Library</strong>, Rajendra Nagar, Patna. All rights reserved.</p>
+                <div class="flex items-center gap-4">
+                    <button onclick="openPolicyModal('terms')" class="hover:text-themeWhite transition cursor-pointer">Terms</button>
+                    <button onclick="openPolicyModal('privacy')" class="hover:text-themeWhite transition cursor-pointer">Privacy</button>
+                    <button onclick="openPolicyModal('rules')" class="hover:text-themeWhite transition cursor-pointer">Rules</button>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== 9. POLICY READER MODAL ==================== -->
+    <div id="policyModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4">
+        <div class="bg-themeWhite w-full max-w-md rounded-2xl shadow-2xl overflow-hidden border border-themeBorder">
+            <div class="bg-themeBlue px-5 py-4 text-themeWhite flex justify-between items-center border-b-2 border-themeAccent">
+                <h3 id="policyTitle" class="text-base font-bold">Terms & Conditions</h3>
+                <button onclick="closePolicyModal()" class="text-white/80 hover:text-white text-base cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div id="policyContent" class="p-5 text-xs text-themeMuted space-y-2.5 max-h-[60vh] overflow-y-auto leading-relaxed">
+                <!-- Populated via JS -->
+            </div>
+            <div class="px-5 py-3 bg-themeSubtle border-t border-themeBorder flex justify-end">
+                <button onclick="closePolicyModal()" class="px-4 py-1.5 rounded-lg bg-themeBlue text-themeWhite text-xs font-semibold hover:bg-themeBlueHover cursor-pointer">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 10. JAVASCRIPT LOGIC ==================== -->
+    <script>
+        function toggleMobileMenu() {
+            document.getElementById('mobileMenu').classList.toggle('hidden');
+        }
+
+        const campusVideo = document.getElementById('campusVideo');
+        let userManuallyMuted = false;
+
+        function updateSoundButtonUI() {
+            const icon = document.getElementById('videoSoundIcon');
+            const label = document.getElementById('videoSoundLabel');
+            if (!campusVideo) return;
+            if (campusVideo.muted) {
+                icon.className = 'fa-solid fa-volume-xmark';
+                label.innerText = 'Tap for Sound';
+            } else {
+                icon.className = 'fa-solid fa-volume-high';
+                label.innerText = 'Sound On';
+            }
+        }
+
+        function toggleVideoSound() {
+            if (!campusVideo) return;
+            campusVideo.muted = !campusVideo.muted;
+            userManuallyMuted = campusVideo.muted;
+            updateSoundButtonUI();
+            if (!campusVideo.muted) {
+                campusVideo.play().catch(() => {});
+            }
+        }
+
+        // Try auto-playing WITH SOUND when scrolled into view; fallback to muted if browser blocks before first tap
+        function attemptSmartPlay() {
+            if (!campusVideo) return;
+            campusVideo.muted = userManuallyMuted;
+            const playPromise = campusVideo.play();
+            if (playPromise !== undefined) {
+                playPromise.then(() => {
+                    updateSoundButtonUI();
+                }).catch(() => {
+                    // Browser blocked unmuted autoplay before user interaction -> play muted & unmute on first tap anywhere
+                    campusVideo.muted = true;
+                    updateSoundButtonUI();
+                    campusVideo.play().catch(() => {});
+                });
+            }
+        }
+
+        // Auto-unmute on very first touch/click anywhere on the page (if user hasn't manually muted)
+        function unlockAudioOnFirstInteraction() {
+            if (campusVideo && !userManuallyMuted && campusVideo.muted) {
+                campusVideo.muted = false;
+                updateSoundButtonUI();
+            }
+            window.removeEventListener('click', unlockAudioOnFirstInteraction);
+            window.removeEventListener('touchstart', unlockAudioOnFirstInteraction);
+        }
+        window.addEventListener('click', unlockAudioOnFirstInteraction, { passive: true });
+        window.addEventListener('touchstart', unlockAudioOnFirstInteraction, { passive: true });
+
+        // Scroll-Triggered Auto-Play & Auto-Pause
+        if (campusVideo && 'IntersectionObserver' in window) {
+            const videoObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        attemptSmartPlay();
+                    } else {
+                        campusVideo.pause();
+                    }
+                });
+            }, { threshold: 0.45 });
+
+            videoObserver.observe(campusVideo);
+        }
+
+        // Policy Modal Content
+        const policies = {
+            terms: {
+                title: 'Terms & Conditions',
+                body: `
+                    <p><strong>1. Registration:</strong> Admission is subject to valid ID verification and seat availability.</p>
+                    <p><strong>2. Shift Timing:</strong> Members must follow their allotted shift schedule.</p>
+                    <p><strong>3. Non-Transferable:</strong> Seats and login IDs cannot be shared with outsiders.</p>
+                    <p><strong>4. Property Care:</strong> Any damage to library desks or electronics is chargeable.</p>
+                `
+            },
+            privacy: {
+                title: 'Privacy Policy',
+                body: `
+                    <p><strong>1. Data Usage:</strong> Student details are collected strictly for library records and security.</p>
+                    <p><strong>2. Confidentiality:</strong> Personal information is never shared with third parties.</p>
+                    <p><strong>3. CCTV Monitoring:</strong> Common halls are under CCTV surveillance for member safety.</p>
+                `
+            },
+            rules: {
+                title: 'Library Rules & Conduct',
+                body: `
+                    <p><strong>1. Pin-Drop Silence:</strong> Keep phones on silent mode; phone calls are not allowed inside the hall.</p>
+                    <p><strong>2. Cleanliness:</strong> Eating meals inside the study zone is prohibited.</p>
+                    <p><strong>3. Belongings:</strong> Keep your laptops and books secure; management is not liable for unattended items.</p>
+                `
+            },
+            refund: {
+                title: 'Membership & Refund Policy',
+                body: `
+                    <p><strong>1. Timely Renewal:</strong> Fees must be paid before the due date to retain your seat.</p>
+                    <p><strong>2. No Refunds:</strong> Membership fees are non-refundable and non-transferable once paid.</p>
+                    <p><strong>3. Grace Period:</strong> Unpaid seats past the due date may be reassigned.</p>
+                `
+            }
+        };
+
+        function openPolicyModal(type) {
+            const modal = document.getElementById('policyModal');
+            document.getElementById('policyTitle').innerText = policies[type].title;
+            document.getElementById('policyContent').innerHTML = policies[type].body;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closePolicyModal() {
+            const modal = document.getElementById('policyModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        window.onclick = function(event) {
+            const policyModal = document.getElementById('policyModal');
+            if (event.target === policyModal) closePolicyModal();
+        }
+
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') closePolicyModal();
+        });
+    </script>
+
+</body>
+</html>
