@@ -60,12 +60,15 @@
             font-family: 'Plus Jakarta Sans', sans-serif;
         }
 
-        @keyframes pulseRed {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.4; }
+        @keyframes pulseAlert {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.45; transform: scale(0.97); }
         }
         .overdue-blink {
-            animation: pulseRed 1.4s infinite ease-in-out;
+            animation: pulseAlert 1.3s infinite ease-in-out;
+        }
+        .orange-blink {
+            animation: pulseAlert 1.2s infinite ease-in-out;
         }
 
         .seat-box {
@@ -156,14 +159,19 @@
             </div>
 
             <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-                <a href="summary.html" class="inline-flex items-center gap-1.5 px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg sm:rounded-xl bg-themeSubtle border border-themeBorder text-themeBlue text-xs font-bold hover:bg-themeBlue hover:text-themeWhite transition shrink-0">
+                <button type="button" onclick="openEnquiryModal()" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-lg sm:rounded-xl bg-themeAccent text-themeWhite text-xs font-bold hover:bg-themeAccentHover transition cursor-pointer shrink-0 shadow-2xs">
+                    <i class="fa-solid fa-user-pen"></i>
+                    <span>Enquiry</span>
+                </button>
+
+                <a href="summary.html" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-lg sm:rounded-xl bg-themeSubtle border border-themeBorder text-themeBlue text-xs font-bold hover:bg-themeBlue hover:text-themeWhite transition shrink-0">
                     <i class="fa-solid fa-chart-pie text-themeAccent"></i>
                     <span>Summary</span>
                 </a>
 
-                <button onclick="logoutAdmin()" aria-label="Logout" class="inline-flex items-center gap-1.5 px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg sm:rounded-xl bg-red-50 border border-red-200 text-red-600 text-xs font-bold hover:bg-red-600 hover:text-themeWhite transition cursor-pointer shrink-0">
+                <button onclick="logoutAdmin()" aria-label="Logout" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-lg sm:rounded-xl bg-red-50 border border-red-200 text-red-600 text-xs font-bold hover:bg-red-600 hover:text-themeWhite transition cursor-pointer shrink-0">
                     <i class="fa-solid fa-right-from-bracket"></i>
-                    <span>Logout</span>
+                    <span class="hidden sm:inline">Logout</span>
                 </button>
             </div>
 
@@ -178,15 +186,15 @@
             <div class="absolute right-0 top-0 w-28 sm:w-44 h-28 sm:h-44 bg-themeAccent/25 rounded-bl-full pointer-events-none"></div>
             <div class="relative z-10 flex items-center justify-between gap-3">
                 <div class="min-w-0">
-                    <span class="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-sky-300">Welcome Back</span>
+                    <span class="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-amber-200">Welcome Back</span>
                     <h1 id="bannerLibTitle" class="font-heading text-lg sm:text-2xl lg:text-3xl font-extrabold leading-tight truncate mt-0.5">
                         Mahaveer Library
                     </h1>
-                    <p id="bannerLibAddress" class="text-[11px] sm:text-xs lg:text-sm text-blue-100 mt-0.5 truncate">
-                        <i class="fa-solid fa-location-dot text-sky-400 mr-1"></i> 1, Bahadurpur Rd, Rajendra Nagar, Patna • Open 24 Hours
+                    <p id="bannerLibAddress" class="text-[11px] sm:text-xs lg:text-sm text-orange-100 mt-0.5 truncate">
+                        <i class="fa-solid fa-location-dot text-amber-300 mr-1"></i> 1, Bahadurpur Rd, Rajendra Nagar, Patna • Open 24 Hours
                     </p>
                 </div>
-                <div class="hidden sm:flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-white/10 text-xs font-semibold text-sky-200 shrink-0">
+                <div class="hidden sm:flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-white/10 text-xs font-semibold text-amber-200 shrink-0">
                     <span class="w-2 h-2 rounded-full bg-emerald-400"></span> Cloud Synced
                 </div>
             </div>
@@ -205,7 +213,7 @@
                         </div>
                         <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg sm:rounded-xl bg-themeBlue text-themeWhite text-xs font-extrabold group-hover:bg-themeAccent transition shrink-0">
                             <span>MAP</span>
-                            <i class="fa-solid fa-arrow-right text-sky-300 text-[9px]"></i>
+                            <i class="fa-solid fa-arrow-right text-amber-200 text-[9px]"></i>
                         </span>
                     </div>
 
@@ -225,7 +233,7 @@
                         <p class="text-[9px] sm:text-[10px] font-bold uppercase text-themeMuted">Total</p>
                         <p id="kpiTotalSeats" class="font-heading text-sm sm:text-lg font-extrabold text-themeText">181</p>
                     </div>
-                    <div class="py-1.5 sm:py-2 px-1.5 rounded-xl bg-blue-100/70">
+                    <div class="py-1.5 sm:py-2 px-1.5 rounded-xl bg-orange-100/80">
                         <p class="text-[9px] sm:text-[10px] font-bold uppercase text-themeAccent">Occupied</p>
                         <p id="kpiOccupiedSeats" class="font-heading text-sm sm:text-lg font-extrabold text-themeAccent">0</p>
                     </div>
@@ -253,7 +261,7 @@
                     <h3 id="kpiOverdueCount" class="font-heading text-2xl sm:text-3xl lg:text-4xl font-extrabold text-red-600 mt-0.5">0</h3>
                 </div>
                 <p class="text-[10px] sm:text-xs text-themeMuted mt-2.5 pt-2 border-t border-themeBorder truncate">
-                    Expired memberships
+                    5-day grace & expired
                 </p>
             </div>
 
@@ -290,7 +298,7 @@
                     </div>
                     <div class="min-w-0">
                         <h3 class="font-heading text-sm sm:text-base lg:text-lg font-extrabold tracking-tight truncate">ADD NEW STUDENT</h3>
-                        <p class="text-[11px] sm:text-xs text-blue-100 truncate">Assign seat & new admission</p>
+                        <p class="text-[11px] sm:text-xs text-orange-100 truncate">Assign seat & new admission</p>
                     </div>
                 </div>
                 <i class="fa-solid fa-chevron-right text-sm opacity-80 group-hover:translate-x-1 transition shrink-0"></i>
@@ -303,10 +311,10 @@
                     </div>
                     <div class="min-w-0">
                         <h3 class="font-heading text-sm sm:text-base lg:text-lg font-extrabold tracking-tight truncate">VIEW ALL STUDENTS</h3>
-                        <p class="text-[11px] sm:text-xs text-blue-200 truncate">Search records & collect fees</p>
+                        <p class="text-[11px] sm:text-xs text-orange-200 truncate">Search records & collect fees</p>
                     </div>
                 </div>
-                <i class="fa-solid fa-chevron-right text-sm text-sky-400 group-hover:translate-x-1 transition shrink-0"></i>
+                <i class="fa-solid fa-chevron-right text-sm text-amber-300 group-hover:translate-x-1 transition shrink-0"></i>
             </a>
 
         </div>
@@ -315,7 +323,7 @@
 
     <!-- ==================== 5. COMPACT FOOTER ==================== -->
     <footer class="bg-themeBlue text-themeWhite border-t-2 border-themeAccent py-3 mt-5 w-full">
-        <div class="app-container px-4 sm:px-6 lg:px-10 flex flex-col sm:flex-row justify-between items-center gap-1 text-[11px] text-blue-200 text-center">
+        <div class="app-container px-4 sm:px-6 lg:px-10 flex flex-col sm:flex-row justify-between items-center gap-1 text-[11px] text-orange-200 text-center">
             <p><strong class="text-themeWhite">Mahaveer Library</strong> • Owner Portal</p>
             <p>&copy; 2026 Rajendra Nagar, Patna</p>
         </div>
@@ -350,37 +358,36 @@
                 <div class="rounded-2xl bg-themeSubtle/80 border border-themeBorder p-3 sm:p-3.5 space-y-2.5">
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <span class="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-themeBlue">
-                            <i class="fa-regular fa-clock text-themeAccent mr-1"></i> Filter Map by Shift
+                            <i class="fa-regular fa-clock text-themeAccent mr-1"></i> Select Shift View
                         </span>
-                        <div id="mapFilterLegend" class="flex flex-wrap items-center gap-2 text-[10px] font-bold">
+                        <div id="mapFilterLegend" class="flex flex-wrap items-center gap-2.5 text-[10px] font-bold">
                             <span class="flex items-center gap-1 text-themeBlue"><i class="w-2.5 h-2.5 rounded-xs bg-themeWhite border border-themeBlue inline-block"></i>All Free</span>
-                            <span class="flex items-center gap-1 text-amber-700"><i class="w-2.5 h-2.5 rounded-xs bg-amber-200 border border-amber-500 inline-block"></i>Partial</span>
-                            <span class="flex items-center gap-1 text-themeAccent"><i class="w-2.5 h-2.5 rounded-xs bg-themeAccent inline-block"></i>Full</span>
-                            <span class="flex items-center gap-1 text-red-600"><i class="w-2.5 h-2.5 rounded-xs bg-red-600 overdue-blink inline-block"></i>Overdue</span>
+                            <span class="flex items-center gap-1 text-themeAccent"><i class="w-2.5 h-2.5 rounded-xs bg-themeAccent inline-block"></i>Shift Free (Partial)</span>
+                            <span class="flex items-center gap-1 text-red-600"><i class="w-2.5 h-2.5 rounded-xs bg-red-600 inline-block"></i>Full Booked</span>
                         </div>
                     </div>
 
                     <!-- Shift Buttons -->
                     <div class="grid grid-cols-2 sm:grid-cols-5 gap-1.5 sm:gap-2">
                         <button type="button" onclick="setMapShiftFilter('all', this)" class="map-shift-btn px-2.5 py-2 rounded-xl border-2 border-themeBlue bg-themeBlue text-themeWhite text-left transition cursor-pointer shadow-2xs">
-                            <span class="block text-[11px] font-extrabold leading-tight">All Shifts</span>
-                            <span class="block text-[9px] opacity-85">Full overview</span>
+                            <span class="map-btn-title block text-[11px] font-extrabold leading-tight text-themeWhite">All Shifts</span>
+                            <span class="map-btn-sub block text-[9px] font-semibold text-amber-200 mt-0.5">Full overview</span>
                         </button>
                         <button type="button" onclick="setMapShiftFilter('morning', this)" class="map-shift-btn px-2.5 py-2 rounded-xl border border-themeBorder bg-themeWhite text-themeBlue hover:border-themeAccent text-left transition cursor-pointer">
-                            <span class="block text-[11px] font-extrabold leading-tight">Morning</span>
-                            <span class="block text-[9px] text-themeMuted">06 AM – 11 AM</span>
+                            <span class="map-btn-title block text-[11px] font-extrabold leading-tight text-themeBlue">Morning</span>
+                            <span class="map-btn-sub block text-[9px] font-medium text-themeMuted mt-0.5">06 AM – 11 AM</span>
                         </button>
                         <button type="button" onclick="setMapShiftFilter('afternoon', this)" class="map-shift-btn px-2.5 py-2 rounded-xl border border-themeBorder bg-themeWhite text-themeBlue hover:border-themeAccent text-left transition cursor-pointer">
-                            <span class="block text-[11px] font-extrabold leading-tight">Afternoon</span>
-                            <span class="block text-[9px] text-themeMuted">11 AM – 04 PM</span>
+                            <span class="map-btn-title block text-[11px] font-extrabold leading-tight text-themeBlue">Afternoon</span>
+                            <span class="map-btn-sub block text-[9px] font-medium text-themeMuted mt-0.5">11 AM – 04 PM</span>
                         </button>
                         <button type="button" onclick="setMapShiftFilter('evening', this)" class="map-shift-btn px-2.5 py-2 rounded-xl border border-themeBorder bg-themeWhite text-themeBlue hover:border-themeAccent text-left transition cursor-pointer">
-                            <span class="block text-[11px] font-extrabold leading-tight">Evening</span>
-                            <span class="block text-[9px] text-themeMuted">04 PM – 09 PM</span>
+                            <span class="map-btn-title block text-[11px] font-extrabold leading-tight text-themeBlue">Evening</span>
+                            <span class="map-btn-sub block text-[9px] font-medium text-themeMuted mt-0.5">04 PM – 09 PM</span>
                         </button>
                         <button type="button" onclick="setMapShiftFilter('custom', this)" class="map-shift-btn col-span-2 sm:col-span-1 px-2.5 py-2 rounded-xl border border-dashed border-themeAccent bg-themeWhite text-themeBlue hover:bg-themeLightBlue/40 text-left transition cursor-pointer">
-                            <span class="block text-[11px] font-extrabold leading-tight"><i class="fa-solid fa-sliders text-themeAccent mr-1"></i>Custom</span>
-                            <span class="block text-[9px] text-themeMuted">Check custom hours</span>
+                            <span class="map-btn-title block text-[11px] font-extrabold leading-tight text-themeBlue"><i class="fa-solid fa-sliders text-themeAccent mr-1"></i>Custom</span>
+                            <span class="map-btn-sub block text-[9px] font-medium text-themeMuted mt-0.5">Check custom hours</span>
                         </button>
                     </div>
 
@@ -475,6 +482,7 @@
                         <div class="flex flex-wrap items-center gap-1.5">
                             <span id="detailIdBadge" class="px-2 py-0.5 rounded bg-black/20 text-[9px] sm:text-[10px] font-bold uppercase">S.NO: 001</span>
                             <span id="detailSeatPill" class="px-2 py-0.5 rounded bg-black/25 text-[9px] sm:text-[10px] font-extrabold uppercase">SEAT #12</span>
+                            <span id="detailPlanBadge" class="hidden px-2 py-0.5 rounded bg-black/25 text-[9px] sm:text-[10px] font-extrabold uppercase">1 MONTH</span>
                             <span id="detailStatusBadge" class="px-2 py-0.5 rounded bg-white text-emerald-700 text-[9px] sm:text-[10px] font-extrabold uppercase">PAID</span>
                         </div>
                         <h2 id="detailNameText" class="font-heading text-base sm:text-xl font-extrabold mt-0.5 truncate">Student Name</h2>
@@ -492,13 +500,64 @@
         </div>
     </div>
 
-    <!-- ==================== 9. FIREBASE + DASHBOARD ENGINE ==================== -->
+    <!-- ==================== 9. POPUP MODAL 4: ADD WALK-IN STUDENT ENQUIRY ==================== -->
+    <div id="addEnquiryModal" class="fixed inset-0 z-[65] hidden items-end sm:items-center justify-center bg-slate-900/75 backdrop-blur-xs p-0 sm:p-5">
+        <div class="bg-themeWhite w-full max-w-md rounded-t-3xl sm:rounded-3xl border-t-2 sm:border-2 border-themeAccent shadow-2xl overflow-hidden modal-animate">
+            <div class="px-5 py-4 bg-themeBlue text-themeWhite flex items-center justify-between border-b-2 border-themeAccent">
+                <div>
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-amber-200 block">Walk-In Visitor</span>
+                    <h3 class="font-heading text-lg font-extrabold">Add Student Enquiry</h3>
+                </div>
+                <button type="button" onclick="closeEnquiryModal()" aria-label="Close" class="w-8 h-8 rounded-xl bg-white/15 hover:bg-white/25 text-themeWhite flex items-center justify-center text-sm cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form id="dashboardEnquiryForm" onsubmit="saveStudentEnquiry(event)" class="p-5 space-y-4">
+                <div>
+                    <label for="enqVisitorName" class="block text-[11px] font-bold uppercase tracking-wider text-themeText mb-1.5">
+                        Student Name <span class="text-red-500">*</span>
+                    </label>
+                    <input type="text" id="enqVisitorName" required placeholder="Enter student full name" class="w-full px-3.5 py-2.5 rounded-xl border border-themeBorder bg-themeSubtle/40 focus:bg-themeWhite focus:outline-none focus:border-themeAccent text-sm font-semibold">
+                </div>
+
+                <div>
+                    <label for="enqVisitorPhone" class="block text-[11px] font-bold uppercase tracking-wider text-themeText mb-1.5">
+                        Mobile Number <span class="text-red-500">*</span>
+                    </label>
+                    <input type="tel" id="enqVisitorPhone" required pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number" class="w-full px-3.5 py-2.5 rounded-xl border border-themeBorder bg-themeSubtle/40 focus:bg-themeWhite focus:outline-none focus:border-themeAccent text-sm font-semibold">
+                </div>
+
+                <div>
+                    <label for="enqVisitorNote" class="block text-[11px] font-bold uppercase tracking-wider text-themeText mb-1.5">
+                        Preferred Shift / Note (Optional)
+                    </label>
+                    <input type="text" id="enqVisitorNote" placeholder="e.g. Morning shift, Full day, Exam prep" class="w-full px-3.5 py-2.5 rounded-xl border border-themeBorder bg-themeSubtle/40 focus:bg-themeWhite focus:outline-none focus:border-themeAccent text-sm font-medium">
+                </div>
+
+                <div id="enqSaveStatus" class="hidden text-xs font-bold p-2.5 rounded-xl text-center"></div>
+
+                <div class="flex items-center justify-end gap-2 pt-1">
+                    <button type="button" onclick="closeEnquiryModal()" class="px-4 py-2.5 rounded-xl bg-themeSubtle border border-themeBorder text-xs font-bold text-themeMuted cursor-pointer">
+                        Cancel
+                    </button>
+                    <button type="submit" id="saveEnquiryBtn" class="px-5 py-2.5 rounded-xl bg-themeAccent hover:bg-themeAccentHover text-themeWhite font-heading font-bold text-xs shadow-sm cursor-pointer flex items-center gap-1.5">
+                        <i class="fa-solid fa-floppy-disk"></i>
+                        <span>Save Enquiry</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== 10. FIREBASE + DASHBOARD ENGINE ==================== -->
     <script type="module">
         import {
             db,
             collection,
             doc,
             getDocs,
+            setDoc,
             updateDoc,
             deleteDoc,
             protectAdminPage,
@@ -577,37 +636,77 @@
             return full ? `${shiftObj.name} (${shiftObj.time})` : shiftObj.name;
         }
 
+        // 5-Day Grace Period & Expiry Info for both Overdue and Dues
         function getStudentGraceInfo(stu) {
-            if (stu.feeStatus === 'overdue') {
-                const today = new Date();
-                today.setHours(0, 0, 0, 0);
-                const exp = stu.validTill ? new Date(stu.validTill) : today;
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+
+            let diffDays = 0;
+            if (stu.validTill) {
+                const exp = new Date(stu.validTill);
                 exp.setHours(0, 0, 0, 0);
-                const diffDays = Math.max(0, Math.floor((today - exp) / (1000 * 60 * 60 * 24)));
-                const graceLeft = Math.max(0, 5 - diffDays);
+                diffDays = Math.floor((today - exp) / (1000 * 60 * 60 * 24));
+            }
+
+            if (stu.feeStatus === 'overdue') {
+                const daysExpired = Math.max(0, diffDays);
+                const graceLeft = Math.max(0, 5 - daysExpired);
+                const subText = daysExpired === 0
+                    ? `Expires today • 5d grace period`
+                    : (graceLeft > 0
+                        ? `Expired ${daysExpired}d ago • ${graceLeft}d grace left`
+                        : `Expired ${daysExpired}d ago • Grace period over`);
                 return {
                     shouldBlink: true,
-                    daysOverdue: diffDays,
+                    daysExpired,
                     graceLeft,
-                    label: graceLeft > 0 ? `OVERDUE • ${graceLeft}d Grace Left` : `OVERDUE (${diffDays}d)`
+                    badgeLabel: graceLeft > 0 ? `${graceLeft}d Grace Left` : `Expired ${daysExpired}d`,
+                    subText
                 };
             }
-            return { shouldBlink: false, daysOverdue: 0, graceLeft: 5, label: stu.feeStatus.toUpperCase() };
+
+            if (stu.feeStatus === 'dues') {
+                const refDateStr = stu.dueSinceDate || stu.joinDate;
+                let daysSinceDue = 0;
+                if (refDateStr) {
+                    const ref = new Date(refDateStr);
+                    ref.setHours(0, 0, 0, 0);
+                    daysSinceDue = Math.max(0, Math.floor((today - ref) / (1000 * 60 * 60 * 24)));
+                }
+                const graceLeft = Math.max(0, 5 - daysSinceDue);
+                const expiryNote = diffDays < 0 ? ` • Plan ends in ${Math.abs(diffDays)}d` : '';
+                return {
+                    shouldBlink: true,
+                    daysExpired: 0,
+                    graceLeft,
+                    badgeLabel: graceLeft > 0 ? `Dues • ${graceLeft}d Grace` : `Dues Pending`,
+                    subText: `${graceLeft > 0 ? graceLeft + 'd seat grace left' : '5d grace crossed'}${expiryNote}`
+                };
+            }
+
+            const daysLeft = Math.max(0, Math.abs(diffDays));
+            return {
+                shouldBlink: false,
+                daysExpired: 0,
+                graceLeft: 5,
+                badgeLabel: 'PAID',
+                subText: stu.validTill ? `Expires in ${daysLeft}d (${stu.validTill})` : 'Active'
+            };
         }
 
         function getSeatState(seatNum) {
             const code = String(seatNum);
             const seatOccupants = studentsCache.filter(s => String(s.seat || '').trim() === code);
-            if (seatOccupants.length === 0) return { status: 'free', hasOverdue: false, occupants: [] };
+            if (seatOccupants.length === 0) return { status: 'free', hasAlert: false, occupants: [] };
 
-            const hasOverdue = seatOccupants.some(s => s.feeStatus === 'overdue');
+            const hasAlert = seatOccupants.some(s => s.feeStatus === 'overdue' || s.feeStatus === 'dues');
             const hasFullDay = seatOccupants.some(s => s.shift === 'fullday');
             const regularShiftsCount = 3;
 
             if (hasFullDay || seatOccupants.length >= regularShiftsCount) {
-                return { status: 'full', hasOverdue, occupants: seatOccupants };
+                return { status: 'full', hasAlert, occupants: seatOccupants };
             }
-            return { status: 'partial', hasOverdue, occupants: seatOccupants };
+            return { status: 'partial', hasAlert, occupants: seatOccupants };
         }
 
         function refreshDashboardKPIs() {
@@ -712,16 +811,18 @@
             return null;
         }
 
-        // Returns 'all_free' (White), 'shift_available' (Orange), or 'shift_booked' (Red)
+        // Returns 'all_free' (White), 'shift_available' (Orange Blink), or 'shift_booked' (Red)
         function getSeatShiftFilterStatus(seatNum) {
             const code = String(seatNum);
             const occupants = studentsCache.filter(s => String(s.seat || '').trim() === code);
 
-            // Empty seat -> White
+            // Completely empty seat -> White
             if (occupants.length === 0) return 'all_free';
 
-            // Full-day booked -> Red
-            if (occupants.some(s => s.shift === 'fullday')) return 'shift_booked';
+            // Full-day or all 3 regular shifts booked -> Red
+            if (occupants.some(s => s.shift === 'fullday') || occupants.length >= 3) {
+                return 'shift_booked';
+            }
 
             const filterRange = getSelectedFilterRange();
 
@@ -737,7 +838,7 @@
                 }
             }
 
-            // Other shifts have students, but selected shift is FREE -> Orange
+            // Partially booked seat where selected shift is AVAILABLE -> Orange Blink
             return 'shift_available';
         }
 
@@ -746,9 +847,18 @@
 
             document.querySelectorAll('.map-shift-btn').forEach(btn => {
                 btn.className = 'map-shift-btn px-2.5 py-2 rounded-xl border border-themeBorder bg-themeWhite text-themeBlue hover:border-themeAccent text-left transition cursor-pointer';
+                const titleEl = btn.querySelector('.map-btn-title');
+                const subEl = btn.querySelector('.map-btn-sub');
+                if (titleEl) titleEl.className = 'map-btn-title block text-[11px] font-extrabold leading-tight text-themeBlue';
+                if (subEl) subEl.className = 'map-btn-sub block text-[9px] font-medium text-themeMuted mt-0.5';
             });
+
             if (btnEl) {
                 btnEl.className = 'map-shift-btn px-2.5 py-2 rounded-xl border-2 border-themeBlue bg-themeBlue text-themeWhite text-left transition cursor-pointer shadow-2xs';
+                const titleEl = btnEl.querySelector('.map-btn-title');
+                const subEl = btnEl.querySelector('.map-btn-sub');
+                if (titleEl) titleEl.className = 'map-btn-title block text-[11px] font-extrabold leading-tight text-themeWhite';
+                if (subEl) subEl.className = 'map-btn-sub block text-[9px] font-semibold text-amber-200 mt-0.5';
             }
 
             const customBar = document.getElementById('mapCustomTimeBar');
@@ -761,15 +871,14 @@
                 if (shiftId === 'all') {
                     legend.innerHTML = `
                         <span class="flex items-center gap-1 text-themeBlue"><i class="w-2.5 h-2.5 rounded-xs bg-themeWhite border border-themeBlue inline-block"></i>All Free</span>
-                        <span class="flex items-center gap-1 text-amber-700"><i class="w-2.5 h-2.5 rounded-xs bg-amber-200 border border-amber-500 inline-block"></i>Partial</span>
-                        <span class="flex items-center gap-1 text-themeAccent"><i class="w-2.5 h-2.5 rounded-xs bg-themeAccent inline-block"></i>Full</span>
-                        <span class="flex items-center gap-1 text-red-600"><i class="w-2.5 h-2.5 rounded-xs bg-red-600 overdue-blink inline-block"></i>Overdue</span>
+                        <span class="flex items-center gap-1 text-themeAccent"><i class="w-2.5 h-2.5 rounded-xs bg-themeAccent inline-block"></i>Shift Free (Partial)</span>
+                        <span class="flex items-center gap-1 text-red-600"><i class="w-2.5 h-2.5 rounded-xs bg-red-600 inline-block"></i>Full Booked</span>
                     `;
                 } else {
                     legend.innerHTML = `
                         <span class="flex items-center gap-1 text-themeBlue"><i class="w-2.5 h-2.5 rounded-xs bg-themeWhite border border-themeBlue inline-block"></i>Empty Seat</span>
-                        <span class="flex items-center gap-1 text-themeAccent"><i class="w-2.5 h-2.5 rounded-xs bg-themeAccent inline-block"></i>Shift Free</span>
-                        <span class="flex items-center gap-1 text-red-600"><i class="w-2.5 h-2.5 rounded-xs bg-red-600 inline-block"></i>Shift Booked</span>
+                        <span class="flex items-center gap-1 text-themeAccent"><i class="w-2.5 h-2.5 rounded-xs bg-themeAccent orange-blink inline-block"></i>Selected Shift Free</span>
+                        <span class="flex items-center gap-1 text-red-600"><i class="w-2.5 h-2.5 rounded-xs bg-red-600 inline-block"></i>Shift / Full Booked</span>
                     `;
                 }
             }
@@ -803,30 +912,32 @@
                         let isLightBg = true;
 
                         if (mapShiftFilter === 'all') {
-                            if (state.hasOverdue) {
-                                colorClass = 'bg-red-600 border border-red-700 text-themeWhite overdue-blink';
-                                isLightBg = false;
-                            } else if (state.status === 'partial') {
-                                colorClass = 'bg-amber-200 border border-amber-500 text-amber-950';
-                                isLightBg = true;
-                            } else if (state.status === 'full') {
+                            const blinkClass = state.hasAlert ? 'overdue-blink' : '';
+                            if (state.status === 'free') {
                                 colorClass = isPremium
-                                    ? 'bg-gradient-to-r from-themeBlue to-themeAccent border-[1.5px] border-amber-400 text-themeWhite shadow-xs'
-                                    : 'bg-themeAccent border border-themeAccent text-themeWhite';
+                                    ? 'bg-gradient-to-b from-white to-amber-50 border-[1.5px] border-amber-400 text-amber-900 hover:border-amber-600 shadow-2xs'
+                                    : 'bg-themeWhite border border-themeBlue/40 text-themeBlue hover:border-themeBlue';
+                                isLightBg = true;
+                            } else if (state.status === 'partial') {
+                                colorClass = `bg-themeAccent border border-themeAccent text-themeWhite shadow-2xs ${blinkClass}`;
+                                isLightBg = false;
+                            } else if (state.status === 'full') {
+                                colorClass = `bg-red-600 border border-red-700 text-themeWhite shadow-xs ${blinkClass}`;
                                 isLightBg = false;
                             }
                         } else {
                             const filteredStatus = getSeatShiftFilterStatus(num);
+                            const alertBlink = state.hasAlert ? 'overdue-blink' : '';
                             if (filteredStatus === 'all_free') {
                                 colorClass = isPremium
                                     ? 'bg-gradient-to-b from-white to-amber-50 border-[1.5px] border-amber-400 text-amber-900 hover:border-amber-600 shadow-2xs'
                                     : 'bg-themeWhite border border-themeBlue/40 text-themeBlue hover:border-themeBlue';
                                 isLightBg = true;
                             } else if (filteredStatus === 'shift_available') {
-                                colorClass = 'bg-themeAccent border border-themeAccent text-themeWhite shadow-2xs';
+                                colorClass = 'bg-themeAccent border border-themeAccent text-themeWhite shadow-2xs orange-blink';
                                 isLightBg = false;
                             } else {
-                                colorClass = 'bg-red-600 border border-red-700 text-themeWhite';
+                                colorClass = `bg-red-600 border border-red-700 text-themeWhite ${alertBlink}`;
                                 isLightBg = false;
                             }
                         }
@@ -854,7 +965,7 @@
             const gridContainer = document.getElementById('ownerSeatGrid');
 
             const openStudents = studentsCache.filter(s => String(s.seat || '').trim().toUpperCase() === 'OPEN');
-            const openHasOverdue = openStudents.some(s => s.feeStatus === 'overdue');
+            const openHasAlert = openStudents.some(s => s.feeStatus === 'overdue' || s.feeStatus === 'dues');
             const isOpenSelected = String(selectedSeatInspector || '').trim().toUpperCase() === 'OPEN';
 
             const topRow = [25,24,23,22,21,20,19,18,17,16,15,14,13,12,11,10,9,8,7,6,5,4,3,2,1];
@@ -881,7 +992,7 @@
             const rightB6_R1 = [176,177,178,179,180,181];
 
             gridContainer.innerHTML = `
-                <button type="button" onclick="inspectSeat('OPEN')" class="w-full p-2.5 sm:p-3 rounded-xl border-2 transition cursor-pointer flex items-center justify-between gap-2 ${isOpenSelected ? 'bg-themeBlue border-themeBlue text-themeWhite ring-2 ring-themeAccent ring-offset-1' : (openHasOverdue ? 'bg-red-50 border-red-400 text-red-700' : 'bg-themeWhite border-dashed border-themeAccent text-themeBlue hover:bg-themeSubtle')}">
+                <button type="button" onclick="inspectSeat('OPEN')" class="w-full p-2.5 sm:p-3 rounded-xl border-2 transition cursor-pointer flex items-center justify-between gap-2 ${isOpenSelected ? 'bg-themeBlue border-themeBlue text-themeWhite ring-2 ring-themeAccent ring-offset-1' : (openHasAlert ? 'bg-red-50 border-red-400 text-red-700' : 'bg-themeWhite border-dashed border-themeAccent text-themeBlue hover:bg-themeSubtle')}">
                     <div class="flex items-center gap-2.5 text-left min-w-0">
                         <span class="w-8 h-8 rounded-lg flex items-center justify-center text-xs shrink-0 ${isOpenSelected ? 'bg-white/20 text-themeWhite' : 'bg-themeSubtle text-themeAccent'}">
                             <i class="fa-solid fa-shuffle"></i>
@@ -891,7 +1002,7 @@
                             <span class="block text-[10px] ${isOpenSelected ? 'text-orange-100' : 'text-themeMuted'}">Tap to view all open-seat students</span>
                         </div>
                     </div>
-                    <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold shrink-0 ${openHasOverdue ? 'bg-red-600 text-white overdue-blink' : (isOpenSelected ? 'bg-themeAccent text-white' : 'bg-themeBlue text-white')}">
+                    <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold shrink-0 ${openHasAlert ? 'bg-red-600 text-white overdue-blink' : (isOpenSelected ? 'bg-themeAccent text-white' : 'bg-themeBlue text-white')}">
                         ${openStudents.length} Student${openStudents.length === 1 ? '' : 's'}
                     </span>
                 </button>
@@ -1048,17 +1159,17 @@
                 typeTag.innerHTML = '';
             }
 
-            if (state.hasOverdue) {
+            if (state.hasAlert) {
                 badge.className = 'px-2 py-0.5 rounded-md bg-red-600 text-themeWhite text-[10px] font-extrabold uppercase overdue-blink shrink-0';
-                badge.innerText = 'Overdue';
+                badge.innerText = 'Grace / Due';
             } else if (state.status === 'free') {
                 badge.className = 'px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 text-[10px] font-extrabold uppercase shrink-0';
                 badge.innerText = 'Free';
             } else if (state.status === 'partial') {
-                badge.className = 'px-2 py-0.5 rounded-md bg-amber-100 text-amber-800 text-[10px] font-extrabold uppercase shrink-0';
+                badge.className = 'px-2 py-0.5 rounded-md bg-orange-100 text-themeAccent text-[10px] font-extrabold uppercase shrink-0';
                 badge.innerText = 'Partial';
             } else {
-                badge.className = 'px-2 py-0.5 rounded-md bg-themeLightBlue text-themeAccent text-[10px] font-extrabold uppercase shrink-0';
+                badge.className = 'px-2 py-0.5 rounded-md bg-red-100 text-red-700 text-[10px] font-extrabold uppercase shrink-0';
                 badge.innerText = 'Full';
             }
 
@@ -1097,16 +1208,16 @@
 
         function buildInspectorOccupantCard(occupant, shiftLabel) {
             const grace = getStudentGraceInfo(occupant);
-            const cardStyle = grace.shouldBlink
+            const cardStyle = occupant.feeStatus === 'overdue'
                 ? 'border-l-4 border-l-red-600 bg-red-50/40 border-red-200'
                 : (occupant.feeStatus === 'dues'
-                    ? 'border-l-4 border-l-orange-500 bg-orange-50/30 border-orange-200'
+                    ? 'border-l-4 border-l-orange-500 bg-orange-50/40 border-orange-200'
                     : 'border-l-4 border-l-emerald-500 bg-themeWhite border-themeBorder');
 
-            const statusBadge = grace.shouldBlink
-                ? `<span class="overdue-blink px-1.5 py-0.5 rounded bg-red-600 text-themeWhite text-[9px] font-extrabold uppercase">${grace.label}</span>`
+            const statusBadge = occupant.feeStatus === 'overdue'
+                ? `<span class="overdue-blink px-1.5 py-0.5 rounded bg-red-600 text-themeWhite text-[9px] font-extrabold uppercase">${grace.badgeLabel}</span>`
                 : (occupant.feeStatus === 'dues'
-                    ? `<span class="px-1.5 py-0.5 rounded bg-orange-100 text-orange-800 text-[9px] font-extrabold uppercase">DUES ₹${occupant.dueAmount}</span>`
+                    ? `<span class="overdue-blink px-1.5 py-0.5 rounded bg-orange-500 text-themeWhite text-[9px] font-extrabold uppercase">DUES ₹${occupant.dueAmount} • ${grace.graceLeft}d</span>`
                     : `<span class="px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 text-[9px] font-extrabold uppercase">PAID</span>`);
 
             return `
@@ -1116,7 +1227,9 @@
                         ${statusBadge}
                     </div>
                     <p class="text-xs font-extrabold mt-1 truncate ${grace.shouldBlink ? 'text-red-600 overdue-blink' : 'text-themeBlue'}">${occupant.name}</p>
-                    <p class="text-[10px] text-themeMuted"><i class="fa-solid fa-phone text-[8px] mr-1"></i> ${occupant.phone} • Valid: ${occupant.validTill}</p>
+                    <p class="text-[10px] font-medium ${grace.shouldBlink ? 'text-red-600' : 'text-themeMuted'} mt-0.5">
+                        ${grace.subText}
+                    </p>
                 </div>
             `;
         }
@@ -1133,13 +1246,13 @@
             if (type === 'overdue') {
                 iconBox.className = 'text-lg text-red-500';
                 iconBox.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i>';
-                title.innerText = 'Fee Overdue';
-                subtitle.innerText = `${filtered.length} student${filtered.length === 1 ? '' : 's'} have expired memberships.`;
+                title.innerText = 'Fee Overdue (5-Day Seat Hold)';
+                subtitle.innerText = `${filtered.length} student${filtered.length === 1 ? '' : 's'} have expired plans.`;
             } else {
                 iconBox.className = 'text-lg text-orange-500';
                 iconBox.innerHTML = '<i class="fa-solid fa-wallet"></i>';
-                title.innerText = 'Dues Pending';
-                subtitle.innerText = `${filtered.length} student${filtered.length === 1 ? '' : 's'} have pending dues.`;
+                title.innerText = 'Dues Pending (5-Day Seat Hold)';
+                subtitle.innerText = `${filtered.length} student${filtered.length === 1 ? '' : 's'} have pending balances.`;
             }
 
             renderFeeModalList(filtered);
@@ -1174,20 +1287,20 @@
                     ? `
                         <div class="flex flex-col items-end gap-1 shrink-0">
                             <span class="overdue-blink inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg bg-themeWhite border-[1.5px] border-red-500 text-red-600 text-[11px] font-extrabold shadow-[0_1.5px_0px_#f87171]">
-                                <i class="fa-solid fa-triangle-exclamation text-[9px]"></i> ${grace.graceLeft > 0 ? grace.graceLeft + 'd Grace' : 'Expired'}
+                                <i class="fa-solid fa-triangle-exclamation text-[9px]"></i> ${grace.badgeLabel}
                             </span>
-                            <span class="px-1.5 py-0.5 rounded bg-red-50 text-[10px] font-semibold text-themeMuted">
-                                Date: <strong class="text-red-600">${stu.validTill}</strong>
+                            <span class="px-1.5 py-0.5 rounded bg-red-50 text-[10px] font-semibold text-red-700">
+                                ${grace.subText}
                             </span>
                         </div>
                     `
                     : `
                         <div class="flex flex-col items-end gap-1 shrink-0">
-                            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg bg-themeWhite border-[1.5px] border-orange-500 text-orange-600 text-[11px] font-extrabold shadow-[0_1.5px_0px_#f97316]">
-                                <span class="text-[9px] font-bold opacity-80">DUE</span> ₹${stu.dueAmount}
+                            <span class="overdue-blink inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg bg-themeWhite border-[1.5px] border-orange-500 text-orange-600 text-[11px] font-extrabold shadow-[0_1.5px_0px_#f97316]">
+                                <span class="text-[9px] font-bold opacity-80">DUE</span> ₹${stu.dueAmount} • ${grace.graceLeft}d Grace
                             </span>
-                            <span class="px-1.5 py-0.5 rounded bg-orange-50 text-[10px] font-semibold text-themeMuted">
-                                Next: <strong class="text-orange-600">${stu.nextDueDate || stu.validTill}</strong>
+                            <span class="px-1.5 py-0.5 rounded bg-orange-50 text-[10px] font-semibold text-orange-800">
+                                ${grace.subText}
                             </span>
                         </div>
                     `;
@@ -1222,39 +1335,96 @@
             }).join('');
         }
 
-        function getStatusThemePalette(feeStatus) {
-            if (feeStatus === 'overdue') {
+        // Detect 1-Month vs 3-Month Subscription
+        function getSubscriptionMonths(stu) {
+            if (stu.durationUnit === 'months') {
+                const n = Number(stu.durationNum);
+                if (n === 1) return 1;
+                if (n === 3) return 3;
+            }
+            if (stu.durationUnit === 'days') {
+                const d = Number(stu.durationNum);
+                if (d >= 28 && d <= 31) return 1;
+                if (d >= 85 && d <= 95) return 3;
+            }
+            if (stu.joinDate && stu.validTill) {
+                const start = new Date(stu.joinDate);
+                const end = new Date(stu.validTill);
+                const days = Math.round((end - start) / (1000 * 60 * 60 * 24));
+                if (days >= 25 && days <= 35) return 1;
+                if (days >= 80 && days <= 100) return 3;
+            }
+            return null;
+        }
+
+        // Full Yellow Profile for 1-Month, Full Green Profile for 3-Month
+        function getStudentProfileTheme(stu) {
+            const months = getSubscriptionMonths(stu);
+
+            if (months === 1) {
                 return {
+                    planBadgeText: '1 MONTH',
+                    modalBorder: 'border-t-2 sm:border-2 border-yellow-500',
+                    headerBg: 'bg-yellow-400 text-stone-950',
+                    badgeClass: stu.feeStatus === 'overdue' ? 'bg-red-600 text-white overdue-blink' : 'bg-stone-900 text-yellow-300',
+                    badgeText: stu.feeStatus === 'overdue' ? 'OVERDUE' : (stu.feeStatus === 'dues' ? 'DUES' : '1M ACTIVE'),
+                    bodyBg: 'bg-yellow-50',
+                    cardBg: 'bg-yellow-100/75 border-yellow-300',
+                    headingText: 'text-yellow-900',
+                    footerBg: 'bg-yellow-100 border-yellow-300'
+                };
+            }
+
+            if (months === 3) {
+                return {
+                    planBadgeText: '3 MONTH',
+                    modalBorder: 'border-t-2 sm:border-2 border-emerald-600',
+                    headerBg: 'bg-emerald-600 text-themeWhite',
+                    badgeClass: stu.feeStatus === 'overdue' ? 'bg-red-600 text-white overdue-blink' : 'bg-white text-emerald-800',
+                    badgeText: stu.feeStatus === 'overdue' ? 'OVERDUE' : (stu.feeStatus === 'dues' ? 'DUES' : '3M ACTIVE'),
+                    bodyBg: 'bg-emerald-50',
+                    cardBg: 'bg-emerald-100/70 border-emerald-300',
+                    headingText: 'text-emerald-900',
+                    footerBg: 'bg-emerald-100 border-emerald-300'
+                };
+            }
+
+            // Default fallback for custom durations
+            if (stu.feeStatus === 'overdue') {
+                return {
+                    planBadgeText: '',
                     modalBorder: 'border-t-2 sm:border-2 border-red-600',
                     headerBg: 'bg-red-600 text-themeWhite',
                     badgeClass: 'bg-white text-red-600 overdue-blink',
                     badgeText: 'OVERDUE',
-                    bodyBg: 'bg-red-50/45',
+                    bodyBg: 'bg-red-50/50',
                     cardBg: 'bg-white border-red-200',
                     headingText: 'text-red-600',
                     footerBg: 'bg-red-50 border-red-200'
                 };
-            } else if (feeStatus === 'dues') {
+            } else if (stu.feeStatus === 'dues') {
                 return {
+                    planBadgeText: '',
                     modalBorder: 'border-t-2 sm:border-2 border-orange-500',
                     headerBg: 'bg-orange-500 text-themeWhite',
                     badgeClass: 'bg-white text-orange-700',
                     badgeText: 'DUES PENDING',
-                    bodyBg: 'bg-orange-50/45',
+                    bodyBg: 'bg-orange-50/50',
                     cardBg: 'bg-white border-orange-200',
                     headingText: 'text-orange-700',
                     footerBg: 'bg-orange-50 border-orange-200'
                 };
             } else {
                 return {
-                    modalBorder: 'border-t-2 sm:border-2 border-emerald-600',
-                    headerBg: 'bg-emerald-600 text-themeWhite',
-                    badgeClass: 'bg-white text-emerald-700',
-                    badgeText: 'PAID • ACTIVE',
-                    bodyBg: 'bg-emerald-50/45',
-                    cardBg: 'bg-white border-emerald-200',
-                    headingText: 'text-emerald-800',
-                    footerBg: 'bg-emerald-50 border-emerald-200'
+                    planBadgeText: '',
+                    modalBorder: 'border-t-2 sm:border-2 border-themeBlue',
+                    headerBg: 'bg-themeBlue text-themeWhite',
+                    badgeClass: 'bg-white text-themeBlue',
+                    badgeText: 'ACTIVE',
+                    bodyBg: 'bg-themeSubtle/40',
+                    cardBg: 'bg-white border-themeBorder',
+                    headingText: 'text-themeBlue',
+                    footerBg: 'bg-themeSubtle border-themeBorder'
                 };
             }
         }
@@ -1264,9 +1434,11 @@
             const stu = studentsCache.find(s => String(s.docId) === activeModalStudentId);
             if (!stu) return;
 
-            const theme = getStatusThemePalette(stu.feeStatus);
+            const theme = getStudentProfileTheme(stu);
+            const grace = getStudentGraceInfo(stu);
             const container = document.getElementById('detailModalContainer');
             const header = document.getElementById('detailModalHeader');
+            const planBadge = document.getElementById('detailPlanBadge');
             const statusBadge = document.getElementById('detailStatusBadge');
             const body = document.getElementById('detailModalBody');
             const footer = document.getElementById('detailModalFooter');
@@ -1274,6 +1446,14 @@
 
             container.className = `bg-themeWhite w-full max-w-xl rounded-t-3xl sm:rounded-3xl ${theme.modalBorder} shadow-2xl overflow-hidden modal-animate max-h-[90dvh] flex flex-col`;
             header.className = `px-4 sm:px-6 py-3.5 sm:py-4 ${theme.headerBg} flex items-center justify-between gap-2 shrink-0`;
+
+            if (theme.planBadgeText) {
+                planBadge.classList.remove('hidden');
+                planBadge.innerText = theme.planBadgeText;
+            } else {
+                planBadge.classList.add('hidden');
+            }
+
             statusBadge.className = `px-2 py-0.5 rounded ${theme.badgeClass} text-[9px] sm:text-[10px] font-extrabold uppercase`;
             statusBadge.innerText = theme.badgeText;
             body.className = `p-3.5 sm:p-5 overflow-y-auto space-y-3.5 text-xs flex-1 ${theme.bodyBg}`;
@@ -1300,7 +1480,7 @@
                     ? `
                         <div class="space-y-1.5">
                             <h4 class="text-[10px] font-extrabold uppercase tracking-wider ${theme.headingText}">Locker Facility (Refundable)</h4>
-                            <div class="p-3 rounded-2xl bg-blue-50/70 border border-blue-200 flex items-center justify-between gap-2">
+                            <div class="p-3 rounded-2xl border ${theme.cardBg} flex items-center justify-between gap-2">
                                 <div class="flex items-center gap-2.5">
                                     <span class="w-8 h-8 rounded-lg bg-themeBlue text-themeWhite flex items-center justify-center text-xs shrink-0"><i class="fa-solid fa-vault"></i></span>
                                     <div>
@@ -1322,7 +1502,7 @@
                             <div><span class="text-[10px] font-bold uppercase text-themeMuted block">Father's Name</span><span class="font-bold text-themeText text-xs sm:text-sm">${stu.father || 'Not Provided'}</span></div>
                             <div><span class="text-[10px] font-bold uppercase text-themeMuted block">Exam Goal</span><span class="font-bold text-themeBlue text-xs sm:text-sm">${stu.exam || 'General Study'}</span></div>
                             <div><span class="text-[10px] font-bold uppercase text-themeMuted block">ID Proof</span><span class="font-bold text-themeText text-xs sm:text-sm">${stu.idProof || 'Verified'}</span></div>
-                            <div class="col-span-2 pt-1.5 border-t border-themeBorder/60"><span class="text-[10px] font-bold uppercase text-themeMuted block">Address</span><span class="font-semibold text-themeText">${stu.address || 'Patna, Bihar'}</span></div>
+                            <div class="col-span-2 pt-1.5 border-t border-black/10"><span class="text-[10px] font-bold uppercase text-themeMuted block">Address</span><span class="font-semibold text-themeText">${stu.address || 'Patna, Bihar'}</span></div>
                         </div>
                     </div>
 
@@ -1331,9 +1511,9 @@
                         <div class="p-3 sm:p-4 rounded-2xl border ${theme.cardBg} space-y-2">
                             <div class="flex justify-between items-center gap-2"><span class="text-themeMuted font-medium">Shift:</span><span class="font-bold text-themeBlue text-right">${shiftFullLabel}</span></div>
                             <div class="flex justify-between items-center"><span class="text-themeMuted font-medium">Joining Date:</span><span class="font-bold text-themeText">${stu.joinDate || 'N/A'}</span></div>
-                            <div class="p-2 rounded-xl bg-red-50 border border-red-300 flex justify-between items-center">
-                                <span class="font-bold text-red-600"><i class="fa-regular fa-calendar-xmark mr-1"></i> Valid Till:</span>
-                                <span class="font-heading font-extrabold text-sm text-red-600">${stu.validTill || 'N/A'}</span>
+                            <div class="p-2.5 rounded-xl bg-white/85 border border-red-300 flex flex-wrap justify-between items-center gap-1">
+                                <span class="font-bold text-red-600"><i class="fa-regular fa-calendar-xmark mr-1"></i> Valid Till: ${stu.validTill || 'N/A'}</span>
+                                <span class="text-[11px] font-extrabold ${grace.shouldBlink ? 'text-red-600 overdue-blink' : 'text-emerald-700'}">${grace.subText}</span>
                             </div>
                         </div>
                     </div>
@@ -1342,8 +1522,8 @@
                         <h4 class="text-[10px] font-extrabold uppercase tracking-wider ${theme.headingText}">Fee Summary</h4>
                         <div class="grid grid-cols-3 gap-2 text-center">
                             <div class="p-2.5 rounded-xl border ${theme.cardBg}"><span class="text-[9px] font-bold uppercase text-themeMuted block">Total</span><span class="font-heading text-sm sm:text-base font-extrabold text-themeText">₹${stu.totalFee ?? 500}</span></div>
-                            <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200"><span class="text-[9px] font-bold uppercase text-emerald-700 block">Paid</span><span class="font-heading text-sm sm:text-base font-extrabold text-emerald-700">₹${stu.paidFee ?? 0}</span></div>
-                            <div class="p-2.5 rounded-xl bg-red-50 border border-red-200"><span class="text-[9px] font-bold uppercase text-red-600 block">Dues</span><span class="font-heading text-sm sm:text-base font-extrabold text-red-600">₹${stu.dueAmount ?? 0}</span></div>
+                            <div class="p-2.5 rounded-xl bg-white/85 border border-emerald-300"><span class="text-[9px] font-bold uppercase text-emerald-700 block">Paid</span><span class="font-heading text-sm sm:text-base font-extrabold text-emerald-700">₹${stu.paidFee ?? 0}</span></div>
+                            <div class="p-2.5 rounded-xl bg-white/85 border border-red-300"><span class="text-[9px] font-bold uppercase text-red-600 block">Dues</span><span class="font-heading text-sm sm:text-base font-extrabold text-red-600">₹${stu.dueAmount ?? 0}</span></div>
                         </div>
                         <p class="text-[10px] text-themeMuted text-right">Mode: <strong class="text-themeText">${stu.payMode || 'Cash'}</strong></p>
                     </div>
@@ -1388,20 +1568,20 @@ Thank you!`
                             <h4 class="text-xs font-extrabold uppercase tracking-wider ${theme.headingText}">Clear Previous Dues</h4>
                             <button type="button" onclick="openStudentDetailModal('${stu.docId}', 'profile')" class="text-xs font-bold text-themeMuted hover:text-themeText cursor-pointer">Cancel</button>
                         </div>
-                        <div class="p-3 rounded-xl bg-orange-50 border border-orange-200 flex items-center justify-between text-xs">
+                        <div class="p-3 rounded-xl bg-white/80 border border-orange-200 flex items-center justify-between text-xs">
                             <span class="font-bold text-orange-900">Current Valid Till:</span>
                             <span class="font-heading font-extrabold text-themeBlue">${stu.validTill}</span>
                         </div>
                         <div class="p-3.5 rounded-2xl border ${theme.cardBg} space-y-3">
-                            <div class="flex items-center justify-between border-b border-themeBorder pb-2">
+                            <div class="flex items-center justify-between border-b border-black/10 pb-2">
                                 <h5 class="font-heading text-sm font-extrabold text-themeBlue">Payment Settlement</h5>
                                 <span id="duesModalStatusBadge" class="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-extrabold uppercase">Paid</span>
                             </div>
                             <div class="grid grid-cols-2 gap-2.5">
-                                <div><label class="block text-[10px] font-bold uppercase text-themeText mb-1">Previous Dues (₹)</label><input type="number" id="duesTotalInput" readonly value="${pendingAmount}" class="w-full px-3 py-2 rounded-xl border border-themeBorder bg-themeSubtle text-xs font-extrabold text-themeText"></div>
-                                <div><label class="block text-[10px] font-bold uppercase text-themeText mb-1">Paying Now (₹) *</label><input type="number" id="duesPayingInput" required min="1" max="${pendingAmount}" value="${pendingAmount}" oninput="recalcPayDuesOnly()" class="w-full px-3 py-2 rounded-xl border border-themeBorder bg-themeSubtle/40 focus:bg-themeWhite text-xs font-bold text-emerald-700"></div>
-                                <div><label class="block text-[10px] font-bold uppercase text-themeText mb-1">Remaining (₹)</label><input type="number" id="duesRemainingInput" readonly value="0" class="w-full px-3 py-2 rounded-xl border border-themeBorder bg-themeSubtle text-xs font-extrabold text-orange-600"></div>
-                                <div><label class="block text-[10px] font-bold uppercase text-themeText mb-1">Mode</label><select id="duesPayMode" class="w-full px-2.5 py-2 rounded-xl border border-themeBorder bg-themeSubtle/40 text-xs font-semibold"><option value="Cash">Cash</option><option value="UPI / QR">UPI / QR</option><option value="Bank Transfer">Bank</option></select></div>
+                                <div><label class="block text-[10px] font-bold uppercase text-themeText mb-1">Previous Dues (₹)</label><input type="number" id="duesTotalInput" readonly value="${pendingAmount}" class="w-full px-3 py-2 rounded-xl border border-themeBorder bg-white text-xs font-extrabold text-themeText"></div>
+                                <div><label class="block text-[10px] font-bold uppercase text-themeText mb-1">Paying Now (₹) *</label><input type="number" id="duesPayingInput" required min="1" max="${pendingAmount}" value="${pendingAmount}" oninput="recalcPayDuesOnly()" class="w-full px-3 py-2 rounded-xl border border-themeBorder bg-white text-xs font-bold text-emerald-700"></div>
+                                <div><label class="block text-[10px] font-bold uppercase text-themeText mb-1">Remaining (₹)</label><input type="number" id="duesRemainingInput" readonly value="0" class="w-full px-3 py-2 rounded-xl border border-themeBorder bg-white text-xs font-extrabold text-orange-600"></div>
+                                <div><label class="block text-[10px] font-bold uppercase text-themeText mb-1">Mode</label><select id="duesPayMode" class="w-full px-2.5 py-2 rounded-xl border border-themeBorder bg-white text-xs font-semibold"><option value="Cash">Cash</option><option value="UPI / QR">UPI / QR</option><option value="Bank Transfer">Bank</option></select></div>
                             </div>
                         </div>
                     </form>
@@ -1420,22 +1600,22 @@ Thank you!`
                             <button type="button" onclick="openStudentDetailModal('${stu.docId}', 'profile')" class="text-xs font-bold text-themeMuted hover:text-themeText cursor-pointer">Cancel</button>
                         </div>
                         <div class="grid grid-cols-2 gap-2.5 p-3.5 rounded-2xl border ${theme.cardBg}">
-                            <div class="col-span-2"><label class="block text-[10px] font-bold uppercase text-themeMuted mb-1">Postimages Direct Link (DP)</label><input type="text" id="editPhotoUrl" value="${stu.photoUrl || ''}" placeholder="https://i.postimg.cc/..." class="w-full px-3 py-2 rounded-xl border border-themeBorder text-xs font-medium"></div>
-                            <div class="col-span-2 sm:col-span-1"><label class="block text-[10px] font-bold uppercase text-themeMuted mb-1">Student Name *</label><input type="text" id="editName" required value="${stu.name}" class="w-full px-3 py-2 rounded-xl border border-themeBorder text-xs font-bold"></div>
-                            <div class="col-span-2 sm:col-span-1"><label class="block text-[10px] font-bold uppercase text-themeMuted mb-1">Mobile *</label><input type="tel" id="editPhone" required pattern="[0-9]{10}" maxlength="10" value="${stu.phone}" class="w-full px-3 py-2 rounded-xl border border-themeBorder text-xs font-bold"></div>
-                            <div><label class="block text-[10px] font-bold uppercase text-themeMuted mb-1">Father's Name</label><input type="text" id="editFather" value="${stu.father || ''}" class="w-full px-3 py-2 rounded-xl border border-themeBorder text-xs font-semibold"></div>
-                            <div><label class="block text-[10px] font-bold uppercase text-themeMuted mb-1">Exam Goal</label><input type="text" id="editExam" value="${stu.exam || ''}" class="w-full px-3 py-2 rounded-xl border border-themeBorder text-xs font-semibold"></div>
-                            <div><label class="block text-[10px] font-bold uppercase text-themeMuted mb-1">ID Proof</label><input type="text" id="editIdProof" value="${stu.idProof || ''}" class="w-full px-3 py-2 rounded-xl border border-themeBorder text-xs font-semibold"></div>
-                            <div><label class="block text-[10px] font-bold uppercase text-themeMuted mb-1">Seat (1–181 or OPEN) *</label><input type="text" id="editSeat" required value="${stu.seat}" placeholder="1-181 or OPEN" class="w-full px-3 py-2 rounded-xl border border-themeBorder text-xs font-extrabold text-themeBlue uppercase"></div>
-                            <div><label class="block text-[10px] font-bold uppercase text-themeMuted mb-1">Shift *</label><select id="editShift" onchange="toggleEditCustomShift()" class="w-full px-2.5 py-2 rounded-xl border border-themeBorder text-xs font-bold text-themeBlue">${shiftOptions}</select></div>
-                            <div><label class="block text-[10px] font-bold uppercase text-red-600 mb-1">Valid Till *</label><input type="date" id="editValidTill" required value="${stu.validTill || ''}" class="w-full px-2.5 py-2 rounded-xl border border-red-300 text-xs font-extrabold text-red-600"></div>
-                            <div id="editCustomShiftWrap" class="col-span-2 ${stu.shift === 'custom' ? '' : 'hidden'}"><label class="block text-[10px] font-bold uppercase text-themeAccent mb-1">Custom Shift Timing</label><input type="text" id="editCustomShiftTime" value="${stu.customShiftTime || ''}" class="w-full px-3 py-2 rounded-xl border border-themeAccent/40 text-xs font-semibold text-themeBlue"></div>
-                            <div class="col-span-2"><label class="block text-[10px] font-bold uppercase text-themeMuted mb-1">Address</label><input type="text" id="editAddress" value="${stu.address || ''}" class="w-full px-3 py-2 rounded-xl border border-themeBorder text-xs font-semibold"></div>
-                            <div class="col-span-2 pt-2 border-t border-themeBorder space-y-2">
+                            <div class="col-span-2"><label class="block text-[10px] font-bold uppercase text-themeMuted mb-1">Postimages Direct Link (DP)</label><input type="text" id="editPhotoUrl" value="${stu.photoUrl || ''}" placeholder="https://i.postimg.cc/..." class="w-full px-3 py-2 rounded-xl border border-themeBorder bg-white text-xs font-medium"></div>
+                            <div class="col-span-2 sm:col-span-1"><label class="block text-[10px] font-bold uppercase text-themeMuted mb-1">Student Name *</label><input type="text" id="editName" required value="${stu.name}" class="w-full px-3 py-2 rounded-xl border border-themeBorder bg-white text-xs font-bold"></div>
+                            <div class="col-span-2 sm:col-span-1"><label class="block text-[10px] font-bold uppercase text-themeMuted mb-1">Mobile *</label><input type="tel" id="editPhone" required pattern="[0-9]{10}" maxlength="10" value="${stu.phone}" class="w-full px-3 py-2 rounded-xl border border-themeBorder bg-white text-xs font-bold"></div>
+                            <div><label class="block text-[10px] font-bold uppercase text-themeMuted mb-1">Father's Name</label><input type="text" id="editFather" value="${stu.father || ''}" class="w-full px-3 py-2 rounded-xl border border-themeBorder bg-white text-xs font-semibold"></div>
+                            <div><label class="block text-[10px] font-bold uppercase text-themeMuted mb-1">Exam Goal</label><input type="text" id="editExam" value="${stu.exam || ''}" class="w-full px-3 py-2 rounded-xl border border-themeBorder bg-white text-xs font-semibold"></div>
+                            <div><label class="block text-[10px] font-bold uppercase text-themeMuted mb-1">ID Proof</label><input type="text" id="editIdProof" value="${stu.idProof || ''}" class="w-full px-3 py-2 rounded-xl border border-themeBorder bg-white text-xs font-semibold"></div>
+                            <div><label class="block text-[10px] font-bold uppercase text-themeMuted mb-1">Seat (1–181 or OPEN) *</label><input type="text" id="editSeat" required value="${stu.seat}" placeholder="1-181 or OPEN" class="w-full px-3 py-2 rounded-xl border border-themeBorder bg-white text-xs font-extrabold text-themeBlue uppercase"></div>
+                            <div><label class="block text-[10px] font-bold uppercase text-themeMuted mb-1">Shift *</label><select id="editShift" onchange="toggleEditCustomShift()" class="w-full px-2.5 py-2 rounded-xl border border-themeBorder bg-white text-xs font-bold text-themeBlue">${shiftOptions}</select></div>
+                            <div><label class="block text-[10px] font-bold uppercase text-red-600 mb-1">Valid Till *</label><input type="date" id="editValidTill" required value="${stu.validTill || ''}" class="w-full px-2.5 py-2 rounded-xl border border-red-300 bg-white text-xs font-extrabold text-red-600"></div>
+                            <div id="editCustomShiftWrap" class="col-span-2 ${stu.shift === 'custom' ? '' : 'hidden'}"><label class="block text-[10px] font-bold uppercase text-themeAccent mb-1">Custom Shift Timing</label><input type="text" id="editCustomShiftTime" value="${stu.customShiftTime || ''}" class="w-full px-3 py-2 rounded-xl border border-themeAccent/40 bg-white text-xs font-semibold text-themeBlue"></div>
+                            <div class="col-span-2"><label class="block text-[10px] font-bold uppercase text-themeMuted mb-1">Address</label><input type="text" id="editAddress" value="${stu.address || ''}" class="w-full px-3 py-2 rounded-xl border border-themeBorder bg-white text-xs font-semibold"></div>
+                            <div class="col-span-2 pt-2 border-t border-black/10 space-y-2">
                                 <label class="flex items-center justify-between cursor-pointer"><span class="text-[10px] font-extrabold uppercase text-themeBlue"><i class="fa-solid fa-vault mr-1 text-themeAccent"></i> Personal Locker (Refundable)</span><input type="checkbox" id="editHasLocker" ${stu.hasLocker ? 'checked' : ''} onchange="toggleEditLockerFields()" class="w-4 h-4 accent-blue-600"></label>
                                 <div id="editLockerFields" class="grid grid-cols-2 gap-2 ${stu.hasLocker ? '' : 'hidden'}">
-                                    <div><label class="block text-[9px] font-bold uppercase text-themeMuted mb-0.5">Locker No</label><input type="text" id="editLockerNo" value="${stu.lockerNo || ''}" class="w-full px-2.5 py-1.5 rounded-lg border border-themeBorder text-xs font-bold uppercase"></div>
-                                    <div><label class="block text-[9px] font-bold uppercase text-themeMuted mb-0.5">Deposit (₹)</label><input type="number" id="editLockerDeposit" value="${stu.lockerDeposit || 200}" min="0" class="w-full px-2.5 py-1.5 rounded-lg border border-themeBorder text-xs font-bold text-emerald-700"></div>
+                                    <div><label class="block text-[9px] font-bold uppercase text-themeMuted mb-0.5">Locker No</label><input type="text" id="editLockerNo" value="${stu.lockerNo || ''}" class="w-full px-2.5 py-1.5 rounded-lg border border-themeBorder bg-white text-xs font-bold uppercase"></div>
+                                    <div><label class="block text-[9px] font-bold uppercase text-themeMuted mb-0.5">Deposit (₹)</label><input type="number" id="editLockerDeposit" value="${stu.lockerDeposit || 200}" min="0" class="w-full px-2.5 py-1.5 rounded-lg border border-themeBorder bg-white text-xs font-bold text-emerald-700"></div>
                                 </div>
                             </div>
                         </div>
@@ -1460,21 +1640,21 @@ Thank you!`
                         <div class="p-3.5 rounded-2xl border ${theme.cardBg} space-y-2.5">
                             <label class="block text-[10px] font-extrabold uppercase text-themeBlue">1. Extend Duration</label>
                             <div class="grid grid-cols-12 gap-2">
-                                <input type="number" id="renewQty" min="1" max="365" value="1" oninput="updateRenewPreview('${stu.validTill}', ${baseMonthlyFee}, ${previousDues})" class="col-span-5 px-3 py-2 rounded-xl border border-themeBorder text-xs font-extrabold text-center text-themeBlue">
-                                <select id="renewUnit" onchange="updateRenewPreview('${stu.validTill}', ${baseMonthlyFee}, ${previousDues})" class="col-span-7 px-3 py-2 rounded-xl border border-themeBorder text-xs font-bold"><option value="days">Days</option><option value="months" selected>Months</option><option value="years">Year(s)</option></select>
+                                <input type="number" id="renewQty" min="1" max="365" value="1" oninput="updateRenewPreview('${stu.validTill}', ${baseMonthlyFee}, ${previousDues})" class="col-span-5 px-3 py-2 rounded-xl border border-themeBorder bg-white text-xs font-extrabold text-center text-themeBlue">
+                                <select id="renewUnit" onchange="updateRenewPreview('${stu.validTill}', ${baseMonthlyFee}, ${previousDues})" class="col-span-7 px-3 py-2 rounded-xl border border-themeBorder bg-white text-xs font-bold"><option value="days">Days</option><option value="months" selected>Months</option><option value="years">Year(s)</option></select>
                             </div>
-                            <div class="p-2 rounded-xl bg-red-50 border border-red-200 flex justify-between items-center text-xs"><span class="font-bold text-red-600">New Valid Till:</span><span id="renewNewDateText" class="font-heading font-extrabold text-red-600">--</span></div>
+                            <div class="p-2 rounded-xl bg-white/85 border border-red-200 flex justify-between items-center text-xs"><span class="font-bold text-red-600">New Valid Till:</span><span id="renewNewDateText" class="font-heading font-extrabold text-red-600">--</span></div>
                         </div>
                         <div class="p-3.5 rounded-2xl border ${theme.cardBg} space-y-3">
-                            <div class="flex items-center justify-between border-b border-themeBorder pb-2">
+                            <div class="flex items-center justify-between border-b border-black/10 pb-2">
                                 <h5 class="font-heading text-sm font-extrabold text-themeBlue">2. Fee & Payment</h5>
                                 <span id="renewFeeStatusBadge" class="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-extrabold uppercase">Paid</span>
                             </div>
                             <div class="grid grid-cols-2 gap-2.5">
-                                <div><label class="block text-[10px] font-bold uppercase text-themeText mb-1">Total Fee (₹) *</label><input type="number" id="renewTotalPayable" required min="0" value="${initialTotal}" oninput="recalcRenewDues()" class="w-full px-3 py-2 rounded-xl border border-themeBorder bg-themeSubtle/40 text-xs font-bold"></div>
-                                <div><label class="block text-[10px] font-bold uppercase text-themeText mb-1">Amount Paid (₹) *</label><input type="number" id="renewPayingNow" required min="0" value="${initialTotal}" oninput="recalcRenewDues()" class="w-full px-3 py-2 rounded-xl border border-themeBorder bg-themeSubtle/40 text-xs font-bold text-emerald-700"></div>
-                                <div><label class="block text-[10px] font-bold uppercase text-themeText mb-1">Pending Dues (₹)</label><input type="number" id="renewBalanceDuesInput" readonly value="0" class="w-full px-3 py-2 rounded-xl border border-themeBorder bg-themeSubtle text-xs font-extrabold text-orange-600"></div>
-                                <div><label class="block text-[10px] font-bold uppercase text-themeText mb-1">Mode</label><select id="renewPayMode" class="w-full px-2.5 py-2 rounded-xl border border-themeBorder bg-themeSubtle/40 text-xs font-semibold"><option value="Cash">Cash</option><option value="UPI / QR">UPI / QR</option><option value="Bank Transfer">Bank</option></select></div>
+                                <div><label class="block text-[10px] font-bold uppercase text-themeText mb-1">Total Fee (₹) *</label><input type="number" id="renewTotalPayable" required min="0" value="${initialTotal}" oninput="recalcRenewDues()" class="w-full px-3 py-2 rounded-xl border border-themeBorder bg-white text-xs font-bold"></div>
+                                <div><label class="block text-[10px] font-bold uppercase text-themeText mb-1">Amount Paid (₹) *</label><input type="number" id="renewPayingNow" required min="0" value="${initialTotal}" oninput="recalcRenewDues()" class="w-full px-3 py-2 rounded-xl border border-themeBorder bg-white text-xs font-bold text-emerald-700"></div>
+                                <div><label class="block text-[10px] font-bold uppercase text-themeText mb-1">Pending Dues (₹)</label><input type="number" id="renewBalanceDuesInput" readonly value="0" class="w-full px-3 py-2 rounded-xl border border-themeBorder bg-white text-xs font-extrabold text-orange-600"></div>
+                                <div><label class="block text-[10px] font-bold uppercase text-themeText mb-1">Mode</label><select id="renewPayMode" class="w-full px-2.5 py-2 rounded-xl border border-themeBorder bg-white text-xs font-semibold"><option value="Cash">Cash</option><option value="UPI / QR">UPI / QR</option><option value="Bank Transfer">Bank</option></select></div>
                             </div>
                         </div>
                     </form>
@@ -1494,6 +1674,63 @@ Thank you!`
         function closeStudentModal() {
             document.getElementById('studentDetailModal').classList.add('hidden');
             document.getElementById('studentDetailModal').classList.remove('flex');
+        }
+
+        // Enquiry Modal Handlers
+        function openEnquiryModal() {
+            const modal = document.getElementById('addEnquiryModal');
+            const status = document.getElementById('enqSaveStatus');
+            if (status) status.classList.add('hidden');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeEnquiryModal() {
+            const modal = document.getElementById('addEnquiryModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        async function saveStudentEnquiry(e) {
+            e.preventDefault();
+            const name = document.getElementById('enqVisitorName').value.trim();
+            const phone = document.getElementById('enqVisitorPhone').value.trim();
+            const note = document.getElementById('enqVisitorNote').value.trim();
+            const btn = document.getElementById('saveEnquiryBtn');
+            const status = document.getElementById('enqSaveStatus');
+
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>Saving...</span>';
+
+            try {
+                const now = new Date();
+                const enqId = `ENQ_${Date.now()}`;
+                await setDoc(doc(db, "enquiries", enqId), {
+                    id: enqId,
+                    name,
+                    phone,
+                    note,
+                    dateStr: now.toISOString().split('T')[0],
+                    createdAt: now.toISOString()
+                });
+
+                status.className = 'text-xs font-bold p-2.5 rounded-xl text-center bg-emerald-50 text-emerald-700 border border-emerald-200';
+                status.innerText = 'Enquiry saved to database!';
+                status.classList.remove('hidden');
+
+                document.getElementById('dashboardEnquiryForm').reset();
+                setTimeout(() => {
+                    closeEnquiryModal();
+                }, 800);
+            } catch (err) {
+                console.error("Enquiry save error:", err);
+                status.className = 'text-xs font-bold p-2.5 rounded-xl text-center bg-red-50 text-red-600 border border-red-200';
+                status.innerText = 'Failed to save enquiry. Check internet connection.';
+                status.classList.remove('hidden');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fa-solid fa-floppy-disk"></i><span>Save Enquiry</span>';
+            }
         }
 
         function syncAllDashboardViews() {
@@ -1604,6 +1841,8 @@ Thank you!`
 
         async function processStudentRenewal(e) {
             e.preventDefault();
+            const qty = parseInt(document.getElementById('renewQty').value, 10) || 1;
+            const unit = document.getElementById('renewUnit').value;
             const newValidDate = document.getElementById('renewNewDateText').innerText;
             const totalPayable = parseFloat(document.getElementById('renewTotalPayable').value) || 0;
             const payingNow = parseFloat(document.getElementById('renewPayingNow').value) || 0;
@@ -1612,7 +1851,10 @@ Thank you!`
 
             const updates = {
                 validTill: newValidDate,
+                durationNum: qty,
+                durationUnit: unit,
                 nextDueDate: remainingDues > 0 ? newValidDate : '',
+                dueSinceDate: remainingDues > 0 ? new Date().toISOString().split('T')[0] : '',
                 totalFee: totalPayable,
                 paidFee: payingNow,
                 dueAmount: remainingDues,
@@ -1675,6 +1917,9 @@ Thank you!`
         window.closeFeeListModal = closeFeeListModal;
         window.openStudentDetailModal = openStudentDetailModal;
         window.closeStudentModal = closeStudentModal;
+        window.openEnquiryModal = openEnquiryModal;
+        window.closeEnquiryModal = closeEnquiryModal;
+        window.saveStudentEnquiry = saveStudentEnquiry;
         window.recalcPayDuesOnly = recalcPayDuesOnly;
         window.processPayDuesOnly = processPayDuesOnly;
         window.saveEditedStudent = saveEditedStudent;
@@ -1695,6 +1940,7 @@ Thank you!`
             if (event.target === document.getElementById('seatMapModal')) closeSeatMapModal();
             if (event.target === document.getElementById('feeListModal')) closeFeeListModal();
             if (event.target === document.getElementById('studentDetailModal')) closeStudentModal();
+            if (event.target === document.getElementById('addEnquiryModal')) closeEnquiryModal();
         };
 
         // Auth Guard -> Show page & load Firestore data once verified
