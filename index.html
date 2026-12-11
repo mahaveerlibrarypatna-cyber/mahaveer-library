@@ -87,12 +87,28 @@
         .card-hover {
             transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
         }
-        @media (hover: hover) {
+       @media (hover: hover) {
             .card-hover:hover {
                 transform: translateY(-4px);
                 box-shadow: 0 20px 25px -5px rgba(11, 31, 58, 0.08), 0 8px 10px -6px rgba(37, 99, 235, 0.06);
             }
         }
+
+        .seat-box {
+            transition: transform 0.14s ease, background-color 0.14s ease, border-color 0.14s ease;
+            touch-action: manipulation;
+        }
+        .seat-box:active:not(:disabled) { transform: scale(0.92); }
+        @media (hover: hover) {
+            .seat-box:hover:not(:disabled) { transform: scale(1.07); z-index: 10; }
+        }
+
+        .premium-zone-box {
+            background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 50%, #fffdf5 100%);
+            border: 1.5px solid #f59e0b;
+            box-shadow: 0 4px 14px rgba(245, 158, 11, 0.14);
+        }
+    </style>
     </style>
 
     <!-- Tailwind Config Mapped to CSS Variables -->
@@ -466,6 +482,166 @@
         </div>
     </section>
 
+
+    <!-- ==================== 6.5 LIVE SEAT MAP & WHATSAPP ENQUIRY ==================== -->
+    <section id="seat-enquiry" class="py-12 sm:py-16 bg-themeSubtle/70 border-b border-themeBorder">
+        <div class="app-container px-4 sm:px-6 lg:px-10 space-y-6">
+
+            <!-- Section Heading -->
+            <div class="text-center max-w-2xl mx-auto">
+                <span class="text-xs font-bold uppercase tracking-widest text-themeAccent">Interactive Floor Plan</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-themeBlue mt-1">
+                    Check Seats & <span class="text-themeAccent">Enquire on WhatsApp</span>
+                </h2>
+                <p class="text-xs sm:text-sm text-themeMuted mt-2">
+                    Step 1: Apna Shift chunein • Step 2: Pasand ki Seat select karein • Step 3: Naam & Number daal kar WhatsApp par enquiry bhejein.
+                </p>
+            </div>
+
+            <!-- STEP 1: SHIFT SELECTOR BAR (WITH CUSTOM SHIFT) -->
+            <div class="bg-themeWhite rounded-2xl border border-themeBorder p-4 sm:p-5 shadow-sm space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-themeBlue">
+                        <i class="fa-regular fa-clock text-themeAccent mr-1.5"></i> 1. Select Your Shift
+                    </span>
+                    <span id="publicShiftHint" class="text-[11px] font-bold text-themeAccent bg-themeSubtle px-2.5 py-1 rounded-lg border border-themeBorder">
+                        Morning Shift (06:00 AM - 11:00 AM)
+                    </span>
+                </div>
+
+                <div id="publicShiftButtons" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2">
+                    <button type="button" onclick="selectPublicShift('morning', this)" class="pub-shift-btn px-3 py-2.5 rounded-xl border-2 border-themeBlue bg-themeBlue text-themeWhite text-left transition cursor-pointer">
+                        <span class="block text-xs font-extrabold">Morning</span>
+                        <span class="block text-[10px] opacity-85">06 AM – 11 AM</span>
+                    </button>
+                    <button type="button" onclick="selectPublicShift('afternoon', this)" class="pub-shift-btn px-3 py-2.5 rounded-xl border border-themeBorder bg-themeSubtle text-themeBlue hover:border-themeAccent text-left transition cursor-pointer">
+                        <span class="block text-xs font-extrabold">Afternoon</span>
+                        <span class="block text-[10px] text-themeMuted">11 AM – 04 PM</span>
+                    </button>
+                    <button type="button" onclick="selectPublicShift('evening', this)" class="pub-shift-btn px-3 py-2.5 rounded-xl border border-themeBorder bg-themeSubtle text-themeBlue hover:border-themeAccent text-left transition cursor-pointer">
+                        <span class="block text-xs font-extrabold">Evening</span>
+                        <span class="block text-[10px] text-themeMuted">04 PM – 09 PM</span>
+                    </button>
+                    <button type="button" onclick="selectPublicShift('fullday', this)" class="pub-shift-btn px-3 py-2.5 rounded-xl border border-themeBorder bg-themeSubtle text-themeBlue hover:border-themeAccent text-left transition cursor-pointer">
+                        <span class="block text-xs font-extrabold">Full-Day 24×7</span>
+                        <span class="block text-[10px] text-themeMuted">Reserved Desk</span>
+                    </button>
+                    <button type="button" onclick="selectPublicShift('custom', this)" class="pub-shift-btn col-span-2 sm:col-span-1 px-3 py-2.5 rounded-xl border border-dashed border-themeAccent bg-themeSubtle text-themeBlue hover:bg-themeLightBlue/50 text-left transition cursor-pointer">
+                        <span class="block text-xs font-extrabold"><i class="fa-solid fa-sliders text-themeAccent mr-1"></i>Custom Shift</span>
+                        <span class="block text-[10px] text-themeMuted">Apna time likhein</span>
+                    </button>
+                </div>
+
+                <!-- Custom Shift Input Box -->
+                <div id="publicCustomShiftWrap" class="hidden pt-1">
+                    <input
+                        type="text"
+                        id="publicCustomShiftInput"
+                        oninput="updatePublicEnquirySummary()"
+                        placeholder="Apna custom timing likhein (e.g. 09:00 AM - 05:00 PM ya Night Shift)"
+                        class="w-full px-3.5 py-2.5 rounded-xl border-2 border-themeAccent/50 bg-themeSubtle/40 focus:bg-themeWhite focus:outline-none focus:border-themeAccent text-xs sm:text-sm font-semibold text-themeBlue"
+                    >
+                </div>
+            </div>
+
+            <!-- STEP 2 & 3: SEAT MAP (LEFT) + WHATSAPP ENQUIRY CARD (RIGHT) -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+                <!-- LEFT: 181-SEAT MAP + OPEN SEAT -->
+                <div class="lg:col-span-8 bg-themeWhite rounded-2xl border border-themeBorder p-3.5 sm:p-5 shadow-sm space-y-3.5">
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-themeBorder">
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-themeBlue">
+                            <i class="fa-solid fa-chair text-themeAccent mr-1.5"></i> 2. Tap Any Seat
+                        </span>
+                        <div class="flex flex-wrap items-center gap-2.5 text-[10px] font-bold">
+                            <span class="flex items-center gap-1 text-themeBlue"><i class="w-3 h-3 rounded bg-themeWhite border-2 border-themeBlue/60 inline-block"></i>Available</span>
+                            <span class="flex items-center gap-1 text-themeBlue"><i class="w-3 h-3 rounded bg-themeBlue inline-block"></i>Selected</span>
+                            <span class="flex items-center gap-1 text-red-600"><i class="w-3 h-3 rounded bg-red-500 inline-block"></i>Booked</span>
+                            <span class="flex items-center gap-1 text-amber-700"><i class="fa-solid fa-crown text-amber-500 text-[9px]"></i>Premium</span>
+                            <span class="flex items-center gap-1 text-themeBlue"><i class="px-1 rounded bg-themeBlue text-white text-[8px] not-italic">XL</i>Big</span>
+                        </div>
+                    </div>
+
+                    <div id="publicSeatMapGrid" class="space-y-3"></div>
+                </div>
+
+                <!-- RIGHT: ENQUIRY ON WHATSAPP CARD (STICKY) -->
+                <div class="lg:col-span-4 lg:sticky lg:top-20">
+                    <div class="bg-themeWhite rounded-2xl border-2 border-themeAccent shadow-lg overflow-hidden">
+                        <div class="bg-themeBlue text-themeWhite px-5 py-4 border-b-2 border-themeAccent">
+                            <span class="text-[10px] font-bold uppercase tracking-widest text-orange-200">Quick Seat Enquiry</span>
+                            <h3 class="font-heading text-lg font-extrabold flex items-center gap-2 mt-0.5">
+                                <i class="fa-brands fa-whatsapp text-emerald-400 text-xl"></i>
+                                <span>Enquiry on WhatsApp</span>
+                            </h3>
+                        </div>
+
+                        <form id="publicEnquiryForm" onsubmit="sendPublicWhatsAppEnquiry(event)" class="p-4 sm:p-5 space-y-4">
+                            <!-- Live Selection Summary -->
+                            <div class="p-3.5 rounded-xl bg-themeSubtle border border-themeBorder space-y-2 text-xs">
+                                <div class="flex justify-between items-center gap-2">
+                                    <span class="text-themeMuted font-semibold">Selected Shift:</span>
+                                    <strong id="enqSummaryShift" class="text-themeBlue text-right">Morning Shift</strong>
+                                </div>
+                                <div class="flex justify-between items-center gap-2 pt-1.5 border-t border-themeBorder/70">
+                                    <span class="text-themeMuted font-semibold">Selected Seat:</span>
+                                    <strong id="enqSummarySeat" class="text-themeAccent">Not Selected</strong>
+                                </div>
+                            </div>
+
+                            <!-- Student Name -->
+                            <div>
+                                <label for="enqStudentName" class="block text-[11px] font-bold uppercase tracking-wider text-themeText mb-1.5">
+                                    Your Full Name <span class="text-red-500">*</span>
+                                </label>
+                                <input
+                                    type="text"
+                                    id="enqStudentName"
+                                    required
+                                    placeholder="Apna naam likhein"
+                                    class="w-full px-3.5 py-2.5 rounded-xl border border-themeBorder bg-themeSubtle/40 focus:bg-themeWhite focus:outline-none focus:border-themeAccent text-sm font-medium"
+                                >
+                            </div>
+
+                            <!-- Student Mobile -->
+                            <div>
+                                <label for="enqStudentPhone" class="block text-[11px] font-bold uppercase tracking-wider text-themeText mb-1.5">
+                                    Mobile Number <span class="text-red-500">*</span>
+                                </label>
+                                <input
+                                    type="tel"
+                                    id="enqStudentPhone"
+                                    required
+                                    pattern="[0-9]{10}"
+                                    maxlength="10"
+                                    placeholder="10-digit mobile number"
+                                    class="w-full px-3.5 py-2.5 rounded-xl border border-themeBorder bg-themeSubtle/40 focus:bg-themeWhite focus:outline-none focus:border-themeAccent text-sm font-medium"
+                                >
+                            </div>
+
+                            <!-- Error Message -->
+                            <p id="enqErrorMsg" class="hidden text-xs font-bold text-red-600 bg-red-50 border border-red-200 rounded-xl p-2.5 text-center"></p>
+
+                            <!-- Submit Button -->
+                            <button
+                                type="submit"
+                                class="w-full py-3.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-themeWhite font-heading font-bold text-sm shadow-md active:scale-[0.99] transition flex items-center justify-center gap-2 cursor-pointer"
+                            >
+                                <i class="fa-brands fa-whatsapp text-lg"></i>
+                                <span>Send Enquiry on WhatsApp</span>
+                            </button>
+
+                            <p class="text-[10px] text-center text-themeMuted leading-relaxed">
+                                Ye sirf seat enquiry ke liye hai. Final seat confirmation campus par hoga.
+                            </p>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
     <!-- ==================== 7. GOOGLE MAP & LOCATION ==================== -->
     <section id="location" class="py-12 sm:py-16 bg-themeSubtle">
         <div class="app-container px-4 sm:px-6 lg:px-10">
@@ -787,6 +963,306 @@
   window.addEventListener("appinstalled", () => {
     if (installBtn) installBtn.style.display = "none";
   });
+    </script>
+
+    <script type="module">
+        import { db, collection, getDocs } from "./firebase-config.js";
+
+        const OWNER_WHATSAPP = "919296085123";
+        const PUB_PREMIUM_SEATS = new Set([154, 155, 156, 157, 158, 164, 163, 162, 161, 160, 159, 176, 177, 178, 179, 180, 181]);
+        const PUB_LARGE_SEATS = new Set([26, 27, 65, 64, 1, 54, 128]);
+
+        const PUB_SHIFTS = {
+            morning: "Morning Shift (06:00 AM - 11:00 AM)",
+            afternoon: "Afternoon Shift (11:00 AM - 04:00 PM)",
+            evening: "Evening Shift (04:00 PM - 09:00 PM)",
+            fullday: "Full-Day Reserved (24×7 Access)",
+            custom: "Custom Shift"
+        };
+
+        let pubStudents = [];
+        let pubSelectedShift = "morning";
+        let pubSelectedSeat = "";
+
+        // Live booked seats load karne ki koshish (agar public read allowed ho)
+        async function loadPublicSeatStatus() {
+            try {
+                const snap = await getDocs(collection(db, "students"));
+                pubStudents = snap.docs.map(d => d.data());
+            } catch (err) {
+                pubStudents = [];
+            }
+            renderPublicSeatMap();
+        }
+
+        function isPubSeatBooked(seatNum, shiftId) {
+            const code = String(seatNum);
+            const occupants = pubStudents.filter(s => String(s.seat) === code);
+            if (occupants.length === 0) return false;
+            if (shiftId === "fullday") return true;
+            if (occupants.some(o => o.shift === "fullday")) return true;
+            if (shiftId !== "custom" && occupants.some(o => o.shift === shiftId)) return true;
+            return false;
+        }
+
+        function buildPubRow(seatArray, isTopRow = false, isPremiumRow = false) {
+            const wrapperClass = isTopRow
+                ? "grid grid-cols-5 sm:grid-cols-9 md:flex md:items-center gap-1 md:gap-[3px]"
+                : "grid grid-cols-6 sm:flex sm:items-center gap-1 sm:gap-[3px]";
+
+            return `
+                <div class="${wrapperClass}">
+                    ${seatArray.map(num => {
+                        const code = String(num);
+                        const booked = isPubSeatBooked(code, pubSelectedShift);
+                        const selected = pubSelectedSeat === code;
+                        const isPremium = isPremiumRow || PUB_PREMIUM_SEATS.has(num);
+                        const isLarge = PUB_LARGE_SEATS.has(num);
+
+                        const sizeClass = isLarge
+                            ? "col-span-2 sm:col-span-1 sm:flex-[1.7] h-9 sm:h-8 border-2 shadow-xs"
+                            : "w-full sm:flex-1 h-8 sm:h-7";
+
+                        let innerContent = `<span>${code}</span>`;
+                        if (isLarge) {
+                            innerContent = `<span class="leading-none text-[11px] font-extrabold">${code}</span><span class="text-[7px] font-black uppercase opacity-80 leading-none mt-0.5">XL</span>`;
+                        } else if (isPremium) {
+                            innerContent = `<i class="fa-solid fa-crown text-[7px] ${booked || selected ? "text-amber-300" : "text-amber-500"} leading-none mb-0.5"></i><span class="leading-none">${code}</span>`;
+                        }
+
+                        if (booked) {
+                            return `<button type="button" disabled title="Seat #${code} - Booked" class="seat-box ${sizeClass} rounded-md sm:rounded text-[11px] sm:text-[10px] font-bold flex flex-col items-center justify-center bg-red-500 text-themeWhite opacity-85 cursor-not-allowed">${innerContent}</button>`;
+                        } else if (selected) {
+                            return `<button type="button" onclick="selectPublicSeat('${code}')" class="seat-box ${sizeClass} rounded-md sm:rounded text-[11px] sm:text-[10px] font-extrabold flex flex-col items-center justify-center bg-themeBlue text-themeWhite ring-2 ring-themeAccent ring-offset-1 scale-105 z-10 cursor-pointer shadow-sm">${innerContent}</button>`;
+                        } else {
+                            const vacantStyle = isPremium
+                                ? "bg-gradient-to-b from-white to-amber-50 border-[1.5px] border-amber-400 text-amber-900 hover:border-amber-600"
+                                : "bg-themeWhite border border-themeBlue/40 text-themeBlue hover:border-themeAccent hover:bg-themeLightBlue/40";
+                            return `<button type="button" onclick="selectPublicSeat('${code}')" title="Seat #${code}" class="seat-box ${sizeClass} rounded-md sm:rounded text-[11px] sm:text-[10px] font-bold flex flex-col items-center justify-center cursor-pointer ${vacantStyle}">${innerContent}</button>`;
+                        }
+                    }).join("")}
+                </div>
+            `;
+        }
+
+        function renderPublicSeatMap() {
+            const grid = document.getElementById("publicSeatMapGrid");
+            if (!grid) return;
+
+            const isOpenSelected = pubSelectedSeat === "OPEN";
+            const topRow = [25,24,23,22,21,20,19,18,17,16,15,14,13,12,11,10,9,8,7,6,5,4,3,2,1];
+            const leftB1_R1 = [26,27,28,29,30,31,32,33,34,35,36];
+            const leftB1_R2 = [65,64,63,62,61,60,59,58,57,56,55];
+            const rightB1_R1 = [37,38,39,40,41,42,43,44,45,46,47];
+            const rightB1_R2 = [54,53,52,51,50,49,48];
+            const leftB2_R1 = [66,67,68,69,70,71,72,73,74,75,76];
+            const rightB2_R1 = [77,78,79,80,81,82,83,84,85];
+            const rightB2_R2 = [93,92,91,90,89,88,87,86];
+            const leftB3_R1 = [94,95,96,97,98,99];
+            const leftB3_R2 = [121,120,119,118,117,116];
+            const rightB3_R1 = [100,101,102,103,104,105,106,107];
+            const rightB3_R2 = [115,114,113,112,111,110,109,108];
+            const leftB4_R1 = [122,123,124,125,126,127];
+            const leftB4_R2 = [147,146,145,144,143,142];
+            const rightB4_R1 = [128,129,130,131,132,133,134,135];
+            const rightB4_R2 = [141,140,139,138,137,136];
+            const leftB5_R1 = [148,149,150,151,152,153];
+            const leftB5_R2 = [170,169,168,167,166,165];
+            const rightB5_R1 = [154,155,156,157,158];
+            const rightB5_R2 = [164,163,162,161,160,159];
+            const leftB6_R1 = [171,172,173,174,175];
+            const rightB6_R1 = [176,177,178,179,180,181];
+
+            grid.innerHTML = `
+                <button type="button" onclick="selectPublicSeat('OPEN')" class="w-full p-2.5 sm:p-3 rounded-xl border-2 transition cursor-pointer flex items-center justify-between gap-2 ${isOpenSelected ? "bg-themeBlue border-themeBlue text-themeWhite shadow-md" : "bg-themeSubtle/60 border-dashed border-themeAccent text-themeBlue hover:bg-themeSubtle"}">
+                    <div class="flex items-center gap-2.5 text-left">
+                        <span class="w-8 h-8 rounded-lg flex items-center justify-center text-xs shrink-0 ${isOpenSelected ? "bg-white/20 text-themeWhite" : "bg-themeWhite text-themeAccent border border-themeBorder"}">
+                            <i class="fa-solid fa-shuffle"></i>
+                        </span>
+                        <div>
+                            <span class="block text-xs sm:text-sm font-extrabold">Without Fixed Seat (Open Seat)</span>
+                            <span class="block text-[10px] ${isOpenSelected ? "text-orange-100" : "text-themeMuted"}">Kisi bhi khali seat par baith kar padhne ke liye</span>
+                        </div>
+                    </div>
+                    <span class="px-2.5 py-1 rounded-lg text-[10px] font-extrabold uppercase shrink-0 ${isOpenSelected ? "bg-themeAccent text-white" : "bg-themeWhite text-themeBlue border border-themeBorder"}">
+                        ${isOpenSelected ? "Selected ✓" : "Select"}
+                    </span>
+                </button>
+
+                <div class="p-2 rounded-xl bg-themeSubtle/40 border border-themeBorder">
+                    <p class="text-[9px] font-bold uppercase text-themeMuted mb-1.5 md:hidden">Front Row (25 – 1)</p>
+                    ${buildPubRow(topRow, true, false)}
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-4 items-start">
+                    <div class="md:col-span-6 space-y-1.5 p-2 rounded-xl bg-themeSubtle/40 border border-themeBorder">
+                        ${buildPubRow(leftB1_R1)}
+                        ${buildPubRow(leftB1_R2)}
+                    </div>
+                    <div class="md:col-span-6 space-y-1.5 p-2 rounded-xl bg-themeSubtle/40 border border-themeBorder">
+                        ${buildPubRow(rightB1_R1)}
+                        ${buildPubRow(rightB1_R2)}
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-4 items-start">
+                    <div class="md:col-span-6 space-y-2 p-2 rounded-xl bg-themeSubtle/40 border border-themeBorder">
+                        ${buildPubRow(leftB2_R1)}
+                        <div class="grid grid-cols-12 gap-1.5 pt-0.5 text-[9px] font-bold uppercase text-themeBlue">
+                            <div class="col-span-4 space-y-1">
+                                <div class="py-1 px-1 rounded bg-themeWhite border border-themeBorder text-center">Boy's</div>
+                                <div class="py-1 px-1 rounded bg-themeWhite border border-themeBorder text-center">Girl's</div>
+                            </div>
+                            <div class="col-span-8 flex flex-col justify-between gap-1">
+                                <div class="py-1.5 px-2 rounded bg-themeLightBlue/60 border border-themeBorder text-center tracking-wider">Washroom</div>
+                                <div class="py-1 px-2 rounded bg-sky-100 border border-sky-300 text-sky-900 text-center">
+                                    <i class="fa-solid fa-droplet text-sky-600 mr-1"></i>Water Cooler
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="md:col-span-6 space-y-1.5 p-2 rounded-xl bg-themeSubtle/40 border border-themeBorder">
+                        ${buildPubRow(rightB2_R1)}
+                        ${buildPubRow(rightB2_R2)}
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-4 items-start">
+                    <div class="md:col-span-6 space-y-1.5 p-2 rounded-xl bg-themeSubtle/40 border border-themeBorder">
+                        ${buildPubRow(leftB3_R1)}
+                        ${buildPubRow(leftB3_R2)}
+                    </div>
+                    <div class="md:col-span-6 space-y-1.5 p-2 rounded-xl bg-themeSubtle/40 border border-themeBorder">
+                        ${buildPubRow(rightB3_R1)}
+                        ${buildPubRow(rightB3_R2)}
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-4 items-start">
+                    <div class="md:col-span-6 space-y-1.5 p-2 rounded-xl bg-themeSubtle/40 border border-themeBorder">
+                        ${buildPubRow(leftB4_R1)}
+                        ${buildPubRow(leftB4_R2)}
+                    </div>
+                    <div class="md:col-span-6 space-y-1.5 p-2 rounded-xl bg-themeSubtle/40 border border-themeBorder">
+                        ${buildPubRow(rightB4_R1)}
+                        ${buildPubRow(rightB4_R2)}
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-4 items-start">
+                    <div class="md:col-span-6 space-y-3">
+                        <div class="space-y-1.5 p-2 rounded-xl bg-themeSubtle/40 border border-themeBorder">
+                            ${buildPubRow(leftB5_R1)}
+                            ${buildPubRow(leftB5_R2)}
+                        </div>
+                        <div class="p-2 rounded-xl bg-themeSubtle/40 border border-themeBorder">
+                            ${buildPubRow(leftB6_R1)}
+                        </div>
+                    </div>
+
+                    <div class="md:col-span-6 premium-zone-box rounded-2xl p-2.5 space-y-2.5">
+                        <div class="flex items-center justify-between px-1">
+                            <span class="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider text-amber-800">
+                                <i class="fa-solid fa-crown text-amber-500"></i> Premium Cabin Zone
+                            </span>
+                            <span class="px-2 py-0.5 rounded-full bg-amber-500 text-white text-[9px] font-extrabold uppercase">VIP</span>
+                        </div>
+                        <div class="space-y-1.5">
+                            ${buildPubRow(rightB5_R1, false, true)}
+                            ${buildPubRow(rightB5_R2, false, true)}
+                        </div>
+                        <div class="pt-1 border-t border-amber-300/70">
+                            ${buildPubRow(rightB6_R1, false, true)}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function updatePublicEnquirySummary() {
+            const customVal = document.getElementById("publicCustomShiftInput")?.value.trim() || "";
+            const shiftText = pubSelectedShift === "custom"
+                ? (customVal ? `Custom (${customVal})` : "Custom Shift")
+                : PUB_SHIFTS[pubSelectedShift];
+
+            document.getElementById("publicShiftHint").innerText = shiftText;
+            document.getElementById("enqSummaryShift").innerText = shiftText;
+
+            const seatEl = document.getElementById("enqSummarySeat");
+            if (!pubSelectedSeat) {
+                seatEl.innerText = "Not Selected";
+            } else if (pubSelectedSeat === "OPEN") {
+                seatEl.innerText = "Open Seat (No Fixed Seat)";
+            } else {
+                const num = Number(pubSelectedSeat);
+                const tag = PUB_PREMIUM_SEATS.has(num) ? " (Premium)" : (PUB_LARGE_SEATS.has(num) ? " (XL Big)" : "");
+                seatEl.innerText = `Seat #${pubSelectedSeat}${tag}`;
+            }
+        }
+
+        window.selectPublicShift = function(shiftId, btnEl) {
+            pubSelectedShift = shiftId;
+            pubSelectedSeat = "";
+
+            document.querySelectorAll(".pub-shift-btn").forEach(btn => {
+                btn.className = "pub-shift-btn px-3 py-2.5 rounded-xl border border-themeBorder bg-themeSubtle text-themeBlue hover:border-themeAccent text-left transition cursor-pointer";
+            });
+            btnEl.className = "pub-shift-btn px-3 py-2.5 rounded-xl border-2 border-themeBlue bg-themeBlue text-themeWhite text-left transition cursor-pointer shadow-xs";
+
+            const customWrap = document.getElementById("publicCustomShiftWrap");
+            customWrap.classList.toggle("hidden", shiftId !== "custom");
+
+            updatePublicEnquirySummary();
+            renderPublicSeatMap();
+        };
+
+        window.selectPublicSeat = function(seatCode) {
+            document.getElementById("enqErrorMsg").classList.add("hidden");
+            pubSelectedSeat = (pubSelectedSeat === seatCode) ? "" : seatCode;
+            updatePublicEnquirySummary();
+            renderPublicSeatMap();
+        };
+
+        window.updatePublicEnquirySummary = updatePublicEnquirySummary;
+
+        window.sendPublicWhatsAppEnquiry = function(e) {
+            e.preventDefault();
+            const errBox = document.getElementById("enqErrorMsg");
+            const name = document.getElementById("enqStudentName").value.trim();
+            const phone = document.getElementById("enqStudentPhone").value.trim();
+            const customVal = document.getElementById("publicCustomShiftInput").value.trim();
+
+            if (!pubSelectedSeat) {
+                errBox.innerText = "Pehle map se apni Seat (ya Open Seat) select karein!";
+                errBox.classList.remove("hidden");
+                return;
+            }
+            if (pubSelectedShift === "custom" && !customVal) {
+                errBox.innerText = "Please apna Custom Shift timing likhein!";
+                errBox.classList.remove("hidden");
+                return;
+            }
+            errBox.classList.add("hidden");
+
+            const shiftLabel = pubSelectedShift === "custom" ? `Custom (${customVal})` : PUB_SHIFTS[pubSelectedShift];
+            const seatLabel = pubSelectedSeat === "OPEN" ? "Open Seat (Without Fixed Seat)" : `Seat #${pubSelectedSeat}`;
+
+            const msg = encodeURIComponent(
+`Hello *Mahaveer Library*,
+Main seat admission ke liye enquiry karna chahta/chahti hoon:
+
+*Name:* ${name}
+*Mobile:* ${phone}
+*Shift:* ${shiftLabel}
+*Selected Seat:* ${seatLabel}
+
+Please details aur fee batayein.`
+            );
+
+            window.open(`https://wa.me/${OWNER_WHATSAPP}?text=${msg}`, "_blank");
+        };
+
+        loadPublicSeatStatus();
     </script>
 
 </body>
