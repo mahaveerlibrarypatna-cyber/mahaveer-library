@@ -378,45 +378,8 @@
                         </div>
                     </div>
 
-                    <div class="order-2 lg:order-1 lg:col-span-8 space-y-3">
-                     <!-- Custom Shift Search Box -->
-                        <div class="rounded-2xl border border-themeBorder bg-themeWhite p-3 sm:p-3.5 space-y-2 shadow-2xs">
-                            <div class="flex flex-wrap items-center justify-between gap-2">
-                                <span class="text-[11px] font-extrabold uppercase tracking-wider text-themeBlue">
-                                    <i class="fa-solid fa-magnifying-glass text-themeAccent mr-1"></i> Search Custom Shift
-                                </span>
-                                <span id="customSearchCountBadge" class="hidden px-2.5 py-0.5 rounded-full bg-purple-100 border border-purple-300 text-purple-800 text-[10px] font-extrabold">
-                                    0 Seats Highlighted
-                                </span>
-                            </div>
-
-                            <div class="flex items-center gap-2">
-                                <input
-                                    type="text"
-                                    id="customTimeSearchInput"
-                                    oninput="searchCustomShiftByTime()"
-                                    onkeydown="if(event.key==='Enter'){ event.preventDefault(); searchCustomShiftByTime(); }"
-                                    placeholder="e.g. 09:00 AM - 05:00 PM, 6 am to 9 pm, or 10 AM"
-                                    class="flex-1 min-w-0 px-3 py-2 rounded-xl border border-themeBorder bg-themeSubtle/40 focus:bg-themeWhite focus:outline-none focus:border-themeAccent text-xs font-bold text-themeBlue"
-                                >
-                                <button
-                                    type="button"
-                                    onclick="searchCustomShiftByTime()"
-                                    class="px-3.5 py-2 rounded-xl bg-themeAccent hover:bg-themeAccentHover text-themeWhite text-xs font-bold transition cursor-pointer shrink-0"
-                                >
-                                    Search
-                                </button>
-                                <button
-                                    type="button"
-                                    id="clearCustomSearchBtn"
-                                    onclick="clearCustomShiftSearch()"
-                                    class="hidden px-3 py-2 rounded-xl bg-themeSubtle border border-themeBorder text-themeMuted hover:text-themeBlue text-xs font-bold transition cursor-pointer shrink-0"
-                                >
-                                    Clear
-                                </button>
-                            </div>
-                        </div>
-
+                    
+                     <div class="order-2 lg:order-1 lg:col-span-8">
                         <div class="rounded-2xl border border-themeBorder bg-slate-50/70 p-2.5 sm:p-4">
                             <div id="ownerSeatGrid" class="space-y-3"></div>
                         </div>
@@ -518,7 +481,6 @@
         let selectedSeatInspector = null;
         let activeFeeModalType = 'overdue';
         let activeModalStudentId = null;
-        let customSearchMatchedSeats = new Set();
 
         function cleanPhotoUrl(rawUrl) {
             if (!rawUrl) return "";
@@ -632,112 +594,6 @@
             modal.classList.remove('flex');
         }
 
-       function normalizeShiftText(text) {
-            return String(text || '')
-                .toLowerCase()
-                .replace(/\bto\b/g, '-')
-                .replace(/[–—]/g, '-')
-                .replace(/\s+/g, '');
-        }
-
-        function parseTimeToken(token) {
-            const m = String(token || '').trim().match(/^(\d{1,2})(?::(\d{2}))?\s*(am|pm)?$/i);
-            if (!m) return null;
-            let hr = parseInt(m[1], 10);
-            const min = parseInt(m[2] || '0', 10);
-            const mer = (m[3] || '').toLowerCase();
-            if (min < 0 || min > 59 || hr > 23) return null;
-            if (mer === 'pm' && hr < 12) hr += 12;
-            if (mer === 'am' && hr === 12) hr = 0;
-            return hr * 60 + min;
-        }
-
-        function extractTimeTokens(text) {
-            const matches = String(text || '').match(/\b\d{1,2}(?::\d{2})?\s*(?:am|pm)?\b/gi);
-            if (!matches) return [];
-            return matches.map(parseTimeToken).filter(v => v !== null);
-        }
-
-        function toTimeSegments(start, end) {
-            if (start === end) return [[0, 1440]];
-            if (start < end) return [[start, end]];
-            return [[start, 1440], [0, end]];
-        }
-
-        function isMinuteInRange(targetMin, start, end) {
-            if (start === end) return true;
-            if (start < end) return targetMin >= start && targetMin < end;
-            return targetMin >= start || targetMin < end;
-        }
-
-        function rangesOverlap(s1, e1, s2, e2) {
-            const segs1 = toTimeSegments(s1, e1);
-            const segs2 = toTimeSegments(s2, e2);
-            for (const [a, b] of segs1) {
-                for (const [c, d] of segs2) {
-                    if (a < d && c < b) return true;
-                }
-            }
-            return false;
-        }
-
-        function searchCustomShiftByTime() {
-            const rawQuery = document.getElementById('customTimeSearchInput').value.trim();
-            const badge = document.getElementById('customSearchCountBadge');
-            const clearBtn = document.getElementById('clearCustomSearchBtn');
-
-            if (!rawQuery) {
-                clearCustomShiftSearch();
-                return;
-            }
-
-            const normQuery = normalizeShiftText(rawQuery);
-            const queryTokens = extractTimeTokens(rawQuery);
-
-            const matched = studentsCache.filter(stu => {
-                if (stu.shift !== 'custom') return false;
-                const rawCustom = String(stu.customShiftTime || '');
-                const normCustom = normalizeShiftText(rawCustom);
-
-                // 1. Direct or related text match (e.g., "6 am to 9 pm", "9AM-7PM", "6 am", "Night")
-                if (normCustom.includes(normQuery)) return true;
-
-                // 2. Time or time-range overlap match (e.g., "10am" or "10am - 1pm")
-                const stuTokens = extractTimeTokens(rawCustom);
-                if (stuTokens.length >= 2 && queryTokens.length >= 1) {
-                    if (queryTokens.length >= 2) {
-                        return rangesOverlap(queryTokens[0], queryTokens[1], stuTokens[0], stuTokens[1]);
-                    } else {
-                        return isMinuteInRange(queryTokens[0], stuTokens[0], stuTokens[1]);
-                    }
-                }
-
-                return false;
-            });
-
-            customSearchMatchedSeats = new Set(matched.map(s => String(s.seat).toUpperCase()));
-            clearBtn.classList.remove('hidden');
-            badge.classList.remove('hidden');
-
-            if (customSearchMatchedSeats.size === 0) {
-                badge.className = 'px-2.5 py-0.5 rounded-full bg-red-50 border border-red-200 text-red-600 text-[10px] font-extrabold';
-                badge.innerText = 'No Custom Seats Found';
-            } else {
-                badge.className = 'px-2.5 py-0.5 rounded-full bg-purple-100 border border-purple-300 text-purple-800 text-[10px] font-extrabold';
-                badge.innerText = `${customSearchMatchedSeats.size} Seat${customSearchMatchedSeats.size === 1 ? '' : 's'} Highlighted`;
-            }
-
-            renderOwnerSeatMap();
-        }
-
-        function clearCustomShiftSearch() {
-            const input = document.getElementById('customTimeSearchInput');
-            if (input) input.value = '';
-            document.getElementById('customSearchCountBadge').classList.add('hidden');
-            document.getElementById('clearCustomSearchBtn').classList.add('hidden');
-            customSearchMatchedSeats.clear();
-            renderOwnerSeatMap();
-        }
 
         function buildSeatRowHTML(seatArray, isTopRow = false, isPremiumRow = false) {
             const wrapperClass = isTopRow
@@ -770,10 +626,7 @@
                             ? 'col-span-2 sm:col-span-1 sm:flex-[1.7] h-9 sm:h-8 border-2 shadow-xs'
                             : 'w-full sm:flex-1 h-8 sm:h-7';
 
-                       const isCustomMatch = customSearchMatchedSeats.has(String(num));
-                        const ringClass = isSelected
-                            ? 'ring-2 ring-themeBlue ring-offset-1 scale-105 z-10'
-                            : (isCustomMatch ? 'ring-2 ring-purple-600 ring-offset-1 scale-105 z-10' : '');
+                      const ringClass = isSelected ? 'ring-2 ring-themeBlue ring-offset-1 scale-105 z-10' : '';
 
                         let innerContent = `<span>${num}</span>`;
                         if (isLarge) {
@@ -814,13 +667,12 @@
             const leftB6_R1 = [171,172,173,174,175];
             const rightB6_R1 = [176,177,178,179,180,181];
 
-           const openStudents = studentsCache.filter(s => String(s.seat).toUpperCase() === 'OPEN');
+          const openStudents = studentsCache.filter(s => String(s.seat).toUpperCase() === 'OPEN');
             const openHasOverdue = openStudents.some(s => s.feeStatus === 'overdue');
             const isOpenSelected = String(selectedSeatInspector).toUpperCase() === 'OPEN';
-            const isOpenCustomMatch = customSearchMatchedSeats.has('OPEN');
 
             gridContainer.innerHTML = `
-                <button type="button" onclick="inspectSeat('OPEN')" class="w-full p-2.5 sm:p-3 rounded-xl border-2 transition cursor-pointer flex items-center justify-between gap-2 ${isOpenSelected ? 'bg-themeBlue border-themeBlue text-themeWhite ring-2 ring-themeAccent ring-offset-1' : (openHasOverdue ? 'bg-red-50 border-red-400 text-red-700' : 'bg-themeWhite border-dashed border-themeAccent text-themeBlue hover:bg-themeSubtle')} ${!isOpenSelected && isOpenCustomMatch ? 'ring-2 ring-purple-600 ring-offset-1' : ''}">
+                <button type="button" onclick="inspectSeat('OPEN')" class="w-full p-2.5 sm:p-3 rounded-xl border-2 transition cursor-pointer flex items-center justify-between gap-2 ${isOpenSelected ? 'bg-themeBlue border-themeBlue text-themeWhite ring-2 ring-themeAccent ring-offset-1' : (openHasOverdue ? 'bg-red-50 border-red-400 text-red-700' : 'bg-themeWhite border-dashed border-themeAccent text-themeBlue hover:bg-themeSubtle')}">
                     <div class="flex items-center gap-2.5 text-left min-w-0">
                         <span class="w-8 h-8 rounded-lg flex items-center justify-center text-xs shrink-0 ${isOpenSelected ? 'bg-white/20 text-themeWhite' : 'bg-themeSubtle text-themeAccent'}">
                             <i class="fa-solid fa-shuffle"></i>
@@ -1605,8 +1457,6 @@ Thank you!`
         };
         window.openSeatMapModal = openSeatMapModal;
         window.closeSeatMapModal = closeSeatMapModal;
-        window.searchCustomShiftByTime = searchCustomShiftByTime;
-        window.clearCustomShiftSearch = clearCustomShiftSearch;
         window.inspectSeat = inspectSeat;
         window.openFeeListModal = openFeeListModal;
         window.closeFeeListModal = closeFeeListModal;
