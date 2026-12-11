@@ -654,8 +654,8 @@
             }
             hintBadge.innerText = `${vacantCount} / 181 Vacant`;
 
-            if (preselectSeat && Number(preselectSeat) >= 1 && Number(preselectSeat) <= 181 && !isSeatOccupiedInShift(preselectSeat, chosenShift)) {
-                chosenSeatCode = String(preselectSeat);
+            if (preselectSeat && (String(preselectSeat).toUpperCase() === 'OPEN' || (Number(preselectSeat) >= 1 && Number(preselectSeat) <= 181 && !isSeatOccupiedInShift(preselectSeat, chosenShift)))) {
+                chosenSeatCode = String(preselectSeat).toUpperCase();
                 updateSelectedSeatUI();
             }
 
@@ -682,7 +682,25 @@
             const leftB6_R1 = [171,172,173,174,175];
             const rightB6_R1 = [176,177,178,179,180,181];
 
+           const openCount = studentsCache.filter(s => String(s.seat).toUpperCase() === 'OPEN').length;
+            const isOpenSelected = String(chosenSeatCode).toUpperCase() === 'OPEN';
+
             gridContainer.innerHTML = `
+                <button type="button" onclick="selectVisualSeat('OPEN')" class="w-full p-3 rounded-xl border-2 transition cursor-pointer flex items-center justify-between gap-3 ${isOpenSelected ? 'bg-themeBlue border-themeBlue text-themeWhite shadow-md' : 'bg-themeWhite border-dashed border-themeAccent text-themeBlue hover:bg-themeSubtle'}">
+                    <div class="flex items-center gap-2.5 text-left">
+                        <span class="w-9 h-9 rounded-lg flex items-center justify-center text-sm shrink-0 ${isOpenSelected ? 'bg-white/20 text-themeWhite' : 'bg-themeSubtle text-themeAccent'}">
+                            <i class="fa-solid fa-shuffle"></i>
+                        </span>
+                        <div>
+                            <span class="block text-xs sm:text-sm font-extrabold">Without Fixed Seat (Open Seat)</span>
+                            <span class="block text-[10px] ${isOpenSelected ? 'text-orange-100' : 'text-themeMuted'}">Student kahin bhi khali seat par baith sakta hai • Currently ${openCount} student(s)</span>
+                        </div>
+                    </div>
+                    <span class="px-2.5 py-1 rounded-lg text-[10px] font-extrabold uppercase shrink-0 ${isOpenSelected ? 'bg-themeAccent text-themeWhite' : 'bg-themeSubtle text-themeBlue border border-themeBorder'}">
+                        ${isOpenSelected ? 'Selected ✓' : 'Select'}
+                    </span>
+                </button>
+
                 <div class="p-2 rounded-xl bg-themeWhite border border-themeBorder">
                     <p class="text-[9px] font-bold uppercase text-themeMuted mb-1.5 md:hidden">Front Row (25 – 1)</p>
                     ${buildPickerRowHTML(topRow, chosenShift, true, false)}
@@ -786,10 +804,12 @@
             hiddenInput.value = chosenSeatCode;
 
             if (chosenSeatCode) {
+                const isOpen = String(chosenSeatCode).toUpperCase() === 'OPEN';
                 const num = Number(chosenSeatCode);
                 const extraTag = PREMIUM_SEATS.has(num) ? ' (Premium)' : (LARGE_SEATS.has(num) ? ' (XL Big)' : '');
+                const labelText = isOpen ? 'Open Seat (No Fixed Seat) Selected' : `Seat #${chosenSeatCode}${extraTag} Selected`;
                 displayBox.className = 'w-full px-3.5 py-2.5 rounded-xl border-2 border-themeBlue bg-themeBlue text-themeWhite text-sm font-extrabold flex items-center justify-between shadow-xs';
-                displayBox.innerHTML = `<span>Seat #${chosenSeatCode}${extraTag} Selected</span><i class="fa-solid fa-circle-check text-sky-300"></i>`;
+                displayBox.innerHTML = `<span>${labelText}</span><i class="fa-solid fa-circle-check text-sky-300"></i>`;
             } else {
                 displayBox.className = 'w-full px-3.5 py-2.5 rounded-xl border-2 border-dashed border-themeAccent/40 bg-themeSubtle/50 text-sm font-extrabold text-themeMuted flex items-center justify-between';
                 displayBox.innerHTML = `<span>Tap any vacant seat below</span><i class="fa-solid fa-chair text-themeAccent/50"></i>`;

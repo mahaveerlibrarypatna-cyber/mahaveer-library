@@ -665,7 +665,26 @@
             const leftB6_R1 = [171,172,173,174,175];
             const rightB6_R1 = [176,177,178,179,180,181];
 
+            const openStudents = studentsCache.filter(s => String(s.seat).toUpperCase() === 'OPEN');
+            const openHasOverdue = openStudents.some(s => s.feeStatus === 'overdue');
+            const isOpenSelected = String(selectedSeatInspector).toUpperCase() === 'OPEN';
+
             gridContainer.innerHTML = `
+                <button type="button" onclick="inspectSeat('OPEN')" class="w-full p-2.5 sm:p-3 rounded-xl border-2 transition cursor-pointer flex items-center justify-between gap-2 ${isOpenSelected ? 'bg-themeBlue border-themeBlue text-themeWhite ring-2 ring-themeAccent ring-offset-1' : (openHasOverdue ? 'bg-red-50 border-red-400 text-red-700' : 'bg-themeWhite border-dashed border-themeAccent text-themeBlue hover:bg-themeSubtle')}">
+                    <div class="flex items-center gap-2.5 text-left min-w-0">
+                        <span class="w-8 h-8 rounded-lg flex items-center justify-center text-xs shrink-0 ${isOpenSelected ? 'bg-white/20 text-themeWhite' : 'bg-themeSubtle text-themeAccent'}">
+                            <i class="fa-solid fa-shuffle"></i>
+                        </span>
+                        <div class="min-w-0">
+                            <span class="block text-xs sm:text-sm font-extrabold truncate">Open Seat (Without Fixed Seat)</span>
+                            <span class="block text-[10px] ${isOpenSelected ? 'text-orange-100' : 'text-themeMuted'}">Tap to view all open-seat students</span>
+                        </div>
+                    </div>
+                    <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold shrink-0 ${openHasOverdue ? 'bg-red-600 text-white overdue-blink' : (isOpenSelected ? 'bg-themeAccent text-white' : 'bg-themeBlue text-white')}">
+                        ${openStudents.length} Student${openStudents.length === 1 ? '' : 's'}
+                    </span>
+                </button>
+
                 <div class="p-2 rounded-xl bg-themeWhite border border-themeBorder">
                     <p class="text-[9px] font-bold uppercase text-themeMuted mb-1.5 md:hidden">Front Row (25 – 1)</p>
                     ${buildSeatRowHTML(topRow, true, false)}
@@ -771,6 +790,41 @@
             const body = document.getElementById('inspectorBody');
 
             title.innerText = `Seat #${seatCode}`;
+
+            if (String(seatCode).toUpperCase() === 'OPEN') {
+                const openStudents = studentsCache.filter(s => String(s.seat).toUpperCase() === 'OPEN');
+                title.innerText = 'Open Seat';
+                typeTag.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-themeLightBlue text-themeBlue text-[9px] font-extrabold uppercase';
+                typeTag.innerHTML = '<i class="fa-solid fa-shuffle text-[8px]"></i> No Fixed Seat';
+
+                badge.className = 'px-2 py-0.5 rounded-md bg-themeBlue text-themeWhite text-[10px] font-extrabold uppercase shrink-0';
+                badge.innerText = `${openStudents.length} Total`;
+
+                let openHtml = `
+                    <div class="space-y-2">
+                        <a href="add-student.html?seat=OPEN" class="w-full py-2 px-3 rounded-xl bg-themeAccent hover:bg-themeAccentHover text-themeWhite text-xs font-bold flex items-center justify-center gap-1.5 transition shadow-xs">
+                            <i class="fa-solid fa-user-plus"></i> + Add Open Seat Student
+                        </a>
+                `;
+
+                if (openStudents.length === 0) {
+                    openHtml += `
+                        <div class="py-4 text-center text-xs text-themeMuted bg-themeWhite rounded-xl border border-dashed border-themeBorder">
+                            Abhi koi bhi Open Seat student nahi hai.
+                        </div>
+                    `;
+                } else {
+                    openHtml += `<div class="space-y-2 max-h-[45vh] overflow-y-auto pr-0.5">`;
+                    openStudents.forEach(occ => {
+                        openHtml += buildInspectorOccupantCard(occ, getShiftDisplay(occ, false));
+                    });
+                    openHtml += `</div>`;
+                }
+
+                openHtml += `</div>`;
+                body.innerHTML = openHtml;
+                return;
+            }
 
             if (isPremium) {
                 typeTag.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-100 border border-amber-400 text-amber-800 text-[9px] font-extrabold uppercase';
@@ -1158,7 +1212,7 @@ Thank you!`
                             <div><label class="block text-[10px] font-bold uppercase text-themeMuted mb-1">Father's Name</label><input type="text" id="editFather" value="${stu.father || ''}" class="w-full px-3 py-2 rounded-xl border border-themeBorder text-xs font-semibold"></div>
                             <div><label class="block text-[10px] font-bold uppercase text-themeMuted mb-1">Exam Goal</label><input type="text" id="editExam" value="${stu.exam || ''}" class="w-full px-3 py-2 rounded-xl border border-themeBorder text-xs font-semibold"></div>
                             <div><label class="block text-[10px] font-bold uppercase text-themeMuted mb-1">ID Proof</label><input type="text" id="editIdProof" value="${stu.idProof || ''}" class="w-full px-3 py-2 rounded-xl border border-themeBorder text-xs font-semibold"></div>
-                            <div><label class="block text-[10px] font-bold uppercase text-themeMuted mb-1">Seat (1–181) *</label><input type="number" id="editSeat" required min="1" max="181" value="${stu.seat}" class="w-full px-3 py-2 rounded-xl border border-themeBorder text-xs font-extrabold text-themeBlue"></div>
+                            <div><label class="block text-[10px] font-bold uppercase text-themeMuted mb-1">Seat (1–181 or OPEN) *</label><input type="text" id="editSeat" required value="${stu.seat}" placeholder="1-181 or OPEN" class="w-full px-3 py-2 rounded-xl border border-themeBorder text-xs font-extrabold text-themeBlue uppercase"></div>
                             <div><label class="block text-[10px] font-bold uppercase text-themeMuted mb-1">Shift *</label><select id="editShift" onchange="toggleEditCustomShift()" class="w-full px-2.5 py-2 rounded-xl border border-themeBorder text-xs font-bold text-themeBlue">${shiftOptions}</select></div>
                             <div><label class="block text-[10px] font-bold uppercase text-red-600 mb-1">Valid Till *</label><input type="date" id="editValidTill" required value="${stu.validTill || ''}" class="w-full px-2.5 py-2 rounded-xl border border-red-300 text-xs font-extrabold text-red-600"></div>
                             <div id="editCustomShiftWrap" class="col-span-2 ${stu.shift === 'custom' ? '' : 'hidden'}"><label class="block text-[10px] font-bold uppercase text-themeAccent mb-1">Custom Shift Timing</label><input type="text" id="editCustomShiftTime" value="${stu.customShiftTime || ''}" class="w-full px-3 py-2 rounded-xl border border-themeAccent/40 text-xs font-semibold text-themeBlue"></div>
