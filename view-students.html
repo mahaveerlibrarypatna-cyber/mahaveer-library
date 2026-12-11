@@ -509,6 +509,8 @@
             grid.innerHTML = filtered.map(stu => {
                 const shiftName = getShiftDisplay(stu, false);
                 const photoSrc = cleanPhotoUrl(stu.photoUrl);
+                const isOpenSeat = String(stu.seat || '').trim().toUpperCase() === 'OPEN';
+                const seatShortLabel = isOpenSeat ? 'OPEN' : `#${stu.seat}`;
 
                 let borderAccent = 'border-l-4 border-l-emerald-500';
                 let seatBadgeClass = 'bg-emerald-600 text-themeWhite';
@@ -530,15 +532,15 @@
                             <img src="${photoSrc}" referrerpolicy="no-referrer" alt="${stu.name}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" class="w-11 h-11 rounded-xl object-cover border-2 border-themeBorder shadow-xs bg-themeSubtle">
                             <div style="display:none" class="w-11 h-11 rounded-xl ${seatBadgeClass} flex-col items-center justify-center shadow-xs">
                                 <span class="text-[8px] font-bold uppercase opacity-85">Seat</span>
-                                <span class="font-heading text-xs font-extrabold leading-none">#${stu.seat}</span>
+                                <span class="font-heading text-xs font-extrabold leading-none">${seatShortLabel}</span>
                             </div>
-                            <span class="absolute -bottom-1 -right-1 px-1.5 py-0.5 rounded-md ${seatBadgeClass} text-[8px] font-extrabold leading-none shadow-xs border border-white">#${stu.seat}</span>
+                            <span class="absolute -bottom-1 -right-1 px-1.5 py-0.5 rounded-md ${seatBadgeClass} text-[8px] font-extrabold leading-none shadow-xs border border-white">${seatShortLabel}</span>
                         </div>
                     `
                     : `
                         <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl ${seatBadgeClass} flex flex-col items-center justify-center shrink-0 shadow-xs">
                             <span class="text-[8px] font-bold uppercase opacity-85">Seat</span>
-                            <span class="font-heading text-xs sm:text-sm font-extrabold leading-none">#${stu.seat}</span>
+                            <span class="font-heading text-xs sm:text-sm font-extrabold leading-none">${seatShortLabel}</span>
                         </div>
                     `;
 
@@ -641,8 +643,9 @@
                 avatarBox.innerHTML = `<span class="text-[8px] uppercase opacity-90">Seat</span><span class="text-xs sm:text-base leading-none">#${stu.seat}</span>`;
             }
 
+            const isOpenSeat = String(stu.seat || '').trim().toUpperCase() === 'OPEN';
             document.getElementById('detailIdBadge').innerText = `S.NO: ${stu.id}`;
-            document.getElementById('detailSeatPill').innerText = `SEAT #${stu.seat}`;
+            document.getElementById('detailSeatPill').innerText = isOpenSeat ? 'OPEN SEAT' : `SEAT #${stu.seat}`;
             document.getElementById('detailNameText').innerText = stu.name;
 
             const shiftFullLabel = getShiftDisplay(stu, true);
@@ -896,7 +899,7 @@ Thank you!`
                 father: document.getElementById('editFather').value.trim(),
                 exam: document.getElementById('editExam').value.trim(),
                 idProof: document.getElementById('editIdProof').value.trim(),
-                seat: String(document.getElementById('editSeat').value).trim(),
+                seat: String(document.getElementById('editSeat').value).trim().toUpperCase(),
                 shift: shiftVal,
                 customShiftTime: shiftVal === 'custom' ? document.getElementById('editCustomShiftTime').value.trim() : '',
                 validTill: document.getElementById('editValidTill').value,

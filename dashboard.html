@@ -1,45 +1,87 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Owner Dashboard | Mahaveer Library</title>
-    
+
     <!-- Tailwind CSS Framework -->
     <script src="https://cdn.tailwindcss.com"></script>
 
-    
-    
+
+
     <!-- Google Fonts: Plus Jakarta Sans & Inter -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-    
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+        rel="stylesheet">
+
     <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
     <!-- MASTER COLOR VARIABLES & TRUE ALL-SCREEN SCALING (320px to 2560px+) -->
     <style>
         :root {
-            --bg-white: #fffdf9;          /* Warm Ivory-White Surface */
-            --bg-subtle: #fff1e6;         /* Soft Warm Orange Background */
-            --primary-blue: #7c2d12;      /* Deep Rich Burnt Orange (Main Dark) */
-            --blue-hover: #9a3412;        /* Elevated Deep Orange Hover */
-            --accent-blue: #ea580c;       /* Vibrant Warm Orange Accent */
-            --accent-hover: #c2410c;      /* Rich Darker Orange Hover */
-            --light-blue: #fed7aa;        /* Soft Peach-Orange Tint */
-            --text-main: #1c1917;         /* Warm Dark Charcoal Text */
-            --text-muted: #57534e;        /* Warm Slate-Gray Muted Text */
-            --border-color: #fdba74;      /* Soft Orange Hairline Border */
-            --partial-amber: #f59e0b;     /* Warm Amber Highlight */
+            --bg-white: #fffdf9;
+            /* Warm Ivory-White Surface */
+            --bg-subtle: #fff1e6;
+            /* Soft Warm Orange Background */
+            --primary-blue: #7c2d12;
+            /* Deep Rich Burnt Orange (Main Dark) */
+            --blue-hover: #9a3412;
+            /* Elevated Deep Orange Hover */
+            --accent-blue: #ea580c;
+            /* Vibrant Warm Orange Accent */
+            --accent-hover: #c2410c;
+            /* Rich Darker Orange Hover */
+            --light-blue: #fed7aa;
+            /* Soft Peach-Orange Tint */
+            --text-main: #1c1917;
+            /* Warm Dark Charcoal Text */
+            --text-muted: #57534e;
+            /* Warm Slate-Gray Muted Text */
+            --border-color: #fdba74;
+            /* Soft Orange Hairline Border */
+            --partial-amber: #f59e0b;
+            /* Warm Amber Highlight */
         }
 
-        html { font-size: 13.5px; }
-        @media (min-width: 640px)  { html { font-size: 15px; } }
-        @media (min-width: 1024px) { html { font-size: 16px; } }
-        @media (min-width: 1440px) { html { font-size: 17px; } }
-        @media (min-width: 1920px) { html { font-size: 19px; } }
-        @media (min-width: 2400px) { html { font-size: 22px; } }
+        html {
+            font-size: 13.5px;
+        }
 
-        html, body {
+        @media (min-width: 640px) {
+            html {
+                font-size: 15px;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            html {
+                font-size: 16px;
+            }
+        }
+
+        @media (min-width: 1440px) {
+            html {
+                font-size: 17px;
+            }
+        }
+
+        @media (min-width: 1920px) {
+            html {
+                font-size: 19px;
+            }
+        }
+
+        @media (min-width: 2400px) {
+            html {
+                font-size: 22px;
+            }
+        }
+
+        html,
+        body {
             font-family: 'Inter', sans-serif;
             background-color: var(--bg-subtle);
             color: var(--text-main);
@@ -54,18 +96,45 @@
             margin-right: auto;
             max-width: 1320px;
         }
-        @media (min-width: 1440px) { .app-container { max-width: 1440px; } }
-        @media (min-width: 1920px) { .app-container { max-width: 1720px; } }
-        @media (min-width: 2400px) { .app-container { max-width: 2100px; } }
 
-        h1, h2, h3, h4, .font-heading {
+        @media (min-width: 1440px) {
+            .app-container {
+                max-width: 1440px;
+            }
+        }
+
+        @media (min-width: 1920px) {
+            .app-container {
+                max-width: 1720px;
+            }
+        }
+
+        @media (min-width: 2400px) {
+            .app-container {
+                max-width: 2100px;
+            }
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        .font-heading {
             font-family: 'Plus Jakarta Sans', sans-serif;
         }
 
         @keyframes pulseRed {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.4; }
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.4;
+            }
         }
+
         .overdue-blink {
             animation: pulseRed 1.4s infinite ease-in-out;
         }
@@ -74,9 +143,16 @@
             transition: transform 0.14s ease, background-color 0.14s ease, border-color 0.14s ease;
             touch-action: manipulation;
         }
-        .seat-box:active { transform: scale(0.92); }
+
+        .seat-box:active {
+            transform: scale(0.92);
+        }
+
         @media (hover: hover) {
-            .seat-box:hover { transform: scale(1.07); z-index: 10; }
+            .seat-box:hover {
+                transform: scale(1.07);
+                z-index: 10;
+            }
         }
 
         .premium-zone-box {
@@ -90,6 +166,7 @@
             box-shadow: 3px 3px 0px #0b1f3a;
             transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
         }
+
         @media (hover: hover) {
             .neo-card:hover {
                 transform: translate(-1px, -1px);
@@ -97,18 +174,28 @@
                 border-color: #2563eb;
             }
         }
+
         .neo-card:active {
             transform: translate(1.5px, 1.5px);
             box-shadow: 1.5px 1.5px 0px #0b1f3a;
         }
 
         @keyframes modalPop {
-            from { opacity: 0; transform: translateY(12px) scale(0.98); }
-            to { opacity: 1; transform: translateY(0) scale(1); }
+            from {
+                opacity: 0;
+                transform: translateY(12px) scale(0.98);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
         }
+
         .modal-animate {
             animation: modalPop 0.2s cubic-bezier(0.16, 1, 0.3, 1);
         }
+
         #protectedPageShell {
             display: none;
         }
@@ -137,215 +224,279 @@
         }
     </script>
 </head>
-<body class="min-h-[100dvh] flex flex-col justify-between antialiased selection:bg-themeAccent selection:text-themeWhite">
 
-    
+<body
+    class="min-h-[100dvh] flex flex-col justify-between antialiased selection:bg-themeAccent selection:text-themeWhite">
+
+
     <!-- ==================== 1. SLEEK OWNER HEADER (LOGOUT ONLY) ==================== -->
     <div id="protectedPageShell">
-    <header class="sticky top-0 z-40 w-full bg-themeWhite/95 backdrop-blur-md border-b border-themeBorder">
-        <div class="app-container px-3 sm:px-6 lg:px-10 h-13 sm:h-15 py-2 flex justify-between items-center gap-2">
-            
-            <div class="flex items-center gap-2 sm:gap-3 select-none min-w-0">
-                <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl bg-themeBlue text-themeWhite flex items-center justify-center text-xs sm:text-sm shadow-sm relative overflow-hidden shrink-0">
-                    <i class="fa-solid fa-book-open-reader"></i>
-                    <span class="absolute bottom-0 inset-x-0 h-1 bg-themeAccent"></span>
+        <header class="sticky top-0 z-40 w-full bg-themeWhite/95 backdrop-blur-md border-b border-themeBorder">
+            <div class="app-container px-3 sm:px-6 lg:px-10 h-13 sm:h-15 py-2 flex justify-between items-center gap-2">
+
+                <div class="flex items-center gap-2 sm:gap-3 select-none min-w-0">
+                    <div
+                        class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl bg-themeBlue text-themeWhite flex items-center justify-center text-xs sm:text-sm shadow-sm relative overflow-hidden shrink-0">
+                        <i class="fa-solid fa-book-open-reader"></i>
+                        <span class="absolute bottom-0 inset-x-0 h-1 bg-themeAccent"></span>
+                    </div>
+                    <div class="leading-tight min-w-0">
+                        <span id="headerLibName"
+                            class="font-heading text-sm sm:text-lg lg:text-xl font-extrabold text-themeBlue tracking-tight block truncate">
+                            Mahaveer <span class="text-themeAccent">Library</span>
+                        </span>
+                        <p class="text-[9px] font-semibold text-themeMuted tracking-widest uppercase truncate">Owner
+                            Dashboard</p>
+                    </div>
                 </div>
-                <div class="leading-tight min-w-0">
-                    <span id="headerLibName" class="font-heading text-sm sm:text-lg lg:text-xl font-extrabold text-themeBlue tracking-tight block truncate">
-                        Mahaveer <span class="text-themeAccent">Library</span>
-                    </span>
-                    <p class="text-[9px] font-semibold text-themeMuted tracking-widest uppercase truncate">Owner Dashboard</p>
+
+                <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                    <a href="summary.html"
+                        class="inline-flex items-center gap-1.5 px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg sm:rounded-xl bg-themeSubtle border border-themeBorder text-themeBlue text-xs font-bold hover:bg-themeBlue hover:text-themeWhite transition shrink-0">
+                        <i class="fa-solid fa-chart-pie text-themeAccent"></i>
+                        <span>Summary</span>
+                    </a>
+
+                    <button onclick="logoutAdmin()" aria-label="Logout"
+                        class="inline-flex items-center gap-1.5 px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg sm:rounded-xl bg-red-50 border border-red-200 text-red-600 text-xs font-bold hover:bg-red-600 hover:text-themeWhite transition cursor-pointer shrink-0">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                        <span>Logout</span>
+                    </button>
+                </div>
+
+            </div>
+        </header>
+
+        <!-- ==================== 2. FLUID DASHBOARD WORKSPACE ==================== -->
+        <main
+            class="flex-1 app-container px-3 sm:px-6 lg:px-10 py-3.5 sm:py-6 lg:py-8 space-y-3.5 sm:space-y-5 lg:space-y-6">
+
+            <!-- Sleek Welcome Banner -->
+            <div class="bg-themeBlue text-themeWhite rounded-2xl p-4 sm:p-5 lg:p-6 shadow-sm relative overflow-hidden">
+                <div
+                    class="absolute right-0 top-0 w-28 sm:w-44 h-28 sm:h-44 bg-themeAccent/25 rounded-bl-full pointer-events-none">
+                </div>
+                <div class="relative z-10 flex items-center justify-between gap-3">
+                    <div class="min-w-0">
+                        <span class="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-sky-300">Welcome
+                            Back</span>
+                        <h1 id="bannerLibTitle"
+                            class="font-heading text-lg sm:text-2xl lg:text-3xl font-extrabold leading-tight truncate mt-0.5">
+                            Mahaveer Library
+                        </h1>
+                        <p id="bannerLibAddress"
+                            class="text-[11px] sm:text-xs lg:text-sm text-blue-100 mt-0.5 truncate">
+                            <i class="fa-solid fa-location-dot text-sky-400 mr-1"></i> 1, Bahadurpur Rd, Rajendra Nagar,
+                            Patna • Open 24 Hours
+                        </p>
+                    </div>
+                    <div
+                        class="hidden sm:flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-white/10 text-xs font-semibold text-sky-200 shrink-0">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400"></span> Cloud Synced
+                    </div>
                 </div>
             </div>
 
-            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-                <a href="summary.html" class="inline-flex items-center gap-1.5 px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg sm:rounded-xl bg-themeSubtle border border-themeBorder text-themeBlue text-xs font-bold hover:bg-themeBlue hover:text-themeWhite transition shrink-0">
-                    <i class="fa-solid fa-chart-pie text-themeAccent"></i>
-                    <span>Summary</span>
-                </a>
+            <!-- ==================== 3. 3 CLICKABLE KPI CARDS ==================== -->
+            <div class="grid grid-cols-2 lg:grid-cols-12 gap-2.5 sm:gap-4 lg:gap-5">
 
-                <button onclick="logoutAdmin()" aria-label="Logout" class="inline-flex items-center gap-1.5 px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg sm:rounded-xl bg-red-50 border border-red-200 text-red-600 text-xs font-bold hover:bg-red-600 hover:text-themeWhite transition cursor-pointer shrink-0">
-                    <i class="fa-solid fa-right-from-bracket"></i>
-                    <span>Logout</span>
-                </button>
-            </div>
+                <!-- Card 1: Seat Occupancy -->
+                <div onclick="openSeatMapModal()" role="button" tabindex="0"
+                    class="col-span-2 lg:col-span-6 bg-themeWhite rounded-2xl border border-themeBorder p-4 sm:p-5 lg:p-6 shadow-xs hover:border-themeAccent hover:shadow-md active:scale-[0.99] transition cursor-pointer flex flex-col justify-between group">
+                    <div>
+                        <div class="flex items-center justify-between gap-2">
+                            <div class="min-w-0">
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-themeMuted block">Live
+                                    Floor Status</span>
+                                <h2
+                                    class="font-heading text-base sm:text-lg font-extrabold text-themeBlue group-hover:text-themeAccent transition truncate">
+                                    Seat Occupancy</h2>
+                            </div>
+                            <span
+                                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg sm:rounded-xl bg-themeBlue text-themeWhite text-xs font-extrabold group-hover:bg-themeAccent transition shrink-0">
+                                <span>MAP</span>
+                                <i class="fa-solid fa-arrow-right text-sky-300 text-[9px]"></i>
+                            </span>
+                        </div>
 
-        </div>
-    </header>
+                        <div class="mt-3 sm:mt-4">
+                            <div class="flex justify-between items-baseline mb-1.5">
+                                <span id="occupancyPercentText"
+                                    class="font-heading text-2xl sm:text-3xl font-extrabold text-themeBlue">0%</span>
+                                <span class="text-xs font-semibold text-themeMuted">Seats Occupied</span>
+                            </div>
+                            <div
+                                class="w-full h-2.5 sm:h-3 bg-themeSubtle rounded-full overflow-hidden border border-themeBorder">
+                                <div id="occupancyProgressBar"
+                                    class="h-full bg-gradient-to-r from-themeBlue to-themeAccent rounded-full transition-all duration-500"
+                                    style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
 
-    <!-- ==================== 2. FLUID DASHBOARD WORKSPACE ==================== -->
-    <main class="flex-1 app-container px-3 sm:px-6 lg:px-10 py-3.5 sm:py-6 lg:py-8 space-y-3.5 sm:space-y-5 lg:space-y-6">
+                    <div class="grid grid-cols-3 gap-2 sm:gap-3 mt-3.5 pt-3 border-t border-themeBorder text-center">
+                        <div class="py-1.5 sm:py-2 px-1.5 rounded-xl bg-themeSubtle">
+                            <p class="text-[9px] sm:text-[10px] font-bold uppercase text-themeMuted">Total</p>
+                            <p id="kpiTotalSeats" class="font-heading text-sm sm:text-lg font-extrabold text-themeText">
+                                181</p>
+                        </div>
+                        <div class="py-1.5 sm:py-2 px-1.5 rounded-xl bg-blue-100/70">
+                            <p class="text-[9px] sm:text-[10px] font-bold uppercase text-themeAccent">Occupied</p>
+                            <p id="kpiOccupiedSeats"
+                                class="font-heading text-sm sm:text-lg font-extrabold text-themeAccent">0</p>
+                        </div>
+                        <div class="py-1.5 sm:py-2 px-1.5 rounded-xl bg-emerald-50">
+                            <p class="text-[9px] sm:text-[10px] font-bold uppercase text-emerald-700">Vacant</p>
+                            <p id="kpiVacantSeats"
+                                class="font-heading text-sm sm:text-lg font-extrabold text-emerald-700">181</p>
+                        </div>
+                    </div>
+                </div>
 
-        <!-- Sleek Welcome Banner -->
-        <div class="bg-themeBlue text-themeWhite rounded-2xl p-4 sm:p-5 lg:p-6 shadow-sm relative overflow-hidden">
-            <div class="absolute right-0 top-0 w-28 sm:w-44 h-28 sm:h-44 bg-themeAccent/25 rounded-bl-full pointer-events-none"></div>
-            <div class="relative z-10 flex items-center justify-between gap-3">
-                <div class="min-w-0">
-                    <span class="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-sky-300">Welcome Back</span>
-                    <h1 id="bannerLibTitle" class="font-heading text-lg sm:text-2xl lg:text-3xl font-extrabold leading-tight truncate mt-0.5">
-                        Mahaveer Library
-                    </h1>
-                    <p id="bannerLibAddress" class="text-[11px] sm:text-xs lg:text-sm text-blue-100 mt-0.5 truncate">
-                        <i class="fa-solid fa-location-dot text-sky-400 mr-1"></i> 1, Bahadurpur Rd, Rajendra Nagar, Patna • Open 24 Hours
+                <!-- Card 2: Fee Overdue -->
+                <div onclick="openFeeListModal('overdue')" role="button" tabindex="0"
+                    class="col-span-1 lg:col-span-3 bg-themeWhite rounded-2xl border border-themeBorder p-3.5 sm:p-5 lg:p-6 shadow-xs hover:border-red-400 hover:shadow-md active:scale-[0.98] transition cursor-pointer flex flex-col justify-between relative overflow-hidden group">
+                    <div class="absolute top-0 inset-x-0 h-1 bg-red-500"></div>
+                    <div>
+                        <div class="flex items-center justify-between gap-1">
+                            <div
+                                class="w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-red-50 text-red-600 flex items-center justify-center text-sm sm:text-base shrink-0">
+                                <i class="fa-solid fa-triangle-exclamation"></i>
+                            </div>
+                            <span
+                                class="inline-flex items-center gap-1 px-2 sm:px-2.5 py-1 rounded-md sm:rounded-lg bg-red-50 text-red-600 text-[10px] sm:text-xs font-extrabold group-hover:bg-red-600 group-hover:text-themeWhite transition">
+                                <span>VIEW</span>
+                                <i class="fa-solid fa-arrow-right text-[8px]"></i>
+                            </span>
+                        </div>
+                        <p class="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-themeMuted mt-3">Fee
+                            Overdue</p>
+                        <h3 id="kpiOverdueCount"
+                            class="font-heading text-2xl sm:text-3xl lg:text-4xl font-extrabold text-red-600 mt-0.5">0
+                        </h3>
+                    </div>
+                    <p class="text-[10px] sm:text-xs text-themeMuted mt-2.5 pt-2 border-t border-themeBorder truncate">
+                        Expired memberships
                     </p>
                 </div>
-                <div class="hidden sm:flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-white/10 text-xs font-semibold text-sky-200 shrink-0">
-                    <span class="w-2 h-2 rounded-full bg-emerald-400"></span> Cloud Synced
-                </div>
-            </div>
-        </div>
 
-        <!-- ==================== 3. 3 CLICKABLE KPI CARDS ==================== -->
-        <div class="grid grid-cols-2 lg:grid-cols-12 gap-2.5 sm:gap-4 lg:gap-5">
-            
-            <!-- Card 1: Seat Occupancy -->
-            <div onclick="openSeatMapModal()" role="button" tabindex="0" class="col-span-2 lg:col-span-6 bg-themeWhite rounded-2xl border border-themeBorder p-4 sm:p-5 lg:p-6 shadow-xs hover:border-themeAccent hover:shadow-md active:scale-[0.99] transition cursor-pointer flex flex-col justify-between group">
-                <div>
-                    <div class="flex items-center justify-between gap-2">
+                <!-- Card 3: Dues Pending -->
+                <div onclick="openFeeListModal('dues')" role="button" tabindex="0"
+                    class="col-span-1 lg:col-span-3 bg-themeWhite rounded-2xl border border-themeBorder p-3.5 sm:p-5 lg:p-6 shadow-xs hover:border-orange-400 hover:shadow-md active:scale-[0.98] transition cursor-pointer flex flex-col justify-between relative overflow-hidden group">
+                    <div class="absolute top-0 inset-x-0 h-1 bg-orange-500"></div>
+                    <div>
+                        <div class="flex items-center justify-between gap-1">
+                            <div
+                                class="w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-orange-50 text-orange-600 flex items-center justify-center text-sm sm:text-base border border-orange-100 shrink-0">
+                                <i class="fa-solid fa-wallet"></i>
+                            </div>
+                            <span
+                                class="inline-flex items-center gap-1 px-2 sm:px-2.5 py-1 rounded-md sm:rounded-lg bg-orange-50 text-orange-600 text-[10px] sm:text-xs font-extrabold group-hover:bg-orange-500 group-hover:text-themeWhite transition">
+                                <span>VIEW</span>
+                                <i class="fa-solid fa-arrow-right text-[8px]"></i>
+                            </span>
+                        </div>
+                        <p class="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-themeMuted mt-3">Dues
+                            Pending</p>
+                        <h3 id="kpiDuesCount"
+                            class="font-heading text-2xl sm:text-3xl lg:text-4xl font-extrabold text-orange-600 mt-0.5">
+                            0</h3>
+                    </div>
+                    <p class="text-[10px] sm:text-xs text-themeMuted mt-2.5 pt-2 border-t border-themeBorder truncate">
+                        Pending balances
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- ==================== 4. PRIMARY ACTION BUTTONS ==================== -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-4 lg:gap-5">
+
+                <a href="add-student.html"
+                    class="group p-3.5 sm:p-5 rounded-2xl bg-themeAccent text-themeWhite shadow-sm hover:bg-themeAccentHover active:scale-[0.99] transition flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3 sm:gap-4 min-w-0">
+                        <div
+                            class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-white/15 flex items-center justify-center text-base sm:text-xl shrink-0">
+                            <i class="fa-solid fa-user-plus"></i>
+                        </div>
                         <div class="min-w-0">
-                            <span class="text-[10px] font-bold uppercase tracking-wider text-themeMuted block">Live Floor Status</span>
-                            <h2 class="font-heading text-base sm:text-lg font-extrabold text-themeBlue group-hover:text-themeAccent transition truncate">Seat Occupancy</h2>
+                            <h3
+                                class="font-heading text-sm sm:text-base lg:text-lg font-extrabold tracking-tight truncate">
+                                ADD NEW STUDENT</h3>
+                            <p class="text-[11px] sm:text-xs text-blue-100 truncate">Assign seat & new admission</p>
                         </div>
-                        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg sm:rounded-xl bg-themeBlue text-themeWhite text-xs font-extrabold group-hover:bg-themeAccent transition shrink-0">
-                            <span>MAP</span>
-                            <i class="fa-solid fa-arrow-right text-sky-300 text-[9px]"></i>
-                        </span>
                     </div>
+                    <i
+                        class="fa-solid fa-chevron-right text-sm opacity-80 group-hover:translate-x-1 transition shrink-0"></i>
+                </a>
 
-                    <div class="mt-3 sm:mt-4">
-                        <div class="flex justify-between items-baseline mb-1.5">
-                            <span id="occupancyPercentText" class="font-heading text-2xl sm:text-3xl font-extrabold text-themeBlue">0%</span>
-                            <span class="text-xs font-semibold text-themeMuted">Seats Occupied</span>
+                <a href="view-students.html"
+                    class="group p-3.5 sm:p-5 rounded-2xl bg-themeBlue text-themeWhite shadow-sm hover:bg-themeBlueHover active:scale-[0.99] transition flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3 sm:gap-4 min-w-0">
+                        <div
+                            class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-white/15 flex items-center justify-center text-base sm:text-xl shrink-0">
+                            <i class="fa-solid fa-users-viewfinder"></i>
                         </div>
-                        <div class="w-full h-2.5 sm:h-3 bg-themeSubtle rounded-full overflow-hidden border border-themeBorder">
-                            <div id="occupancyProgressBar" class="h-full bg-gradient-to-r from-themeBlue to-themeAccent rounded-full transition-all duration-500" style="width: 0%"></div>
+                        <div class="min-w-0">
+                            <h3
+                                class="font-heading text-sm sm:text-base lg:text-lg font-extrabold tracking-tight truncate">
+                                VIEW ALL STUDENTS</h3>
+                            <p class="text-[11px] sm:text-xs text-blue-200 truncate">Search records & collect fees</p>
                         </div>
                     </div>
-                </div>
+                    <i
+                        class="fa-solid fa-chevron-right text-sm text-sky-400 group-hover:translate-x-1 transition shrink-0"></i>
+                </a>
 
-                <div class="grid grid-cols-3 gap-2 sm:gap-3 mt-3.5 pt-3 border-t border-themeBorder text-center">
-                    <div class="py-1.5 sm:py-2 px-1.5 rounded-xl bg-themeSubtle">
-                        <p class="text-[9px] sm:text-[10px] font-bold uppercase text-themeMuted">Total</p>
-                        <p id="kpiTotalSeats" class="font-heading text-sm sm:text-lg font-extrabold text-themeText">181</p>
-                    </div>
-                    <div class="py-1.5 sm:py-2 px-1.5 rounded-xl bg-blue-100/70">
-                        <p class="text-[9px] sm:text-[10px] font-bold uppercase text-themeAccent">Occupied</p>
-                        <p id="kpiOccupiedSeats" class="font-heading text-sm sm:text-lg font-extrabold text-themeAccent">0</p>
-                    </div>
-                    <div class="py-1.5 sm:py-2 px-1.5 rounded-xl bg-emerald-50">
-                        <p class="text-[9px] sm:text-[10px] font-bold uppercase text-emerald-700">Vacant</p>
-                        <p id="kpiVacantSeats" class="font-heading text-sm sm:text-lg font-extrabold text-emerald-700">181</p>
-                    </div>
-                </div>
             </div>
 
-            <!-- Card 2: Fee Overdue -->
-            <div onclick="openFeeListModal('overdue')" role="button" tabindex="0" class="col-span-1 lg:col-span-3 bg-themeWhite rounded-2xl border border-themeBorder p-3.5 sm:p-5 lg:p-6 shadow-xs hover:border-red-400 hover:shadow-md active:scale-[0.98] transition cursor-pointer flex flex-col justify-between relative overflow-hidden group">
-                <div class="absolute top-0 inset-x-0 h-1 bg-red-500"></div>
-                <div>
-                    <div class="flex items-center justify-between gap-1">
-                        <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-red-50 text-red-600 flex items-center justify-center text-sm sm:text-base shrink-0">
-                            <i class="fa-solid fa-triangle-exclamation"></i>
-                        </div>
-                        <span class="inline-flex items-center gap-1 px-2 sm:px-2.5 py-1 rounded-md sm:rounded-lg bg-red-50 text-red-600 text-[10px] sm:text-xs font-extrabold group-hover:bg-red-600 group-hover:text-themeWhite transition">
-                            <span>VIEW</span>
-                            <i class="fa-solid fa-arrow-right text-[8px]"></i>
-                        </span>
-                    </div>
-                    <p class="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-themeMuted mt-3">Fee Overdue</p>
-                    <h3 id="kpiOverdueCount" class="font-heading text-2xl sm:text-3xl lg:text-4xl font-extrabold text-red-600 mt-0.5">0</h3>
-                </div>
-                <p class="text-[10px] sm:text-xs text-themeMuted mt-2.5 pt-2 border-t border-themeBorder truncate">
-                    Expired memberships
-                </p>
+        </main>
+
+        <!-- ==================== 5. COMPACT FOOTER ==================== -->
+        <footer class="bg-themeBlue text-themeWhite border-t-2 border-themeAccent py-3 mt-5 w-full">
+            <div
+                class="app-container px-4 sm:px-6 lg:px-10 flex flex-col sm:flex-row justify-between items-center gap-1 text-[11px] text-blue-200 text-center">
+                <p><strong class="text-themeWhite">Mahaveer Library</strong> • Owner Portal</p>
+                <p>&copy; 2026 Rajendra Nagar, Patna</p>
             </div>
-
-            <!-- Card 3: Dues Pending -->
-            <div onclick="openFeeListModal('dues')" role="button" tabindex="0" class="col-span-1 lg:col-span-3 bg-themeWhite rounded-2xl border border-themeBorder p-3.5 sm:p-5 lg:p-6 shadow-xs hover:border-orange-400 hover:shadow-md active:scale-[0.98] transition cursor-pointer flex flex-col justify-between relative overflow-hidden group">
-                <div class="absolute top-0 inset-x-0 h-1 bg-orange-500"></div>
-                <div>
-                    <div class="flex items-center justify-between gap-1">
-                        <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-orange-50 text-orange-600 flex items-center justify-center text-sm sm:text-base border border-orange-100 shrink-0">
-                            <i class="fa-solid fa-wallet"></i>
-                        </div>
-                        <span class="inline-flex items-center gap-1 px-2 sm:px-2.5 py-1 rounded-md sm:rounded-lg bg-orange-50 text-orange-600 text-[10px] sm:text-xs font-extrabold group-hover:bg-orange-500 group-hover:text-themeWhite transition">
-                            <span>VIEW</span>
-                            <i class="fa-solid fa-arrow-right text-[8px]"></i>
-                        </span>
-                    </div>
-                    <p class="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-themeMuted mt-3">Dues Pending</p>
-                    <h3 id="kpiDuesCount" class="font-heading text-2xl sm:text-3xl lg:text-4xl font-extrabold text-orange-600 mt-0.5">0</h3>
-                </div>
-                <p class="text-[10px] sm:text-xs text-themeMuted mt-2.5 pt-2 border-t border-themeBorder truncate">
-                    Pending balances
-                </p>
-            </div>
-
-        </div>
-
-        <!-- ==================== 4. PRIMARY ACTION BUTTONS ==================== -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-4 lg:gap-5">
-            
-            <a href="add-student.html" class="group p-3.5 sm:p-5 rounded-2xl bg-themeAccent text-themeWhite shadow-sm hover:bg-themeAccentHover active:scale-[0.99] transition flex items-center justify-between gap-3">
-                <div class="flex items-center gap-3 sm:gap-4 min-w-0">
-                    <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-white/15 flex items-center justify-center text-base sm:text-xl shrink-0">
-                        <i class="fa-solid fa-user-plus"></i>
-                    </div>
-                    <div class="min-w-0">
-                        <h3 class="font-heading text-sm sm:text-base lg:text-lg font-extrabold tracking-tight truncate">ADD NEW STUDENT</h3>
-                        <p class="text-[11px] sm:text-xs text-blue-100 truncate">Assign seat & new admission</p>
-                    </div>
-                </div>
-                <i class="fa-solid fa-chevron-right text-sm opacity-80 group-hover:translate-x-1 transition shrink-0"></i>
-            </a>
-
-            <a href="view-students.html" class="group p-3.5 sm:p-5 rounded-2xl bg-themeBlue text-themeWhite shadow-sm hover:bg-themeBlueHover active:scale-[0.99] transition flex items-center justify-between gap-3">
-                <div class="flex items-center gap-3 sm:gap-4 min-w-0">
-                    <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-white/15 flex items-center justify-center text-base sm:text-xl shrink-0">
-                        <i class="fa-solid fa-users-viewfinder"></i>
-                    </div>
-                    <div class="min-w-0">
-                        <h3 class="font-heading text-sm sm:text-base lg:text-lg font-extrabold tracking-tight truncate">VIEW ALL STUDENTS</h3>
-                        <p class="text-[11px] sm:text-xs text-blue-200 truncate">Search records & collect fees</p>
-                    </div>
-                </div>
-                <i class="fa-solid fa-chevron-right text-sm text-sky-400 group-hover:translate-x-1 transition shrink-0"></i>
-            </a>
-
-        </div>
-
-    </main>
-
-    <!-- ==================== 5. COMPACT FOOTER ==================== -->
-    <footer class="bg-themeBlue text-themeWhite border-t-2 border-themeAccent py-3 mt-5 w-full">
-        <div class="app-container px-4 sm:px-6 lg:px-10 flex flex-col sm:flex-row justify-between items-center gap-1 text-[11px] text-blue-200 text-center">
-            <p><strong class="text-themeWhite">Mahaveer Library</strong> • Owner Portal</p>
-            <p>&copy; 2026 Rajendra Nagar, Patna</p>
-        </div>
-    </footer>
+        </footer>
     </div>
 
     <!-- ==================== 6. POPUP MODAL 1: 181-SEAT FLOOR MAP & INSPECTOR ==================== -->
-    <div id="seatMapModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-slate-900/70 backdrop-blur-xs p-0 sm:p-4 lg:p-6">
-        <div class="bg-themeWhite w-full max-w-[1400px] rounded-t-3xl sm:rounded-3xl border-t sm:border border-themeBorder shadow-2xl overflow-hidden modal-animate max-h-[92dvh] flex flex-col">
-            
-            <div class="px-4 sm:px-6 py-3 sm:py-4 bg-themeWhite border-b border-themeBorder flex flex-wrap items-center justify-between gap-2 shrink-0">
+    <div id="seatMapModal"
+        class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-slate-900/70 backdrop-blur-xs p-0 sm:p-4 lg:p-6">
+        <div
+            class="bg-themeWhite w-full max-w-[1400px] rounded-t-3xl sm:rounded-3xl border-t sm:border border-themeBorder shadow-2xl overflow-hidden modal-animate max-h-[92dvh] flex flex-col">
+
+            <div
+                class="px-4 sm:px-6 py-3 sm:py-4 bg-themeWhite border-b border-themeBorder flex flex-wrap items-center justify-between gap-2 shrink-0">
                 <div class="min-w-0">
-                    <span class="text-[9px] sm:text-[10px] font-bold uppercase tracking-widest text-themeAccent block">Floor Plan • 181 Seats</span>
-                    <h2 class="font-heading text-base sm:text-xl font-extrabold text-themeBlue truncate">Library Seat Map</h2>
+                    <span
+                        class="text-[9px] sm:text-[10px] font-bold uppercase tracking-widest text-themeAccent block">Floor
+                        Plan • 181 Seats</span>
+                    <h2 class="font-heading text-base sm:text-xl font-extrabold text-themeBlue truncate">Library Seat
+                        Map</h2>
                 </div>
 
                 <div class="flex flex-wrap items-center gap-2 shrink-0">
-                    <div class="flex flex-wrap items-center gap-2 bg-themeSubtle px-2.5 py-1 rounded-lg border border-themeBorder text-[10px] font-bold">
-                        <span class="flex items-center gap-1 text-themeBlue"><i class="w-2.5 h-2.5 rounded-xs bg-themeWhite border border-themeBlue inline-block"></i>Free</span>
-                        <span class="flex items-center gap-1 text-amber-700"><i class="w-2.5 h-2.5 rounded-xs bg-amber-200 border border-amber-500 inline-block"></i>Part</span>
-                        <span class="flex items-center gap-1 text-themeAccent"><i class="w-2.5 h-2.5 rounded-xs bg-themeAccent inline-block"></i>Full</span>
-                        <span class="flex items-center gap-1 text-red-600"><i class="w-2.5 h-2.5 rounded-xs bg-red-600 overdue-blink inline-block"></i>Due</span>
-                        <span class="flex items-center gap-1 text-amber-700"><i class="fa-solid fa-crown text-amber-500 text-[9px]"></i>Premium</span>
-                        <span class="flex items-center gap-1 text-themeBlue"><i class="px-1 rounded bg-themeBlue text-white text-[8px] not-italic">XL</i>Big</span>
+                    <div
+                        class="flex flex-wrap items-center gap-2 bg-themeSubtle px-2.5 py-1 rounded-lg border border-themeBorder text-[10px] font-bold">
+                        <span class="flex items-center gap-1 text-themeBlue"><i
+                                class="w-2.5 h-2.5 rounded-xs bg-themeWhite border border-themeBlue inline-block"></i>Free</span>
+                        <span class="flex items-center gap-1 text-amber-700"><i
+                                class="w-2.5 h-2.5 rounded-xs bg-amber-200 border border-amber-500 inline-block"></i>Part</span>
+                        <span class="flex items-center gap-1 text-themeAccent"><i
+                                class="w-2.5 h-2.5 rounded-xs bg-themeAccent inline-block"></i>Full</span>
+                        <span class="flex items-center gap-1 text-red-600"><i
+                                class="w-2.5 h-2.5 rounded-xs bg-red-600 overdue-blink inline-block"></i>Due</span>
+                        <span class="flex items-center gap-1 text-amber-700"><i
+                                class="fa-solid fa-crown text-amber-500 text-[9px]"></i>Premium</span>
+                        <span class="flex items-center gap-1 text-themeBlue"><i
+                                class="px-1 rounded bg-themeBlue text-white text-[8px] not-italic">XL</i>Big</span>
                     </div>
 
-                    <button type="button" onclick="closeSeatMapModal()" aria-label="Close" class="w-8 h-8 rounded-full bg-themeSubtle border border-themeBlue text-themeBlue hover:bg-themeBlue hover:text-themeWhite flex items-center justify-center text-sm cursor-pointer transition">
+                    <button type="button" onclick="closeSeatMapModal()" aria-label="Close"
+                        class="w-8 h-8 rounded-full bg-themeSubtle border border-themeBlue text-themeBlue hover:bg-themeBlue hover:text-themeWhite flex items-center justify-center text-sm cursor-pointer transition">
                         <i class="fa-solid fa-xmark"></i>
                     </button>
                 </div>
@@ -353,24 +504,29 @@
 
             <div class="p-3 sm:p-5 overflow-y-auto flex-1">
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 lg:gap-5 items-start">
-                    
+
                     <div class="order-1 lg:order-2 lg:col-span-4 lg:sticky lg:top-0">
                         <div class="rounded-2xl bg-themeSubtle border border-themeBorder p-3.5 sm:p-4">
                             <div class="flex items-center justify-between pb-2.5 border-b border-themeBorder gap-2">
                                 <div class="min-w-0">
-                                    <span class="text-[9px] font-bold uppercase tracking-wider text-themeMuted">Seat Inspector</span>
+                                    <span class="text-[9px] font-bold uppercase tracking-wider text-themeMuted">Seat
+                                        Inspector</span>
                                     <div class="flex flex-wrap items-center gap-1.5 mt-0.5">
-                                        <h3 id="inspectorTitle" class="font-heading text-base sm:text-lg font-extrabold text-themeBlue leading-tight">Select a Seat</h3>
+                                        <h3 id="inspectorTitle"
+                                            class="font-heading text-base sm:text-lg font-extrabold text-themeBlue leading-tight">
+                                            Select a Seat</h3>
                                         <span id="inspectorTypeTag" class="hidden"></span>
                                     </div>
                                 </div>
-                                <span id="inspectorStatusBadge" class="px-2 py-0.5 rounded-md bg-themeWhite border border-themeBorder text-[10px] font-bold text-themeMuted shrink-0">
+                                <span id="inspectorStatusBadge"
+                                    class="px-2 py-0.5 rounded-md bg-themeWhite border border-themeBorder text-[10px] font-bold text-themeMuted shrink-0">
                                     --
                                 </span>
                             </div>
 
                             <div id="inspectorBody" class="mt-2.5">
-                                <div class="py-3 sm:py-5 text-center text-xs text-themeMuted flex items-center justify-center gap-2">
+                                <div
+                                    class="py-3 sm:py-5 text-center text-xs text-themeMuted flex items-center justify-center gap-2">
                                     <i class="fa-solid fa-hand-pointer text-themeAccent/70"></i>
                                     <span>Tap any seat below to view or assign.</span>
                                 </div>
@@ -378,8 +534,8 @@
                         </div>
                     </div>
 
-                    
-                     <div class="order-2 lg:order-1 lg:col-span-8">
+
+                    <div class="order-2 lg:order-1 lg:col-span-8">
                         <div class="rounded-2xl border border-themeBorder bg-slate-50/70 p-2.5 sm:p-4">
                             <div id="ownerSeatGrid" class="space-y-3"></div>
                         </div>
@@ -392,22 +548,28 @@
     </div>
 
     <!-- ==================== 7. POPUP MODAL 2: FEE OVERDUE / DUES PENDING ==================== -->
-    <div id="feeListModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-slate-900/70 backdrop-blur-xs p-0 sm:p-5">
-        <div class="bg-themeWhite w-full max-w-xl rounded-t-3xl sm:rounded-3xl border-t sm:border border-themeBorder shadow-2xl overflow-hidden modal-animate max-h-[88dvh] flex flex-col">
-            
-            <div class="px-4 sm:px-5 pt-4 pb-3 bg-themeWhite border-b border-themeBorder flex items-start justify-between gap-2 shrink-0">
+    <div id="feeListModal"
+        class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-slate-900/70 backdrop-blur-xs p-0 sm:p-5">
+        <div
+            class="bg-themeWhite w-full max-w-xl rounded-t-3xl sm:rounded-3xl border-t sm:border border-themeBorder shadow-2xl overflow-hidden modal-animate max-h-[88dvh] flex flex-col">
+
+            <div
+                class="px-4 sm:px-5 pt-4 pb-3 bg-themeWhite border-b border-themeBorder flex items-start justify-between gap-2 shrink-0">
                 <div class="min-w-0">
                     <div class="flex items-center gap-2">
                         <span id="feeModalIconBox" class="text-lg text-red-500">
                             <i class="fa-solid fa-triangle-exclamation"></i>
                         </span>
-                        <h2 id="feeModalTitle" class="font-heading text-lg sm:text-xl font-extrabold text-themeBlue truncate">Fee Overdue</h2>
+                        <h2 id="feeModalTitle"
+                            class="font-heading text-lg sm:text-xl font-extrabold text-themeBlue truncate">Fee Overdue
+                        </h2>
                     </div>
                     <p id="feeModalSubtitle" class="text-xs text-themeMuted font-medium mt-0.5">
                         0 students have expired memberships.
                     </p>
                 </div>
-                <button type="button" onclick="closeFeeListModal()" aria-label="Close" class="w-8 h-8 rounded-full bg-themeWhite border-2 border-themeBlue text-themeBlue hover:bg-themeBlue hover:text-themeWhite flex items-center justify-center text-sm cursor-pointer shrink-0 transition shadow-[2px_2px_0px_#0b1f3a]">
+                <button type="button" onclick="closeFeeListModal()" aria-label="Close"
+                    class="w-8 h-8 rounded-full bg-themeWhite border-2 border-themeBlue text-themeBlue hover:bg-themeBlue hover:text-themeWhite flex items-center justify-center text-sm cursor-pointer shrink-0 transition shadow-[2px_2px_0px_#0b1f3a]">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
@@ -418,29 +580,42 @@
     </div>
 
     <!-- ==================== 8. POPUP MODAL 3: FULL COLOR-THEMED STUDENT PROFILE ==================== -->
-    <div id="studentDetailModal" class="fixed inset-0 z-[60] hidden items-end sm:items-center justify-center bg-slate-900/75 backdrop-blur-xs p-0 sm:p-5">
-        <div id="detailModalContainer" class="bg-themeWhite w-full max-w-xl rounded-t-3xl sm:rounded-3xl border-t-2 sm:border-2 border-emerald-500 shadow-2xl overflow-hidden modal-animate max-h-[90dvh] flex flex-col">
-            
-            <div id="detailModalHeader" class="px-4 sm:px-6 py-3.5 sm:py-4 bg-emerald-600 text-themeWhite flex items-center justify-between gap-2 shrink-0">
+    <div id="studentDetailModal"
+        class="fixed inset-0 z-[60] hidden items-end sm:items-center justify-center bg-slate-900/75 backdrop-blur-xs p-0 sm:p-5">
+        <div id="detailModalContainer"
+            class="bg-themeWhite w-full max-w-xl rounded-t-3xl sm:rounded-3xl border-t-2 sm:border-2 border-emerald-500 shadow-2xl overflow-hidden modal-animate max-h-[90dvh] flex flex-col">
+
+            <div id="detailModalHeader"
+                class="px-4 sm:px-6 py-3.5 sm:py-4 bg-emerald-600 text-themeWhite flex items-center justify-between gap-2 shrink-0">
                 <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
-                    <div id="detailAvatarBox" class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-white/20 flex flex-col items-center justify-center font-heading font-extrabold shrink-0 overflow-hidden border border-white/30"></div>
+                    <div id="detailAvatarBox"
+                        class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-white/20 flex flex-col items-center justify-center font-heading font-extrabold shrink-0 overflow-hidden border border-white/30">
+                    </div>
                     <div class="min-w-0">
                         <div class="flex flex-wrap items-center gap-1.5">
-                            <span id="detailIdBadge" class="px-2 py-0.5 rounded bg-black/20 text-[9px] sm:text-[10px] font-bold uppercase">S.NO: 001</span>
-                            <span id="detailSeatPill" class="px-2 py-0.5 rounded bg-black/25 text-[9px] sm:text-[10px] font-extrabold uppercase">SEAT #12</span>
-                            <span id="detailStatusBadge" class="px-2 py-0.5 rounded bg-white text-emerald-700 text-[9px] sm:text-[10px] font-extrabold uppercase">PAID</span>
+                            <span id="detailIdBadge"
+                                class="px-2 py-0.5 rounded bg-black/20 text-[9px] sm:text-[10px] font-bold uppercase">S.NO:
+                                001</span>
+                            <span id="detailSeatPill"
+                                class="px-2 py-0.5 rounded bg-black/25 text-[9px] sm:text-[10px] font-extrabold uppercase">SEAT
+                                #12</span>
+                            <span id="detailStatusBadge"
+                                class="px-2 py-0.5 rounded bg-white text-emerald-700 text-[9px] sm:text-[10px] font-extrabold uppercase">PAID</span>
                         </div>
-                        <h2 id="detailNameText" class="font-heading text-base sm:text-xl font-extrabold mt-0.5 truncate">Student Name</h2>
+                        <h2 id="detailNameText"
+                            class="font-heading text-base sm:text-xl font-extrabold mt-0.5 truncate">Student Name</h2>
                     </div>
                 </div>
-                <button type="button" onclick="closeStudentModal()" aria-label="Close" class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-white/20 hover:bg-white/30 text-themeWhite flex items-center justify-center text-sm sm:text-base shrink-0 cursor-pointer">
+                <button type="button" onclick="closeStudentModal()" aria-label="Close"
+                    class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-white/20 hover:bg-white/30 text-themeWhite flex items-center justify-center text-sm sm:text-base shrink-0 cursor-pointer">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
 
             <div id="detailModalBody" class="p-3.5 sm:p-5 overflow-y-auto space-y-3.5 text-xs flex-1"></div>
 
-            <div id="detailModalFooter" class="px-3.5 sm:px-5 py-3 border-t flex flex-wrap items-center justify-between gap-2 shrink-0"></div>
+            <div id="detailModalFooter"
+                class="px-3.5 sm:px-5 py-3 border-t flex flex-wrap items-center justify-between gap-2 shrink-0"></div>
 
         </div>
     </div>
@@ -457,16 +632,17 @@
             protectAdminPage,
             logoutAdminUser
         } from "./firebase-config.js";
+        import {onSnapshot} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
         const PREMIUM_SEATS = new Set([154, 155, 156, 157, 158, 164, 163, 162, 161, 160, 159, 176, 177, 178, 179, 180, 181]);
-        const LARGE_SEATS   = new Set([26, 27, 65, 64, 1, 54, 128]);
+        const LARGE_SEATS = new Set([26, 27, 65, 64, 1, 54, 128]);
 
         const SHIFT_OPTIONS = [
-            { id: "morning", name: "Morning Shift", time: "06:00 AM - 11:00 AM" },
-            { id: "afternoon", name: "Afternoon Shift", time: "11:00 AM - 04:00 PM" },
-            { id: "evening", name: "Evening Shift", time: "04:00 PM - 09:00 PM" },
-            { id: "fullday", name: "Full-Day Reserved", time: "Open 24 Hours" },
-            { id: "custom", name: "Customize Shift", time: "Custom Time" }
+            {id: "morning", name: "Morning Shift", time: "06:00 AM - 11:00 AM"},
+            {id: "afternoon", name: "Afternoon Shift", time: "11:00 AM - 04:00 PM"},
+            {id: "evening", name: "Evening Shift", time: "04:00 PM - 09:00 PM"},
+            {id: "fullday", name: "Full-Day Reserved", time: "Open 24 Hours"},
+            {id: "custom", name: "Customize Shift", time: "Custom Time"}
         ];
 
         const LIB_SETTINGS = {
@@ -498,6 +674,30 @@
             }
             if (Number(stu.dueAmount) > 0) return "dues";
             return "paid";
+        }
+
+        let unsubscribeStudentsListener = null;
+
+        function startRealtimeStudentsSync() {
+            if (unsubscribeStudentsListener) return;
+            unsubscribeStudentsListener = onSnapshot(
+                collection(db, "students"),
+                (snap) => {
+                    studentsCache = snap.docs.map(d => {
+                        const data = d.data();
+                        return {
+                            ...data,
+                            docId: d.id,
+                            id: data.id || d.id,
+                            feeStatus: computeEffectiveStatus(data)
+                        };
+                    });
+                    syncAllDashboardViews();
+                },
+                (err) => {
+                    console.error("Realtime sync error:", err);
+                }
+            );
         }
 
         async function loadStudentsFromFirebase() {
@@ -542,22 +742,22 @@
                     label: graceLeft > 0 ? `OVERDUE • ${graceLeft}d Grace Left` : `OVERDUE (${diffDays}d)`
                 };
             }
-            return { shouldBlink: false, daysOverdue: 0, graceLeft: 5, label: stu.feeStatus.toUpperCase() };
+            return {shouldBlink: false, daysOverdue: 0, graceLeft: 5, label: stu.feeStatus.toUpperCase()};
         }
 
         function getSeatState(seatNum) {
             const code = String(seatNum);
             const seatOccupants = studentsCache.filter(s => String(s.seat) === code);
-            if (seatOccupants.length === 0) return { status: 'free', hasOverdue: false, occupants: [] };
+            if (seatOccupants.length === 0) return {status: 'free', hasOverdue: false, occupants: []};
 
             const hasOverdue = seatOccupants.some(s => s.feeStatus === 'overdue');
             const hasFullDay = seatOccupants.some(s => s.shift === 'fullday');
             const regularShiftsCount = 3;
 
             if (hasFullDay || seatOccupants.length >= regularShiftsCount) {
-                return { status: 'full', hasOverdue, occupants: seatOccupants };
+                return {status: 'full', hasOverdue, occupants: seatOccupants};
             }
-            return { status: 'partial', hasOverdue, occupants: seatOccupants };
+            return {status: 'partial', hasOverdue, occupants: seatOccupants};
         }
 
         function refreshDashboardKPIs() {
@@ -586,6 +786,7 @@
             modal.classList.remove('hidden');
             modal.classList.add('flex');
             renderOwnerSeatMap();
+            loadStudentsFromFirebase();
         }
 
         function closeSeatMapModal() {
@@ -603,40 +804,40 @@
             return `
                 <div class="${wrapperClass}">
                     ${seatArray.map(num => {
-                        const state = getSeatState(num);
-                        const isSelected = String(selectedSeatInspector) === String(num);
-                        const isPremium = isPremiumRow || PREMIUM_SEATS.has(num);
-                        const isLarge = LARGE_SEATS.has(num);
+                const state = getSeatState(num);
+                const isSelected = String(selectedSeatInspector) === String(num);
+                const isPremium = isPremiumRow || PREMIUM_SEATS.has(num);
+                const isLarge = LARGE_SEATS.has(num);
 
-                        let colorClass = isPremium
-                            ? 'bg-gradient-to-b from-white to-amber-50 border-[1.5px] border-amber-400 text-amber-900 hover:border-amber-600 shadow-2xs'
-                            : 'bg-themeWhite border border-themeBlue/40 text-themeBlue hover:border-themeBlue';
+                let colorClass = isPremium
+                    ? 'bg-gradient-to-b from-white to-amber-50 border-[1.5px] border-amber-400 text-amber-900 hover:border-amber-600 shadow-2xs'
+                    : 'bg-themeWhite border border-themeBlue/40 text-themeBlue hover:border-themeBlue';
 
-                        if (state.hasOverdue) {
-                            colorClass = 'bg-red-600 border border-red-700 text-themeWhite overdue-blink';
-                        } else if (state.status === 'partial') {
-                            colorClass = 'bg-amber-200 border border-amber-500 text-amber-950';
-                        } else if (state.status === 'full') {
-                            colorClass = isPremium
-                                ? 'bg-gradient-to-r from-themeBlue to-themeAccent border-[1.5px] border-amber-400 text-themeWhite shadow-xs'
-                                : 'bg-themeAccent border border-themeAccent text-themeWhite';
-                        }
+                if (state.hasOverdue) {
+                    colorClass = 'bg-red-600 border border-red-700 text-themeWhite overdue-blink';
+                } else if (state.status === 'partial') {
+                    colorClass = 'bg-amber-200 border border-amber-500 text-amber-950';
+                } else if (state.status === 'full') {
+                    colorClass = isPremium
+                        ? 'bg-gradient-to-r from-themeBlue to-themeAccent border-[1.5px] border-amber-400 text-themeWhite shadow-xs'
+                        : 'bg-themeAccent border border-themeAccent text-themeWhite';
+                }
 
-                        const sizeClass = isLarge
-                            ? 'col-span-2 sm:col-span-1 sm:flex-[1.7] h-9 sm:h-8 border-2 shadow-xs'
-                            : 'w-full sm:flex-1 h-8 sm:h-7';
+                const sizeClass = isLarge
+                    ? 'col-span-2 sm:col-span-1 sm:flex-[1.7] h-9 sm:h-8 border-2 shadow-xs'
+                    : 'w-full sm:flex-1 h-8 sm:h-7';
 
-                      const ringClass = isSelected ? 'ring-2 ring-themeBlue ring-offset-1 scale-105 z-10' : '';
+                const ringClass = isSelected ? 'ring-2 ring-themeBlue ring-offset-1 scale-105 z-10' : '';
 
-                        let innerContent = `<span>${num}</span>`;
-                        if (isLarge) {
-                            innerContent = `<span class="leading-none text-[11px] font-extrabold">${num}</span><span class="text-[7px] font-black uppercase opacity-80 leading-none mt-0.5">XL</span>`;
-                        } else if (isPremium) {
-                            innerContent = `<i class="fa-solid fa-crown text-[7px] ${state.status === 'free' ? 'text-amber-500' : 'text-amber-300'} leading-none mb-0.5"></i><span class="leading-none">${num}</span>`;
-                        }
+                let innerContent = `<span>${num}</span>`;
+                if (isLarge) {
+                    innerContent = `<span class="leading-none text-[11px] font-extrabold">${num}</span><span class="text-[7px] font-black uppercase opacity-80 leading-none mt-0.5">XL</span>`;
+                } else if (isPremium) {
+                    innerContent = `<i class="fa-solid fa-crown text-[7px] ${state.status === 'free' ? 'text-amber-500' : 'text-amber-300'} leading-none mb-0.5"></i><span class="leading-none">${num}</span>`;
+                }
 
-                        return `<button type="button" onclick="inspectSeat('${num}')" title="Seat #${num}" class="seat-box ${sizeClass} rounded-md sm:rounded text-[11px] sm:text-[10px] font-bold flex flex-col items-center justify-center cursor-pointer ${colorClass} ${ringClass}">${innerContent}</button>`;
-                    }).join('')}
+                return `<button type="button" onclick="inspectSeat('${num}')" title="Seat #${num}" class="seat-box ${sizeClass} rounded-md sm:rounded text-[11px] sm:text-[10px] font-bold flex flex-col items-center justify-center cursor-pointer ${colorClass} ${ringClass}">${innerContent}</button>`;
+            }).join('')}
                 </div>
             `;
         }
@@ -644,30 +845,30 @@
         function renderOwnerSeatMap() {
             const gridContainer = document.getElementById('ownerSeatGrid');
 
-            const topRow = [25,24,23,22,21,20,19,18,17,16,15,14,13,12,11,10,9,8,7,6,5,4,3,2,1];
-            const leftB1_R1 = [26,27,28,29,30,31,32,33,34,35,36];
-            const leftB1_R2 = [65,64,63,62,61,60,59,58,57,56,55];
-            const rightB1_R1 = [37,38,39,40,41,42,43,44,45,46,47];
-            const rightB1_R2 = [54,53,52,51,50,49,48];
-            const leftB2_R1 = [66,67,68,69,70,71,72,73,74,75,76];
-            const rightB2_R1 = [77,78,79,80,81,82,83,84,85];
-            const rightB2_R2 = [93,92,91,90,89,88,87,86];
-            const leftB3_R1 = [94,95,96,97,98,99];
-            const leftB3_R2 = [121,120,119,118,117,116];
-            const rightB3_R1 = [100,101,102,103,104,105,106,107];
-            const rightB3_R2 = [115,114,113,112,111,110,109,108];
-            const leftB4_R1 = [122,123,124,125,126,127];
-            const leftB4_R2 = [147,146,145,144,143,142];
-            const rightB4_R1 = [128,129,130,131,132,133,134,135];
-            const rightB4_R2 = [141,140,139,138,137,136];
-            const leftB5_R1 = [148,149,150,151,152,153];
-            const leftB5_R2 = [170,169,168,167,166,165];
-            const rightB5_R1 = [154,155,156,157,158];
-            const rightB5_R2 = [164,163,162,161,160,159];
-            const leftB6_R1 = [171,172,173,174,175];
-            const rightB6_R1 = [176,177,178,179,180,181];
+            const topRow = [25, 24, 23, 22, 21, 20, 19, 18, 17, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1];
+            const leftB1_R1 = [26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36];
+            const leftB1_R2 = [65, 64, 63, 62, 61, 60, 59, 58, 57, 56, 55];
+            const rightB1_R1 = [37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47];
+            const rightB1_R2 = [54, 53, 52, 51, 50, 49, 48];
+            const leftB2_R1 = [66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76];
+            const rightB2_R1 = [77, 78, 79, 80, 81, 82, 83, 84, 85];
+            const rightB2_R2 = [93, 92, 91, 90, 89, 88, 87, 86];
+            const leftB3_R1 = [94, 95, 96, 97, 98, 99];
+            const leftB3_R2 = [121, 120, 119, 118, 117, 116];
+            const rightB3_R1 = [100, 101, 102, 103, 104, 105, 106, 107];
+            const rightB3_R2 = [115, 114, 113, 112, 111, 110, 109, 108];
+            const leftB4_R1 = [122, 123, 124, 125, 126, 127];
+            const leftB4_R2 = [147, 146, 145, 144, 143, 142];
+            const rightB4_R1 = [128, 129, 130, 131, 132, 133, 134, 135];
+            const rightB4_R2 = [141, 140, 139, 138, 137, 136];
+            const leftB5_R1 = [148, 149, 150, 151, 152, 153];
+            const leftB5_R2 = [170, 169, 168, 167, 166, 165];
+            const rightB5_R1 = [154, 155, 156, 157, 158];
+            const rightB5_R2 = [164, 163, 162, 161, 160, 159];
+            const leftB6_R1 = [171, 172, 173, 174, 175];
+            const rightB6_R1 = [176, 177, 178, 179, 180, 181];
 
-          const openStudents = studentsCache.filter(s => String(s.seat).toUpperCase() === 'OPEN');
+            const openStudents = studentsCache.filter(s => String(s.seat || '').trim().toUpperCase() === 'OPEN');
             const openHasOverdue = openStudents.some(s => s.feeStatus === 'overdue');
             const isOpenSelected = String(selectedSeatInspector).toUpperCase() === 'OPEN';
 
@@ -1077,8 +1278,9 @@
                 avatarBox.innerHTML = `<span class="text-[8px] uppercase opacity-90">Seat</span><span class="text-xs sm:text-base leading-none">#${stu.seat}</span>`;
             }
 
+            const isOpenSeat = String(stu.seat || '').trim().toUpperCase() === 'OPEN';
             document.getElementById('detailIdBadge').innerText = `S.NO: ${stu.id}`;
-            document.getElementById('detailSeatPill').innerText = `SEAT #${stu.seat}`;
+            document.getElementById('detailSeatPill').innerText = isOpenSeat ? 'OPEN SEAT' : `SEAT #${stu.seat}`;
             document.getElementById('detailNameText').innerText = stu.name;
 
             const shiftFullLabel = getShiftDisplay(stu, true);
@@ -1141,7 +1343,7 @@
 
                 const waLocker = stu.hasLocker ? `\n*Locker Deposit (Refundable):* ₹${stu.lockerDeposit || 0}${stu.lockerNo ? ' (' + stu.lockerNo + ')' : ''}` : '';
                 const waText = encodeURIComponent(
-`Hello *${stu.name}* (S.NO: ${stu.id}),
+                    `Hello *${stu.name}* (S.NO: ${stu.id}),
 Greetings from *${LIB_SETTINGS.libraryName}*!
 
 *Seat:* #${stu.seat} | *Shift:* ${shiftFullLabel}
@@ -1343,7 +1545,7 @@ Thank you!`
                 father: document.getElementById('editFather').value.trim(),
                 exam: document.getElementById('editExam').value.trim(),
                 idProof: document.getElementById('editIdProof').value.trim(),
-                seat: String(document.getElementById('editSeat').value).trim(),
+                seat: String(document.getElementById('editSeat').value).trim().toUpperCase(),
                 shift: shiftVal,
                 customShiftTime: shiftVal === 'custom' ? document.getElementById('editCustomShiftTime').value.trim() : '',
                 validTill: document.getElementById('editValidTill').value,
@@ -1436,9 +1638,9 @@ Thank you!`
         }
 
         // Expose functions for HTML onclick handlers
-       function lockBackToIndexAfterLogout() {
+        function lockBackToIndexAfterLogout() {
             sessionStorage.setItem("mahaveerLoggedOut", "1");
-            history.pushState({ loggedOut: true }, "", window.location.href);
+            history.pushState({loggedOut: true}, "", window.location.href);
             window.addEventListener("popstate", () => {
                 if (sessionStorage.getItem("mahaveerLoggedOut") === "1") {
                     window.location.replace("index.html");
@@ -1478,28 +1680,30 @@ Thank you!`
             document.getElementById('editLockerFields').classList.toggle('hidden', !checked);
         };
 
-        window.onclick = function(event) {
+        window.onclick = function (event) {
             if (event.target === document.getElementById('seatMapModal')) closeSeatMapModal();
             if (event.target === document.getElementById('feeListModal')) closeFeeListModal();
             if (event.target === document.getElementById('studentDetailModal')) closeStudentModal();
         };
 
-        // Start Auth Guard -> Show page & load Firestore data once verified
+        // Start Auth Guard -> Show page & start live Firestore sync once verified
         setProtectedShellVisible(false);
         protectAdminPage(() => {
             setProtectedShellVisible(true);
             loadStudentsFromFirebase();
+            startRealtimeStudentsSync();
         });
 
-        // Agar logout ke baad browser Back se cached page dikhaye toh auth dobara check karo
         window.addEventListener("pageshow", () => {
             setProtectedShellVisible(false);
             protectAdminPage(() => {
                 setProtectedShellVisible(true);
                 loadStudentsFromFirebase();
+                startRealtimeStudentsSync();
             });
         });
     </script>
 
 </body>
+
 </html>

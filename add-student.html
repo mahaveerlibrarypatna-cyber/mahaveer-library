@@ -588,7 +588,9 @@
 
         function onShiftChange() {
             toggleCustomShiftInput();
-            chosenSeatCode = "";
+            if (String(chosenSeatCode).trim().toUpperCase() !== 'OPEN') {
+                chosenSeatCode = "";
+            }
             updateSelectedSeatUI();
             renderVisualSeatPicker();
         }
@@ -884,6 +886,8 @@
 
                 const feeStatus = dueAmount > 0 ? 'dues' : 'paid';
 
+                const normalizedSeat = String(chosenSeatCode).trim().toUpperCase();
+
                 const newStudent = {
                     id: customId,
                     photoUrl,
@@ -893,7 +897,7 @@
                     exam,
                     idProof,
                     address,
-                    seat: chosenSeatCode,
+                    seat: normalizedSeat,
                     shift: shiftId,
                     customShiftTime,
                     joinDate,
@@ -928,7 +932,7 @@
                     <div class="p-4 rounded-2xl bg-themeSubtle border border-themeBorder space-y-2">
                         <div class="flex justify-between"><span class="text-themeMuted">S.NO:</span><strong class="text-themeBlue">${customId}</strong></div>
                         <div class="flex justify-between"><span class="text-themeMuted">Name:</span><strong class="text-themeText">${name}</strong></div>
-                        <div class="flex justify-between"><span class="text-themeMuted">Allocated Seat:</span><strong class="text-themeAccent">Seat #${chosenSeatCode}</strong></div>
+                      <div class="flex justify-between"><span class="text-themeMuted">Allocated Seat:</span><strong class="text-themeAccent">${normalizedSeat === 'OPEN' ? 'Open Seat (No Fixed Seat)' : 'Seat #' + normalizedSeat}</strong></div>
                         <div class="flex justify-between"><span class="text-themeMuted">Shift:</span><strong class="text-themeText text-right">${shiftLabel}</strong></div>
                         <div class="flex justify-between"><span class="text-themeMuted">Valid Till:</span><strong class="text-red-600">${validTill}</strong></div>
                         <div class="flex justify-between pt-2 border-t border-themeBorder">
