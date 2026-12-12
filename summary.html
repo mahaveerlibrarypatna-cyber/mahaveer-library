@@ -4,11 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Fee & Student Summary | Mahaveer Library</title>
+    <link rel="icon" type="image/png" href="favicon.png">
 
     <!-- Tailwind CSS Framework -->
     <script src="https://cdn.tailwindcss.com"></script>
 
-    
+    <!-- SheetJS for Real Excel (.xlsx) Export -->
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 
     <!-- Google Fonts: Plus Jakarta Sans & Inter -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
@@ -49,7 +51,7 @@
             width: 100%;
             margin-left: auto;
             margin-right: auto;
-            max-width: 1280px;
+            max-width: 1320px;
         }
 
         h1, h2, h3, h4, .font-heading {
@@ -62,6 +64,27 @@
         }
         .overdue-blink {
             animation: pulseRed 1.4s infinite ease-in-out;
+        }
+
+        @keyframes modalPop {
+            from { opacity: 0; transform: translateY(12px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .modal-animate {
+            animation: modalPop 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .stat-card {
+            transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+        }
+        .stat-card:active {
+            transform: scale(0.98);
+        }
+        @media (hover: hover) {
+            .stat-card:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 10px 20px -8px rgba(124, 45, 18, 0.16);
+            }
         }
 
         #protectedPageShell {
@@ -92,11 +115,11 @@
         }
     </script>
 </head>
-<body class="min-h-[100dvh] flex flex-col justify-between antialiased selection:bg-themeAccent selection:text-themeWhite">
+<body class="min-h-screen flex flex-col justify-between antialiased selection:bg-themeAccent selection:text-themeWhite">
 
     <div id="protectedPageShell">
-        <!-- HEADER -->
-        <header class="sticky top-0 z-40 w-full bg-themeWhite/95 backdrop-blur-md border-b border-themeBorder">
+        <!-- ==================== 1. HEADER ==================== -->
+        <header class="sticky top-0 z-40 w-full bg-themeWhite/95 backdrop-blur-sm border-b border-themeBorder shadow-sm">
             <div class="app-container px-3 sm:px-6 lg:px-10 py-2.5 flex justify-between items-center gap-2">
                 <div class="flex items-center gap-2.5 min-w-0">
                     <a href="dashboard.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-themeSubtle border border-themeBorder text-themeBlue text-xs font-bold hover:bg-themeBlue hover:text-themeWhite transition shrink-0">
@@ -107,138 +130,313 @@
                         <span class="font-heading text-sm sm:text-lg font-extrabold text-themeBlue block truncate">
                             Library <span class="text-themeAccent">Summary</span>
                         </span>
-                        <p class="text-[9px] font-semibold text-themeMuted tracking-widest uppercase truncate">Live Counts & Fee Collection</p>
+                        <p class="text-[9px] font-semibold text-themeMuted tracking-widest uppercase truncate">Live Analytics, Expiry Tracker & Monthly Ledger</p>
                     </div>
                 </div>
 
-                <button type="button" id="refreshSummaryBtn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-themeAccent text-themeWhite text-xs font-bold hover:bg-themeAccentHover transition cursor-pointer shrink-0">
-                    <i class="fa-solid fa-rotate-right"></i>
-                    <span class="hidden sm:inline">Refresh</span>
-                </button>
+                <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                    <button type="button" onclick="downloadExcelReport()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-themeWhite text-xs font-bold transition cursor-pointer shadow-sm shrink-0">
+                        <i class="fa-solid fa-file-excel"></i>
+                        <span class="hidden sm:inline">Download Excel</span>
+                        <span class="sm:hidden">Excel</span>
+                    </button>
+
+                    <button type="button" id="refreshSummaryBtn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-themeAccent text-themeWhite text-xs font-bold hover:bg-themeAccentHover transition cursor-pointer shrink-0">
+                        <i class="fa-solid fa-rotate-right"></i>
+                        <span class="hidden sm:inline">Refresh</span>
+                    </button>
+                </div>
             </div>
         </header>
 
-        <!-- MAIN CONTENT -->
-        <main class="flex-1 app-container px-3 sm:px-6 lg:px-10 py-4 sm:py-6 space-y-5">
+        <!-- ==================== 2. MAIN CONTENT ==================== -->
+        <main class="flex-1 app-container px-3 sm:px-6 lg:px-10 py-4 sm:py-6 space-y-6">
 
             <!-- Top Banner -->
-            <div class="bg-themeBlue text-themeWhite rounded-2xl p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div class="bg-themeBlue text-themeWhite rounded-2xl p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                 <div>
                     <span class="text-[10px] font-bold uppercase tracking-wider text-orange-200">Mahaveer Library • Live Firestore Analytics</span>
-                    <h1 class="font-heading text-lg sm:text-2xl font-extrabold mt-0.5">Student & Dues Overview</h1>
+                    <h1 class="font-heading text-lg sm:text-2xl font-extrabold mt-0.5">Student, Expiry & Fee Summary</h1>
+                    <p class="text-[11px] text-orange-100/90 mt-0.5">Tap any card below to inspect students, search records, or send reminders.</p>
                 </div>
-                <span id="lastUpdatedBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-white/10 text-[11px] font-semibold text-orange-100 self-start sm:self-auto">
+                <span id="lastUpdatedBadge" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/10 text-[11px] font-semibold text-orange-100 self-start sm:self-auto shrink-0">
                     <i class="fa-solid fa-circle-dot text-emerald-400 text-[9px]"></i> Syncing live data...
                 </span>
             </div>
 
-            <!-- SECTION 1: STUDENT COUNTS (1 to 4) -->
-            <section class="space-y-2.5">
-                <h2 class="font-heading text-xs sm:text-sm font-extrabold uppercase tracking-wider text-themeBlue px-0.5">
-                    1. Student Counts
-                </h2>
+            <!-- ==================== SECTION 1: STUDENT OVERVIEW & EXPIRY TRACKER ==================== -->
+            <section class="space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2 px-0.5">
+                    <h2 class="font-heading text-xs sm:text-sm font-extrabold uppercase tracking-wider text-themeBlue">
+                        1. Student Status & Expiry Alerts
+                    </h2>
+                    <span class="text-[11px] font-medium text-themeMuted">Auto-updates daily as expiry approaches</span>
+                </div>
 
+                <!-- Row 1: Core Student Status -->
                 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
                     <!-- 1. Total Students -->
-                    <div class="bg-themeWhite rounded-2xl border border-themeBorder p-4 shadow-xs">
-                        <div class="flex items-center justify-between">
-                            <span class="text-[10px] font-bold uppercase tracking-wider text-themeMuted">Total Students</span>
-                            <span class="w-8 h-8 rounded-xl bg-themeSubtle text-themeBlue flex items-center justify-center text-sm">
-                                <i class="fa-solid fa-users"></i>
-                            </span>
+                    <div onclick="openCategoryModal('all')" role="button" tabindex="0" class="stat-card bg-themeWhite rounded-2xl border border-themeBorder hover:border-themeBlue p-4 shadow-sm cursor-pointer flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-1">
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-themeMuted">Total Students</span>
+                                <span class="w-8 h-8 rounded-xl bg-themeSubtle text-themeBlue flex items-center justify-center text-sm shrink-0">
+                                    <i class="fa-solid fa-users"></i>
+                                </span>
+                            </div>
+                            <p id="statTotalStudents" class="font-heading text-2xl sm:text-3xl font-extrabold text-themeBlue mt-2">0</p>
                         </div>
-                        <p id="statTotalStudents" class="font-heading text-2xl sm:text-3xl font-extrabold text-themeBlue mt-2.5">0</p>
-                        <p class="text-[11px] text-themeMuted mt-1">All registered records</p>
+                        <div class="flex items-center justify-between mt-2 pt-2 border-t border-themeBorder/60 text-[11px] text-themeMuted">
+                            <span>View & search all</span>
+                            <i class="fa-solid fa-arrow-right text-[10px] text-themeAccent"></i>
+                        </div>
                     </div>
 
                     <!-- 2. Active Students -->
-                    <div class="bg-themeWhite rounded-2xl border border-emerald-200 p-4 shadow-xs relative overflow-hidden">
+                    <div onclick="openCategoryModal('active')" role="button" tabindex="0" class="stat-card bg-themeWhite rounded-2xl border border-emerald-200 hover:border-emerald-500 p-4 shadow-sm cursor-pointer relative overflow-hidden flex flex-col justify-between">
                         <div class="absolute top-0 inset-x-0 h-1 bg-emerald-500"></div>
-                        <div class="flex items-center justify-between">
-                            <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-700">Active Students</span>
-                            <span class="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-sm">
-                                <i class="fa-solid fa-user-check"></i>
-                            </span>
+                        <div>
+                            <div class="flex items-center justify-between gap-1">
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-700">Active Students</span>
+                                <span class="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-sm shrink-0">
+                                    <i class="fa-solid fa-user-check"></i>
+                                </span>
+                            </div>
+                            <p id="statActiveStudents" class="font-heading text-2xl sm:text-3xl font-extrabold text-emerald-700 mt-2">0</p>
                         </div>
-                        <p id="statActiveStudents" class="font-heading text-2xl sm:text-3xl font-extrabold text-emerald-700 mt-2.5">0</p>
-                        <p class="text-[11px] text-themeMuted mt-1">Paid & valid membership</p>
+                        <div class="flex items-center justify-between mt-2 pt-2 border-t border-emerald-100 text-[11px] text-themeMuted">
+                            <span id="statActiveBreakdown">Valid membership</span>
+                            <i class="fa-solid fa-arrow-right text-[10px] text-emerald-600"></i>
+                        </div>
                     </div>
 
-                    <!-- 3. Overdue Count -->
-                    <div class="bg-themeWhite rounded-2xl border border-red-200 p-4 shadow-xs relative overflow-hidden">
+                    <!-- 3. Expired / Overdue -->
+                    <div onclick="openCategoryModal('expired')" role="button" tabindex="0" class="stat-card bg-themeWhite rounded-2xl border border-red-200 hover:border-red-500 p-4 shadow-sm cursor-pointer relative overflow-hidden flex flex-col justify-between">
                         <div class="absolute top-0 inset-x-0 h-1 bg-red-600"></div>
-                        <div class="flex items-center justify-between">
-                            <span class="text-[10px] font-bold uppercase tracking-wider text-red-600">Overdue Students</span>
-                            <span class="w-8 h-8 rounded-xl bg-red-50 text-red-600 flex items-center justify-center text-sm overdue-blink">
-                                <i class="fa-solid fa-clock-rotate-left"></i>
-                            </span>
+                        <div>
+                            <div class="flex items-center justify-between gap-1">
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-red-600">Expired / Overdue</span>
+                                <span class="w-8 h-8 rounded-xl bg-red-50 text-red-600 flex items-center justify-center text-sm overdue-blink shrink-0">
+                                    <i class="fa-solid fa-clock-rotate-left"></i>
+                                </span>
+                            </div>
+                            <p id="statExpiredCount" class="font-heading text-2xl sm:text-3xl font-extrabold text-red-600 mt-2 overdue-blink">0</p>
                         </div>
-                        <p id="statOverdueCount" class="font-heading text-2xl sm:text-3xl font-extrabold text-red-600 mt-2.5 overdue-blink">0</p>
-                        <p class="text-[11px] text-themeMuted mt-1">Validity date crossed</p>
+                        <div class="flex items-center justify-between mt-2 pt-2 border-t border-red-100 text-[11px] text-themeMuted">
+                            <span>Validity crossed</span>
+                            <i class="fa-solid fa-arrow-right text-[10px] text-red-600"></i>
+                        </div>
                     </div>
 
-                    <!-- 4. Pending Dues Count -->
-                    <div class="bg-themeWhite rounded-2xl border border-orange-300 p-4 shadow-xs relative overflow-hidden">
-                        <div class="absolute top-0 inset-x-0 h-1 bg-orange-500"></div>
-                        <div class="flex items-center justify-between">
-                            <span class="text-[10px] font-bold uppercase tracking-wider text-orange-700">Pending Dues</span>
-                            <span class="w-8 h-8 rounded-xl bg-orange-50 text-orange-600 flex items-center justify-center text-sm">
-                                <i class="fa-solid fa-hourglass-half"></i>
-                            </span>
+                    <!-- 4. Walk-In Enquiries -->
+                    <div onclick="openEnquiriesModal()" role="button" tabindex="0" class="stat-card bg-themeWhite rounded-2xl border border-purple-200 hover:border-purple-500 p-4 shadow-sm cursor-pointer relative overflow-hidden flex flex-col justify-between">
+                        <div class="absolute top-0 inset-x-0 h-1 bg-purple-600"></div>
+                        <div>
+                            <div class="flex items-center justify-between gap-1">
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-purple-700">Student Enquiries</span>
+                                <span class="w-8 h-8 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center text-sm shrink-0">
+                                    <i class="fa-solid fa-user-pen"></i>
+                                </span>
+                            </div>
+                            <p id="statEnquiryCount" class="font-heading text-2xl sm:text-3xl font-extrabold text-purple-700 mt-2">0</p>
                         </div>
-                        <p id="statPendingDuesCount" class="font-heading text-2xl sm:text-3xl font-extrabold text-orange-600 mt-2.5">0</p>
-                        <p class="text-[11px] text-themeMuted mt-1">Half / partial balance left</p>
+                        <div class="flex items-center justify-between mt-2 pt-2 border-t border-purple-100 text-[11px] text-themeMuted">
+                            <span>Walk-in inquiry list</span>
+                            <i class="fa-solid fa-arrow-right text-[10px] text-purple-600"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Row 2: Upcoming Expiry Countdown Buckets + Pending Dues -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+                    <!-- 5. Expiring in 0-2 Days -->
+                    <div onclick="openCategoryModal('exp_0_2')" role="button" tabindex="0" class="stat-card bg-themeWhite rounded-2xl border-2 border-rose-300 hover:border-rose-500 p-4 shadow-sm cursor-pointer flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-1">
+                                <span class="text-[10px] font-extrabold uppercase tracking-wider text-rose-700">Expiring in 0–2 Days</span>
+                                <span class="w-8 h-8 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center text-sm shrink-0">
+                                    <i class="fa-solid fa-bell"></i>
+                                </span>
+                            </div>
+                            <p id="statExp0to2" class="font-heading text-2xl sm:text-3xl font-extrabold text-rose-600 mt-2">0</p>
+                        </div>
+                        <div class="flex items-center justify-between mt-2 pt-2 border-t border-rose-100 text-[11px] text-themeMuted">
+                            <span>Urgent renewal alert</span>
+                            <i class="fa-solid fa-arrow-right text-[10px] text-rose-600"></i>
+                        </div>
+                    </div>
+
+                    <!-- 6. Expiring in 3-5 Days -->
+                    <div onclick="openCategoryModal('exp_3_5')" role="button" tabindex="0" class="stat-card bg-themeWhite rounded-2xl border-2 border-amber-300 hover:border-amber-500 p-4 shadow-sm cursor-pointer flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-1">
+                                <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-800">Expiring in 3–5 Days</span>
+                                <span class="w-8 h-8 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-sm shrink-0">
+                                    <i class="fa-regular fa-calendar-days"></i>
+                                </span>
+                            </div>
+                            <p id="statExp3to5" class="font-heading text-2xl sm:text-3xl font-extrabold text-amber-600 mt-2">0</p>
+                        </div>
+                        <div class="flex items-center justify-between mt-2 pt-2 border-t border-amber-100 text-[11px] text-themeMuted">
+                            <span>Moves to 0–2d next</span>
+                            <i class="fa-solid fa-arrow-right text-[10px] text-amber-600"></i>
+                        </div>
+                    </div>
+
+                    <!-- 7. Expiring in 6-7 Days -->
+                    <div onclick="openCategoryModal('exp_6_7')" role="button" tabindex="0" class="stat-card bg-themeWhite rounded-2xl border-2 border-sky-300 hover:border-sky-500 p-4 shadow-sm cursor-pointer flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-1">
+                                <span class="text-[10px] font-extrabold uppercase tracking-wider text-sky-800">Expiring in 6–7 Days</span>
+                                <span class="w-8 h-8 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center text-sm shrink-0">
+                                    <i class="fa-regular fa-clock"></i>
+                                </span>
+                            </div>
+                            <p id="statExp6to7" class="font-heading text-2xl sm:text-3xl font-extrabold text-sky-700 mt-2">0</p>
+                        </div>
+                        <div class="flex items-center justify-between mt-2 pt-2 border-t border-sky-100 text-[11px] text-themeMuted">
+                            <span>Moves to 3–5d next</span>
+                            <i class="fa-solid fa-arrow-right text-[10px] text-sky-600"></i>
+                        </div>
+                    </div>
+
+                    <!-- 8. Pending Dues Students -->
+                    <div onclick="openCategoryModal('dues')" role="button" tabindex="0" class="stat-card bg-themeWhite rounded-2xl border-2 border-orange-300 hover:border-orange-500 p-4 shadow-sm cursor-pointer flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-1">
+                                <span class="text-[10px] font-extrabold uppercase tracking-wider text-orange-700">Pending Dues</span>
+                                <span class="w-8 h-8 rounded-xl bg-orange-50 text-orange-600 flex items-center justify-center text-sm shrink-0">
+                                    <i class="fa-solid fa-hourglass-half"></i>
+                                </span>
+                            </div>
+                            <p id="statPendingDuesCount" class="font-heading text-2xl sm:text-3xl font-extrabold text-orange-600 mt-2">0</p>
+                        </div>
+                        <div class="flex items-center justify-between mt-2 pt-2 border-t border-orange-100 text-[11px] text-themeMuted">
+                            <span>Half / partial unpaid</span>
+                            <i class="fa-solid fa-arrow-right text-[10px] text-orange-600"></i>
+                        </div>
                     </div>
                 </div>
             </section>
 
-            <!-- SECTION 2: MONEY & DUES TO COLLECT (5 to 7) -->
-            <section class="space-y-2.5">
-                <h2 class="font-heading text-xs sm:text-sm font-extrabold uppercase tracking-wider text-themeBlue px-0.5">
-                    2. Total Money & Pending Collection
-                </h2>
-
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 sm:gap-4">
-                    <!-- 5. Total Money Across All Students -->
-                    <div class="bg-themeWhite rounded-2xl border-2 border-themeBorder p-4 sm:p-5 shadow-xs">
-                        <div class="flex items-center justify-between">
-                            <span class="text-[10px] font-bold uppercase tracking-wider text-themeBlue">Total Money (All Students)</span>
-                            <span class="w-9 h-9 rounded-xl bg-themeLightBlue/70 text-themeBlue flex items-center justify-center text-base">
-                                <i class="fa-solid fa-sack-dollar"></i>
-                            </span>
-                        </div>
-                        <p id="statTotalMoneyAll" class="font-heading text-2xl sm:text-3xl font-extrabold text-themeBlue mt-3">₹0</p>
-                        <div class="mt-2.5 pt-2.5 border-t border-themeBorder flex items-center justify-between text-[11px] text-themeMuted">
-                            <span>Collected so far:</span>
-                            <strong id="statCollectedMoney" class="text-emerald-700">₹0</strong>
-                        </div>
-                    </div>
-
-                    <!-- 6. Overdue Amount To Collect -->
-                    <div class="bg-themeWhite rounded-2xl border-2 border-red-300 p-4 sm:p-5 shadow-xs">
-                        <div class="flex items-center justify-between">
-                            <span class="text-[10px] font-bold uppercase tracking-wider text-red-600">Overdue Amount To Collect</span>
-                            <span class="w-9 h-9 rounded-xl bg-red-50 text-red-600 flex items-center justify-center text-base overdue-blink">
-                                <i class="fa-solid fa-circle-exclamation"></i>
-                            </span>
-                        </div>
-                        <p id="statOverdueAmount" class="font-heading text-2xl sm:text-3xl font-extrabold text-red-600 mt-3 overdue-blink">₹0</p>
-                        <p class="text-[11px] text-themeMuted mt-2.5 pt-2.5 border-t border-red-100">
-                            Amount to recover from overdue students
+            <!-- ==================== SECTION 2: MONTHLY FEE & COLLECTION LEDGER ==================== -->
+            <section class="space-y-3">
+                <div class="bg-themeWhite rounded-2xl border border-themeBorder p-3.5 sm:p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <h2 class="font-heading text-xs sm:text-sm font-extrabold uppercase tracking-wider text-themeBlue">
+                            2. Monthly Fee & Collection Ledger
+                        </h2>
+                        <p id="activeMonthSubtitle" class="text-[11px] text-themeMuted mt-0.5">
+                            Showing exact fee calculations across all current students
                         </p>
                     </div>
 
-                    <!-- 7. Half Payment / Pending Dues Amount To Collect -->
-                    <div class="bg-themeWhite rounded-2xl border-2 border-orange-300 p-4 sm:p-5 shadow-xs">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <select id="monthViewSelect" onchange="selectMonthView(this.value)" class="px-3 py-2 rounded-xl border border-themeBorder bg-themeSubtle text-xs font-extrabold text-themeBlue focus:outline-none focus:border-themeAccent cursor-pointer">
+                            <option value="ALL">All Current Records</option>
+                        </select>
+
+                        <button type="button" onclick="openMonthlyHistoryModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-themeBlue hover:bg-themeBlueHover text-themeWhite text-xs font-bold transition cursor-pointer shadow-sm">
+                            <i class="fa-solid fa-calendar-week text-amber-200"></i>
+                            <span>Previous Months</span>
+                        </button>
+
+                        <button type="button" onclick="downloadExcelReport()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-themeWhite text-xs font-bold transition cursor-pointer shadow-sm">
+                            <i class="fa-solid fa-download"></i>
+                            <span>Export Excel</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Primary 3 Money Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 sm:gap-4">
+                    <!-- Total Fee (All Students Combined) -->
+                    <div onclick="openCategoryModal('money_all')" role="button" tabindex="0" class="stat-card bg-themeWhite rounded-2xl border-2 border-themeBorder hover:border-themeBlue p-4 sm:p-5 shadow-sm cursor-pointer">
                         <div class="flex items-center justify-between">
-                            <span class="text-[10px] font-bold uppercase tracking-wider text-orange-700">Half / Pending Dues To Collect</span>
-                            <span class="w-9 h-9 rounded-xl bg-orange-50 text-orange-600 flex items-center justify-center text-base">
+                            <span class="text-[10px] font-extrabold uppercase tracking-wider text-themeBlue">Total Fee (All Students)</span>
+                            <span class="w-9 h-9 rounded-xl bg-themeLightBlue text-themeBlue flex items-center justify-center text-base">
+                                <i class="fa-solid fa-sack-dollar"></i>
+                            </span>
+                        </div>
+                        <p id="statTotalFeeAll" class="font-heading text-2xl sm:text-3xl font-extrabold text-themeBlue mt-3">₹0</p>
+                        <div class="mt-3 pt-2.5 border-t border-themeBorder flex items-center justify-between text-[11px] text-themeMuted">
+                            <span id="statTotalFeeStudents">0 students billed</span>
+                            <span class="font-bold text-themeAccent">View <i class="fa-solid fa-arrow-right text-[9px] ml-0.5"></i></span>
+                        </div>
+                    </div>
+
+                    <!-- Collected Money (Paid) -->
+                    <div onclick="openCategoryModal('money_paid')" role="button" tabindex="0" class="stat-card bg-themeWhite rounded-2xl border-2 border-emerald-300 hover:border-emerald-600 p-4 sm:p-5 shadow-sm cursor-pointer">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-700">Collected (Paid So Far)</span>
+                            <span class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-base">
+                                <i class="fa-solid fa-circle-check"></i>
+                            </span>
+                        </div>
+                        <p id="statCollectedMoney" class="font-heading text-2xl sm:text-3xl font-extrabold text-emerald-700 mt-3">₹0</p>
+                        <div class="mt-3 pt-2.5 border-t border-emerald-100 flex items-center justify-between text-[11px] text-themeMuted">
+                            <span id="statPaidStudentsInfo">0 students paid</span>
+                            <span class="font-bold text-emerald-700">View <i class="fa-solid fa-arrow-right text-[9px] ml-0.5"></i></span>
+                        </div>
+                    </div>
+
+                    <!-- Total Remaining To Collect -->
+                    <div onclick="openCategoryModal('money_remaining')" role="button" tabindex="0" class="stat-card bg-themeWhite rounded-2xl border-2 border-themeAccent hover:border-red-600 p-4 sm:p-5 shadow-sm cursor-pointer">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[10px] font-extrabold uppercase tracking-wider text-themeAccent">Total Remaining To Collect</span>
+                            <span class="w-9 h-9 rounded-xl bg-orange-50 text-themeAccent flex items-center justify-center text-base">
+                                <i class="fa-solid fa-hand-holding-dollar"></i>
+                            </span>
+                        </div>
+                        <p id="statTotalRemaining" class="font-heading text-2xl sm:text-3xl font-extrabold text-themeAccent mt-3">₹0</p>
+                        <div class="mt-3 pt-2.5 border-t border-orange-100 flex items-center justify-between text-[11px] text-themeMuted">
+                            <span id="statRemainingStudentsInfo">Overdue + Pending Dues</span>
+                            <span class="font-bold text-themeAccent">View <i class="fa-solid fa-arrow-right text-[9px] ml-0.5"></i></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Breakdown: Overdue Receivable vs Pending Dues Receivable + Locker Deposit -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 sm:gap-4">
+                    <!-- Overdue Amount To Collect -->
+                    <div onclick="openCategoryModal('expired')" role="button" tabindex="0" class="stat-card bg-themeWhite rounded-2xl border border-red-300 hover:border-red-600 p-4 shadow-sm cursor-pointer">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[10px] font-extrabold uppercase tracking-wider text-red-600">To Collect From Overdue</span>
+                            <span class="w-8 h-8 rounded-xl bg-red-50 text-red-600 flex items-center justify-center text-sm overdue-blink">
+                                <i class="fa-solid fa-triangle-exclamation"></i>
+                            </span>
+                        </div>
+                        <p id="statOverdueAmount" class="font-heading text-2xl font-extrabold text-red-600 mt-2.5 overdue-blink">₹0</p>
+                        <p id="statOverdueMoneySub" class="text-[11px] text-themeMuted mt-2 pt-2 border-t border-red-100">
+                            0 expired students (renewal + balance)
+                        </p>
+                    </div>
+
+                    <!-- Pending Dues Amount To Collect -->
+                    <div onclick="openCategoryModal('dues')" role="button" tabindex="0" class="stat-card bg-themeWhite rounded-2xl border border-orange-300 hover:border-orange-600 p-4 shadow-sm cursor-pointer">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[10px] font-extrabold uppercase tracking-wider text-orange-700">To Collect From Pending Dues</span>
+                            <span class="w-8 h-8 rounded-xl bg-orange-50 text-orange-600 flex items-center justify-center text-sm">
                                 <i class="fa-solid fa-coins"></i>
                             </span>
                         </div>
-                        <p id="statHalfPendingAmount" class="font-heading text-2xl sm:text-3xl font-extrabold text-orange-600 mt-3">₹0</p>
-                        <p class="text-[11px] text-themeMuted mt-2.5 pt-2.5 border-t border-orange-100">
-                            Pending half/partial balances to collect
+                        <p id="statHalfPendingAmount" class="font-heading text-2xl font-extrabold text-orange-600 mt-2.5">₹0</p>
+                        <p id="statDuesMoneySub" class="text-[11px] text-themeMuted mt-2 pt-2 border-t border-orange-100">
+                            0 students with partial unpaid dues
+                        </p>
+                    </div>
+
+                    <!-- Refundable Locker Deposit Held -->
+                    <div onclick="openCategoryModal('lockers')" role="button" tabindex="0" class="stat-card bg-themeWhite rounded-2xl border border-themeBorder hover:border-themeBlue p-4 shadow-sm cursor-pointer">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[10px] font-extrabold uppercase tracking-wider text-themeBlue">Locker Deposits (Refundable)</span>
+                            <span class="w-8 h-8 rounded-xl bg-themeSubtle text-themeBlue flex items-center justify-center text-sm">
+                                <i class="fa-solid fa-vault"></i>
+                            </span>
+                        </div>
+                        <p id="statLockerDeposits" class="font-heading text-2xl font-extrabold text-themeBlue mt-2.5">₹0</p>
+                        <p id="statLockerCountSub" class="text-[11px] text-themeMuted mt-2 pt-2 border-t border-themeBorder/60">
+                            0 active lockers (not counted in fees)
                         </p>
                     </div>
                 </div>
@@ -246,22 +444,137 @@
 
         </main>
 
-        <!-- FOOTER -->
-        <footer class="bg-themeBlue text-themeWhite border-t-2 border-themeAccent py-3 mt-6 w-full">
+        <!-- ==================== 3. FOOTER ==================== -->
+        <footer class="bg-themeBlue text-themeWhite border-t-2 border-themeAccent py-3.5 mt-6 w-full">
             <div class="app-container px-4 sm:px-6 lg:px-10 flex flex-col sm:flex-row justify-between items-center gap-1 text-[11px] text-orange-100 text-center">
-                <p><strong class="text-themeWhite">Mahaveer Library</strong> • Summary View</p>
+                <p><strong class="text-themeWhite">Mahaveer Library</strong> • Summary & Monthly Ledger</p>
                 <p>&copy; 2026 Rajendra Nagar, Patna</p>
             </div>
         </footer>
     </div>
 
+    <!-- ==================== MODAL 1: STUDENT LIST POPUP (WITH SEARCH & SHIFT FILTER) ==================== -->
+    <div id="categoryListModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-slate-900/75 backdrop-blur-sm p-0 sm:p-4 lg:p-6">
+        <div class="bg-themeWhite w-full max-w-4xl rounded-t-3xl sm:rounded-3xl border-t-2 sm:border-2 border-themeAccent shadow-2xl overflow-hidden modal-animate max-h-[90vh] flex flex-col">
+            <!-- Modal Header -->
+            <div class="px-4 sm:px-6 py-4 bg-themeBlue text-themeWhite flex items-center justify-between gap-3 border-b-2 border-themeAccent shrink-0">
+                <div class="min-w-0">
+                    <span id="catModalEyebrow" class="text-[10px] font-bold uppercase tracking-widest text-amber-200 block">Student Records</span>
+                    <h3 id="catModalTitle" class="font-heading text-lg sm:text-xl font-extrabold truncate">All Students</h3>
+                </div>
+                <button type="button" onclick="closeCategoryModal()" aria-label="Close" class="w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 text-themeWhite flex items-center justify-center text-base cursor-pointer shrink-0 transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Search & Shift Filter Bar -->
+            <div class="px-4 sm:px-6 py-3 bg-themeSubtle border-b border-themeBorder grid grid-cols-12 gap-2 shrink-0">
+                <div class="col-span-7 sm:col-span-8 relative">
+                    <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-themeMuted text-xs pointer-events-none">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </span>
+                    <input
+                        type="text"
+                        id="catModalSearchInput"
+                        oninput="renderCategoryModalList()"
+                        placeholder="Search Name, Seat, Phone, S.NO, Time..."
+                        class="w-full pl-8 pr-3 py-2 rounded-xl border border-themeBorder bg-themeWhite focus:outline-none focus:border-themeAccent text-xs sm:text-sm font-medium"
+                    >
+                </div>
+                <div class="col-span-5 sm:col-span-4">
+                    <select id="catModalShiftFilter" onchange="renderCategoryModalList()" class="w-full px-2.5 py-2 rounded-xl border border-themeBorder bg-themeWhite focus:outline-none focus:border-themeAccent text-xs sm:text-sm font-bold text-themeBlue">
+                        <option value="all">All Shifts</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Count & Summary Strip -->
+            <div class="px-4 sm:px-6 py-2 bg-themeWhite border-b border-themeBorder flex flex-wrap items-center justify-between gap-2 text-[11px] shrink-0">
+                <span id="catModalCountText" class="font-extrabold text-themeBlue">Showing 0 students</span>
+                <span id="catModalMoneyText" class="font-bold text-themeAccent"></span>
+            </div>
+
+            <!-- Scrollable Student Cards -->
+            <div id="catModalBody" class="p-3.5 sm:p-5 overflow-y-auto flex-1 space-y-2.5 bg-themeSubtle/40"></div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL 2: WALK-IN ENQUIRIES MODAL ==================== -->
+    <div id="enquiriesListModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-slate-900/75 backdrop-blur-sm p-0 sm:p-4 lg:p-6">
+        <div class="bg-themeWhite w-full max-w-3xl rounded-t-3xl sm:rounded-3xl border-t-2 sm:border-2 border-purple-500 shadow-2xl overflow-hidden modal-animate max-h-[90vh] flex flex-col">
+            <div class="px-4 sm:px-6 py-4 bg-purple-700 text-themeWhite flex items-center justify-between gap-3 shrink-0">
+                <div class="min-w-0">
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-purple-200 block">Dashboard Walk-In Leads</span>
+                    <h3 class="font-heading text-lg sm:text-xl font-extrabold truncate">Student Enquiries</h3>
+                </div>
+                <button type="button" onclick="closeEnquiriesModal()" aria-label="Close" class="w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 text-themeWhite flex items-center justify-center text-base cursor-pointer shrink-0">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Quick Add Enquiry Form + Search -->
+            <div class="p-4 bg-purple-50/70 border-b border-purple-200 space-y-3 shrink-0">
+                <form id="summaryQuickEnquiryForm" onsubmit="saveNewEnquiryFromSummary(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+                    <input type="text" id="quickEnqName" required placeholder="Visitor Name *" class="sm:col-span-4 px-3 py-2 rounded-xl border border-purple-200 bg-themeWhite text-xs font-semibold focus:outline-none focus:border-purple-500">
+                    <input type="tel" id="quickEnqPhone" required pattern="[0-9]{10}" maxlength="10" placeholder="10-digit Mobile *" class="sm:col-span-3 px-3 py-2 rounded-xl border border-purple-200 bg-themeWhite text-xs font-semibold focus:outline-none focus:border-purple-500">
+                    <input type="text" id="quickEnqNote" placeholder="Shift / Note (Optional)" class="sm:col-span-3 px-3 py-2 rounded-xl border border-purple-200 bg-themeWhite text-xs font-medium focus:outline-none focus:border-purple-500">
+                    <button type="submit" id="quickEnqSaveBtn" class="sm:col-span-2 px-3 py-2 rounded-xl bg-purple-700 hover:bg-purple-800 text-themeWhite text-xs font-extrabold cursor-pointer transition">
+                        + Save
+                    </button>
+                </form>
+
+                <div class="relative">
+                    <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-themeMuted text-xs pointer-events-none">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </span>
+                    <input type="text" id="enqSearchInput" oninput="renderEnquiriesModalList()" placeholder="Search enquiry by name, mobile, or note..." class="w-full pl-8 pr-3 py-2 rounded-xl border border-purple-200 bg-themeWhite text-xs font-medium focus:outline-none focus:border-purple-500">
+                </div>
+            </div>
+
+            <div id="enquiriesModalBody" class="p-4 overflow-y-auto flex-1 space-y-2.5 bg-themeSubtle/40"></div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL 3: PREVIOUS MONTHS LEDGER & EXCEL HISTORY ==================== -->
+    <div id="monthlyHistoryModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-slate-900/75 backdrop-blur-sm p-0 sm:p-4 lg:p-6">
+        <div class="bg-themeWhite w-full max-w-4xl rounded-t-3xl sm:rounded-3xl border-t-2 sm:border-2 border-themeBlue shadow-2xl overflow-hidden modal-animate max-h-[90vh] flex flex-col">
+            <div class="px-4 sm:px-6 py-4 bg-themeBlue text-themeWhite flex items-center justify-between gap-3 border-b-2 border-themeAccent shrink-0">
+                <div class="min-w-0">
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-amber-200 block">Month-by-Month Records</span>
+                    <h3 class="font-heading text-lg sm:text-xl font-extrabold truncate">Previous Months Summary & Excel</h3>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                    <button type="button" onclick="downloadExcelReport('ALL')" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-themeWhite text-xs font-bold cursor-pointer transition">
+                        <i class="fa-solid fa-file-excel mr-1"></i>All Months Excel
+                    </button>
+                    <button type="button" onclick="closeMonthlyHistoryModal()" aria-label="Close" class="w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 text-themeWhite flex items-center justify-center text-base cursor-pointer">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div id="monthlyHistoryBody" class="p-4 sm:p-5 overflow-y-auto flex-1 space-y-3 bg-themeSubtle/40"></div>
+        </div>
+    </div>
+
+    <!-- ==================== 4. FIREBASE + ANALYTICS + EXCEL ENGINE ==================== -->
     <script type="module">
         import {
             db,
             collection,
+            doc,
             getDocs,
+            setDoc,
+            deleteDoc,
             protectAdminPage
         } from "./firebase-config.js";
+
+        let allStudents = [];
+        let allEnquiries = [];
+        let savedMonthlySnapshots = {}; // { "YYYY-MM": { ... } }
+        let selectedMonthKey = "ALL";   // "ALL" or "YYYY-MM"
+        let activeModalCategory = "all";
+        let activeModalStudents = [];
 
         function setProtectedShellVisible(visible) {
             const shell = document.getElementById("protectedPageShell");
@@ -269,20 +582,254 @@
         }
 
         function formatINR(amount) {
-            const num = Number(amount) || 0;
+            const num = Math.round(Number(amount) || 0);
             return "₹" + num.toLocaleString("en-IN");
         }
 
-        function computeEffectiveStatus(stu) {
-            if (stu.validTill) {
-                const today = new Date();
-                today.setHours(0, 0, 0, 0);
-                const exp = new Date(stu.validTill);
-                exp.setHours(0, 0, 0, 0);
-                if (exp < today) return "overdue";
+        // Timezone-safe YYYY-MM-DD parsing
+        function parseLocalYMD(dateStr) {
+            if (!dateStr) return null;
+            const parts = String(dateStr).trim().slice(0, 10).split("-").map(Number);
+            if (parts.length !== 3 || parts.some(isNaN)) return null;
+            return new Date(parts[0], parts[1] - 1, parts[2]);
+        }
+
+        function getTodayLocal() {
+            const now = new Date();
+            return new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        }
+
+        function getCurrentMonthKey() {
+            const now = new Date();
+            return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
+        }
+
+        function formatMonthLabel(monthKey) {
+            if (!monthKey || monthKey === "ALL") return "All Current Records";
+            const [y, m] = monthKey.split("-").map(Number);
+            if (!y || !m) return monthKey;
+            const d = new Date(y, m - 1, 1);
+            return d.toLocaleDateString("en-IN", { month: "long", year: "numeric" });
+        }
+
+        function getStudentMonthKey(stu) {
+            const raw = stu.joinDate || stu.createdAt || stu.validTill || "";
+            const match = String(raw).match(/^(\d{4}-\d{2})/);
+            return match ? match[1] : getCurrentMonthKey();
+        }
+
+        function getDaysUntilExpiry(stu) {
+            const exp = parseLocalYMD(stu.validTill);
+            if (!exp) return null;
+            const today = getTodayLocal();
+            return Math.round((exp - today) / (1000 * 60 * 60 * 24));
+        }
+
+        function getStudentShiftName(stu) {
+            const raw = String(stu.shiftName || stu.shift || "").trim().toUpperCase();
+            if (raw === "FULLDAY") return "FULL DAY";
+            return raw || "CUSTOM";
+        }
+
+        function getStudentTimeLabel(stu) {
+            if (stu.startTime && stu.endTime) return `${stu.startTime} – ${stu.endTime}`;
+            if (stu.customShiftTime) return stu.customShiftTime;
+            const sh = String(stu.shift || "").toLowerCase();
+            if (sh === "morning") return "06:00 AM – 11:00 AM";
+            if (sh === "afternoon") return "11:00 AM – 04:00 PM";
+            if (sh === "evening") return "04:00 PM – 09:00 PM";
+            if (sh === "fullday" || sh === "full day") return "Open 24 Hours";
+            return "";
+        }
+
+        function getStudentBillingNumbers(stu) {
+            const paid = Math.max(0, Number(stu.paidFee) || 0);
+            const rawDue = Math.max(0, Number(stu.dueAmount) || 0);
+            const hasTotal = stu.totalFee !== undefined && stu.totalFee !== null && stu.totalFee !== "";
+            const total = hasTotal ? Math.max(0, Number(stu.totalFee) || 0) : (paid + rawDue);
+            const unpaidBalance = rawDue > 0 ? rawDue : Math.max(0, total - paid);
+            return { total, paid, unpaidBalance };
+        }
+
+        function enrichStudent(raw, docId) {
+            const daysLeft = getDaysUntilExpiry(raw);
+            const isExpired = daysLeft !== null && daysLeft < 0;
+            const bill = getStudentBillingNumbers(raw);
+            const hasPendingDues = bill.unpaidBalance > 0;
+
+            let feeStatus = "paid";
+            if (isExpired) feeStatus = "overdue";
+            else if (hasPendingDues) feeStatus = "dues";
+
+            // Receivable logic:
+            // - Expired student: if unpaid balance exists, collect unpaid balance; if already paid last cycle, collect renewal fee (totalFee)
+            // - Active student with dues: collect unpaidBalance
+            const overdueReceivable = isExpired ? (bill.unpaidBalance > 0 ? bill.unpaidBalance : bill.total) : 0;
+            const duesReceivable = (!isExpired && hasPendingDues) ? bill.unpaidBalance : 0;
+
+            return {
+                ...raw,
+                docId,
+                id: raw.id || docId,
+                daysLeft,
+                isExpired,
+                feeStatus,
+                monthKey: getStudentMonthKey(raw),
+                shiftDisplayName: getStudentShiftName(raw),
+                timeLabel: getStudentTimeLabel(raw),
+                calcTotalFee: bill.total,
+                calcPaidFee: bill.paid,
+                calcUnpaidBalance: bill.unpaidBalance,
+                overdueReceivable,
+                duesReceivable
+            };
+        }
+
+        function computeFinancialMetrics(studentList) {
+            const totalStudents = studentList.length;
+            const totalFeeAll = studentList.reduce((s, x) => s + x.calcTotalFee, 0);
+            const collectedMoney = studentList.reduce((s, x) => s + x.calcPaidFee, 0);
+            const paidStudentsCount = studentList.filter(x => x.calcPaidFee > 0).length;
+
+            const overdueList = studentList.filter(x => x.isExpired);
+            const duesList = studentList.filter(x => !x.isExpired && x.calcUnpaidBalance > 0);
+
+            const overdueAmount = overdueList.reduce((s, x) => s + x.overdueReceivable, 0);
+            const duesAmount = duesList.reduce((s, x) => s + x.duesReceivable, 0);
+            const totalRemaining = overdueAmount + duesAmount;
+
+            const lockerList = studentList.filter(x => x.hasLocker && Number(x.lockerDeposit) > 0);
+            const lockerTotal = lockerList.reduce((s, x) => s + (Number(x.lockerDeposit) || 0), 0);
+
+            return {
+                totalStudents,
+                totalFeeAll,
+                collectedMoney,
+                paidStudentsCount,
+                overdueCount: overdueList.length,
+                duesCount: duesList.length,
+                overdueAmount,
+                duesAmount,
+                totalRemaining,
+                lockerCount: lockerList.length,
+                lockerTotal
+            };
+        }
+
+        function getFilteredStudentsForMonth(monthKey) {
+            if (!monthKey || monthKey === "ALL") return allStudents;
+            return allStudents.filter(s => s.monthKey === monthKey);
+        }
+
+        function populateMonthSelector() {
+            const select = document.getElementById("monthViewSelect");
+            if (!select) return;
+
+            const monthSet = new Set([getCurrentMonthKey()]);
+            allStudents.forEach(s => monthSet.add(s.monthKey));
+            Object.keys(savedMonthlySnapshots).forEach(k => monthSet.add(k));
+
+            const sortedMonths = [...monthSet].sort((a, b) => b.localeCompare(a));
+
+            select.innerHTML = `<option value="ALL">All Current Records</option>` +
+                sortedMonths.map(k => `<option value="${k}">${formatMonthLabel(k)}</option>`).join("");
+
+            if (selectedMonthKey !== "ALL" && !monthSet.has(selectedMonthKey)) {
+                selectedMonthKey = "ALL";
             }
-            if (Number(stu.dueAmount) > 0) return "dues";
-            return "paid";
+            select.value = selectedMonthKey;
+        }
+
+        async function saveCurrentMonthSnapshot(metrics) {
+            try {
+                const curKey = getCurrentMonthKey();
+                await setDoc(doc(db, "monthly_records", curKey), {
+                    monthKey: curKey,
+                    monthLabel: formatMonthLabel(curKey),
+                    totalStudents: metrics.totalStudents,
+                    totalFeeAll: metrics.totalFeeAll,
+                    collectedMoney: metrics.collectedMoney,
+                    totalRemaining: metrics.totalRemaining,
+                    overdueCount: metrics.overdueCount,
+                    overdueAmount: metrics.overdueAmount,
+                    duesCount: metrics.duesCount,
+                    duesAmount: metrics.duesAmount,
+                    lockerTotal: metrics.lockerTotal,
+                    enquiryCount: allEnquiries.length,
+                    updatedAt: new Date().toISOString()
+                });
+            } catch (err) {
+                // Silent fallback if Firestore rules restrict monthly_records collection
+                console.warn("Monthly snapshot save skipped:", err.message);
+            }
+        }
+
+        function renderAllSummaryCards() {
+            // Section 1: Always live across all current library students
+            const totalStudents = allStudents.length;
+            const activeList = allStudents.filter(s => !s.isExpired);
+            const expiredList = allStudents.filter(s => s.isExpired);
+            const exp0to2List = allStudents.filter(s => s.daysLeft !== null && s.daysLeft >= 0 && s.daysLeft <= 2);
+            const exp3to5List = allStudents.filter(s => s.daysLeft !== null && s.daysLeft >= 3 && s.daysLeft <= 5);
+            const exp6to7List = allStudents.filter(s => s.daysLeft !== null && s.daysLeft >= 6 && s.daysLeft <= 7);
+            const duesList = allStudents.filter(s => !s.isExpired && s.calcUnpaidBalance > 0);
+            const fullyPaidActiveCount = activeList.filter(s => s.calcUnpaidBalance === 0).length;
+
+            document.getElementById("statTotalStudents").innerText = totalStudents;
+            document.getElementById("statActiveStudents").innerText = activeList.length;
+            document.getElementById("statActiveBreakdown").innerText = `Paid: ${fullyPaidActiveCount} • Dues: ${duesList.length}`;
+            document.getElementById("statExpiredCount").innerText = expiredList.length;
+            document.getElementById("statEnquiryCount").innerText = allEnquiries.length;
+
+            document.getElementById("statExp0to2").innerText = exp0to2List.length;
+            document.getElementById("statExp3to5").innerText = exp3to5List.length;
+            document.getElementById("statExp6to7").innerText = exp6to7List.length;
+            document.getElementById("statPendingDuesCount").innerText = duesList.length;
+
+            // Section 2: Money ledger (respects selectedMonthKey)
+            const targetList = getFilteredStudentsForMonth(selectedMonthKey);
+            const liveMetrics = computeFinancialMetrics(targetList);
+            const snapshot = selectedMonthKey !== "ALL" ? savedMonthlySnapshots[selectedMonthKey] : null;
+
+            // If selected past month has 0 live students (e.g., all renewed/deleted) but has a saved snapshot, use snapshot numbers
+            const useSnapshot = snapshot && targetList.length === 0;
+            const m = useSnapshot
+                ? {
+                    totalStudents: snapshot.totalStudents || 0,
+                    totalFeeAll: snapshot.totalFeeAll || 0,
+                    collectedMoney: snapshot.collectedMoney || 0,
+                    paidStudentsCount: snapshot.totalStudents || 0,
+                    overdueCount: snapshot.overdueCount || 0,
+                    duesCount: snapshot.duesCount || 0,
+                    overdueAmount: snapshot.overdueAmount || 0,
+                    duesAmount: snapshot.duesAmount || 0,
+                    totalRemaining: snapshot.totalRemaining || 0,
+                    lockerCount: 0,
+                    lockerTotal: snapshot.lockerTotal || 0
+                }
+                : liveMetrics;
+
+            document.getElementById("activeMonthSubtitle").innerText = selectedMonthKey === "ALL"
+                ? "Showing exact fee calculations across all current students"
+                : `Showing ledger for ${formatMonthLabel(selectedMonthKey)}${useSnapshot ? " (archived snapshot)" : ""}`;
+
+            document.getElementById("statTotalFeeAll").innerText = formatINR(m.totalFeeAll);
+            document.getElementById("statTotalFeeStudents").innerText = `${m.totalStudents} student${m.totalStudents === 1 ? "" : "s"} billed`;
+
+            document.getElementById("statCollectedMoney").innerText = formatINR(m.collectedMoney);
+            document.getElementById("statPaidStudentsInfo").innerText = `${m.paidStudentsCount} student${m.paidStudentsCount === 1 ? "" : "s"} paid`;
+
+            document.getElementById("statTotalRemaining").innerText = formatINR(m.totalRemaining);
+            document.getElementById("statRemainingStudentsInfo").innerText = `${m.overdueCount + m.duesCount} student${(m.overdueCount + m.duesCount) === 1 ? "" : "s"} remaining`;
+
+            document.getElementById("statOverdueAmount").innerText = formatINR(m.overdueAmount);
+            document.getElementById("statOverdueMoneySub").innerText = `${m.overdueCount} expired student${m.overdueCount === 1 ? "" : "s"} (renewal / balance)`;
+
+            document.getElementById("statHalfPendingAmount").innerText = formatINR(m.duesAmount);
+            document.getElementById("statDuesMoneySub").innerText = `${m.duesCount} student${m.duesCount === 1 ? "" : "s"} with unpaid partial dues`;
+
+            document.getElementById("statLockerDeposits").innerText = formatINR(m.lockerTotal);
+            document.getElementById("statLockerCountSub").innerText = `${m.lockerCount} active locker${m.lockerCount === 1 ? "" : "s"} (refundable)`;
         }
 
         async function loadAndRenderSummary() {
@@ -292,59 +839,40 @@
             }
 
             try {
-                const snap = await getDocs(collection(db, "students"));
-                const students = snap.docs.map(d => {
-                    const data = d.data();
-                    return {
-                        ...data,
-                        feeStatus: computeEffectiveStatus(data)
-                    };
-                });
+                // 1. Fetch Students (primary)
+                const stuSnap = await getDocs(collection(db, "students"));
+                allStudents = stuSnap.docs
+                    .map(d => enrichStudent(d.data(), d.id))
+                    .sort((a, b) => String(a.id).localeCompare(String(b.id), undefined, { numeric: true }));
 
-                const totalStudents = students.length;
-                const activeStudents = students.filter(s => s.feeStatus === "paid").length;
-                const overdueList = students.filter(s => s.feeStatus === "overdue");
-                const duesList = students.filter(s => s.feeStatus === "dues");
+                // 2. Fetch Enquiries independently (won't block students if empty/restricted)
+                try {
+                    const enqSnap = await getDocs(collection(db, "enquiries"));
+                    allEnquiries = enqSnap.docs
+                        .map(d => ({ ...d.data(), docId: d.id }))
+                        .sort((a, b) => String(b.createdAt || "").localeCompare(String(a.createdAt || "")));
+                } catch (e) {
+                    console.warn("Enquiries collection not available yet:", e.message);
+                    allEnquiries = [];
+                }
 
-                // 5. Total money across all students (sum of totalFee; fallback paidFee + dueAmount if totalFee missing)
-                const totalMoneyAll = students.reduce((sum, s) => {
-                    const paid = Number(s.paidFee) || 0;
-                    const due = Number(s.dueAmount) || 0;
-                    const total = (s.totalFee !== undefined && s.totalFee !== null && s.totalFee !== "")
-                        ? Number(s.totalFee) || 0
-                        : paid + due;
-                    return sum + total;
-                }, 0);
+                // 3. Fetch Saved Monthly Snapshots independently
+                try {
+                    const snapSnap = await getDocs(collection(db, "monthly_records"));
+                    savedMonthlySnapshots = {};
+                    snapSnap.docs.forEach(d => {
+                        savedMonthlySnapshots[d.id] = d.data();
+                    });
+                } catch (e) {
+                    savedMonthlySnapshots = {};
+                }
 
-                const collectedMoney = students.reduce((sum, s) => sum + (Number(s.paidFee) || 0), 0);
+                // Save/update current month snapshot in background
+                const allMetrics = computeFinancialMetrics(allStudents);
+                saveCurrentMonthSnapshot(allMetrics);
 
-                // 6. Overdue amount to collect
-                const overdueAmountToCollect = overdueList.reduce((sum, s) => {
-                    const due = Number(s.dueAmount) || 0;
-                    const total = Number(s.totalFee) || 0;
-                    const paid = Number(s.paidFee) || 0;
-                    const collectible = due > 0 ? due : Math.max(0, total - paid);
-                    return sum + collectible;
-                }, 0);
-
-                // 7. Half / pending dues amount to collect
-                const halfPendingAmountToCollect = duesList.reduce((sum, s) => {
-                    const due = Number(s.dueAmount) || 0;
-                    const total = Number(s.totalFee) || 0;
-                    const paid = Number(s.paidFee) || 0;
-                    const collectible = due > 0 ? due : Math.max(0, total - paid);
-                    return sum + collectible;
-                }, 0);
-
-                document.getElementById("statTotalStudents").innerText = totalStudents;
-                document.getElementById("statActiveStudents").innerText = activeStudents;
-                document.getElementById("statOverdueCount").innerText = overdueList.length;
-                document.getElementById("statPendingDuesCount").innerText = duesList.length;
-
-                document.getElementById("statTotalMoneyAll").innerText = formatINR(totalMoneyAll);
-                document.getElementById("statCollectedMoney").innerText = formatINR(collectedMoney);
-                document.getElementById("statOverdueAmount").innerText = formatINR(overdueAmountToCollect);
-                document.getElementById("statHalfPendingAmount").innerText = formatINR(halfPendingAmountToCollect);
+                populateMonthSelector();
+                renderAllSummaryCards();
 
                 if (badge) {
                     const nowTime = new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" });
@@ -358,6 +886,531 @@
             }
         }
 
+        // ==================== CATEGORY STUDENT LIST MODAL ====================
+        function getStudentsForCategory(category) {
+            const monthScoped = getFilteredStudentsForMonth(selectedMonthKey);
+            switch (category) {
+                case "all":
+                    return { title: "All Registered Students", eyebrow: "Full Directory", list: allStudents };
+                case "active":
+                    return { title: "Active Students", eyebrow: "Valid Membership", list: allStudents.filter(s => !s.isExpired) };
+                case "expired":
+                    return { title: "Expired / Overdue Students", eyebrow: "Action Required", list: allStudents.filter(s => s.isExpired) };
+                case "exp_0_2":
+                    return { title: "Expiring in 0–2 Days", eyebrow: "Urgent Expiry Alert", list: allStudents.filter(s => s.daysLeft !== null && s.daysLeft >= 0 && s.daysLeft <= 2) };
+                case "exp_3_5":
+                    return { title: "Expiring in 3–5 Days", eyebrow: "Upcoming Renewal", list: allStudents.filter(s => s.daysLeft !== null && s.daysLeft >= 3 && s.daysLeft <= 5) };
+                case "exp_6_7":
+                    return { title: "Expiring in 6–7 Days", eyebrow: "Advance Notice", list: allStudents.filter(s => s.daysLeft !== null && s.daysLeft >= 6 && s.daysLeft <= 7) };
+                case "dues":
+                    return { title: "Pending Dues (Partial / Half)", eyebrow: "Balance Pending", list: allStudents.filter(s => !s.isExpired && s.calcUnpaidBalance > 0) };
+                case "money_all":
+                    return { title: `All Students Fee (${formatMonthLabel(selectedMonthKey)})`, eyebrow: "Fee Ledger", list: monthScoped };
+                case "money_paid":
+                    return { title: `Students Who Paid (${formatMonthLabel(selectedMonthKey)})`, eyebrow: "Collected Payments", list: monthScoped.filter(s => s.calcPaidFee > 0) };
+                case "money_remaining":
+                    return { title: `Remaining To Collect (${formatMonthLabel(selectedMonthKey)})`, eyebrow: "Overdue + Pending Dues", list: monthScoped.filter(s => s.isExpired || s.calcUnpaidBalance > 0) };
+                case "lockers":
+                    return { title: "Locker Holders (Refundable Deposit)", eyebrow: "Locker Records", list: monthScoped.filter(s => s.hasLocker && Number(s.lockerDeposit) > 0) };
+                default:
+                    return { title: "Students", eyebrow: "Records", list: allStudents };
+            }
+        }
+
+        function openCategoryModal(category) {
+            activeModalCategory = category;
+            const info = getStudentsForCategory(category);
+            activeModalStudents = info.list;
+
+            document.getElementById("catModalEyebrow").innerText = info.eyebrow;
+            document.getElementById("catModalTitle").innerText = info.title;
+            document.getElementById("catModalSearchInput").value = "";
+
+            // Populate Shift Filter dynamically
+            const shiftSelect = document.getElementById("catModalShiftFilter");
+            const shifts = [...new Set(activeModalStudents.map(s => s.shiftDisplayName).filter(Boolean))].sort();
+            shiftSelect.innerHTML = `<option value="all">All Shifts</option>` +
+                shifts.map(sh => `<option value="${sh}">${sh}</option>`).join("");
+
+            renderCategoryModalList();
+
+            const modal = document.getElementById("categoryListModal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function closeCategoryModal() {
+            const modal = document.getElementById("categoryListModal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        function renderCategoryModalList() {
+            const q = document.getElementById("catModalSearchInput").value.trim().toLowerCase();
+            const shiftVal = document.getElementById("catModalShiftFilter").value;
+
+            const filtered = activeModalStudents.filter(stu => {
+                const matchShift = shiftVal === "all" || stu.shiftDisplayName === shiftVal;
+                const matchSearch = !q ||
+                    String(stu.name || "").toLowerCase().includes(q) ||
+                    String(stu.seat || "").toLowerCase().includes(q) ||
+                    String(stu.phone || "").includes(q) ||
+                    String(stu.id || "").toLowerCase().includes(q) ||
+                    String(stu.shiftDisplayName || "").toLowerCase().includes(q) ||
+                    String(stu.timeLabel || "").toLowerCase().includes(q) ||
+                    String(stu.lockerNo || "").toLowerCase().includes(q);
+                return matchShift && matchSearch;
+            });
+
+            document.getElementById("catModalCountText").innerText = `Showing ${filtered.length} Student${filtered.length === 1 ? "" : "s"}`;
+
+            const sumPaid = filtered.reduce((s, x) => s + x.calcPaidFee, 0);
+            const sumCollect = filtered.reduce((s, x) => s + x.overdueReceivable + x.duesReceivable, 0);
+            document.getElementById("catModalMoneyText").innerText = `Paid: ${formatINR(sumPaid)} • To Collect: ${formatINR(sumCollect)}`;
+
+            const body = document.getElementById("catModalBody");
+            if (filtered.length === 0) {
+                body.innerHTML = `
+                    <div class="py-10 text-center space-y-1.5 bg-themeWhite rounded-2xl border border-themeBorder">
+                        <i class="fa-solid fa-user-check text-2xl text-emerald-500"></i>
+                        <p class="text-sm font-bold text-themeBlue">No Students Found</p>
+                        <p class="text-xs text-themeMuted">No matching records in this category.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            body.innerHTML = filtered.map(stu => {
+                const isOpenSeat = String(stu.seat || "").trim().toUpperCase() === "OPEN";
+                const seatLabel = isOpenSeat ? "OPEN" : `#${stu.seat}`;
+
+                let expiryPill = `<span class="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-extrabold">Valid (${stu.daysLeft ?? "--"}d left)</span>`;
+                let borderAccent = "border-l-4 border-l-emerald-500";
+
+                if (stu.isExpired) {
+                    const ago = Math.abs(stu.daysLeft);
+                    expiryPill = `<span class="overdue-blink px-2 py-0.5 rounded-md bg-red-600 text-themeWhite text-[10px] font-extrabold">Expired ${ago}d ago</span>`;
+                    borderAccent = "border-l-4 border-l-red-600";
+                } else if (stu.daysLeft !== null && stu.daysLeft <= 2) {
+                    const label = stu.daysLeft === 0 ? "Expires Today" : `Expires in ${stu.daysLeft}d`;
+                    expiryPill = `<span class="px-2 py-0.5 rounded-md bg-rose-100 text-rose-700 border border-rose-300 text-[10px] font-extrabold">${label}</span>`;
+                    borderAccent = "border-l-4 border-l-rose-500";
+                } else if (stu.daysLeft !== null && stu.daysLeft <= 5) {
+                    expiryPill = `<span class="px-2 py-0.5 rounded-md bg-amber-100 text-amber-800 border border-amber-300 text-[10px] font-extrabold">Expires in ${stu.daysLeft}d</span>`;
+                    borderAccent = "border-l-4 border-l-amber-500";
+                } else if (stu.daysLeft !== null && stu.daysLeft <= 7) {
+                    expiryPill = `<span class="px-2 py-0.5 rounded-md bg-sky-100 text-sky-800 border border-sky-300 text-[10px] font-extrabold">Expires in ${stu.daysLeft}d</span>`;
+                    borderAccent = "border-l-4 border-l-sky-500";
+                } else if (stu.calcUnpaidBalance > 0) {
+                    expiryPill = `<span class="px-2 py-0.5 rounded-md bg-orange-100 text-orange-800 border border-orange-300 text-[10px] font-extrabold">Dues: ${formatINR(stu.calcUnpaidBalance)}</span>`;
+                    borderAccent = "border-l-4 border-l-orange-500";
+                }
+
+                const dueLine = stu.isExpired
+                    ? `To Collect: ${formatINR(stu.overdueReceivable)}`
+                    : (stu.calcUnpaidBalance > 0 ? `Pending Dues: ${formatINR(stu.calcUnpaidBalance)}` : `Paid: ${formatINR(stu.calcPaidFee)}`);
+
+                const waMsg = encodeURIComponent(
+                    stu.isExpired
+                        ? `Hello *${stu.name}* (S.NO: ${stu.id}), your membership at *Mahaveer Library* (Seat ${seatLabel}) expired on *${stu.validTill}*. Please renew your fee (${formatINR(stu.overdueReceivable)}) to retain your seat. Thank you!`
+                        : (stu.daysLeft !== null && stu.daysLeft <= 7
+                            ? `Hello *${stu.name}* (S.NO: ${stu.id}), gentle reminder from *Mahaveer Library*: your membership (Seat ${seatLabel}) will expire on *${stu.validTill}* (in ${stu.daysLeft} day${stu.daysLeft === 1 ? "" : "s"}). Please renew on time. Thank you!`
+                            : `Hello *${stu.name}* (S.NO: ${stu.id}), greetings from *Mahaveer Library*! Seat: ${seatLabel} | Valid Till: ${stu.validTill} | Paid: ${formatINR(stu.calcPaidFee)} | Pending Dues: ${formatINR(stu.calcUnpaidBalance)}.`)
+                );
+
+                return `
+                    <div class="bg-themeWhite rounded-2xl border border-themeBorder ${borderAccent} p-3.5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="flex items-start sm:items-center gap-3 min-w-0">
+                            <div class="w-11 h-11 rounded-xl bg-themeBlue text-themeWhite flex flex-col items-center justify-center shrink-0">
+                                <span class="text-[8px] font-bold uppercase opacity-80">Seat</span>
+                                <span class="font-heading text-xs font-extrabold leading-none">${seatLabel}</span>
+                            </div>
+
+                            <div class="min-w-0">
+                                <div class="flex flex-wrap items-center gap-1.5">
+                                    <span class="text-[10px] font-extrabold text-themeMuted">S.NO: ${stu.id}</span>
+                                    <span class="px-1.5 py-0.5 rounded bg-themeSubtle text-themeBlue text-[9px] font-bold">${stu.shiftDisplayName}</span>
+                                    ${expiryPill}
+                                </div>
+                                <h4 class="font-heading text-sm sm:text-base font-extrabold text-themeBlue truncate mt-0.5">${stu.name}</h4>
+                                <p class="text-[11px] text-themeMuted truncate">
+                                    <i class="fa-solid fa-phone text-[9px] mr-1"></i>${stu.phone}
+                                    ${stu.timeLabel ? ` • <span class="font-semibold text-themeAccent">${stu.timeLabel}</span>` : ""}
+                                </p>
+                                <p class="text-[10px] font-bold text-themeText mt-0.5">
+                                    Total: ${formatINR(stu.calcTotalFee)} • Paid: <span class="text-emerald-700">${formatINR(stu.calcPaidFee)}</span> • <span class="${(stu.isExpired || stu.calcUnpaidBalance > 0) ? "text-red-600" : "text-themeMuted"}">${dueLine}</span> • Valid Till: ${stu.validTill || "N/A"}
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <a href="tel:+91${stu.phone}" class="px-2.5 py-1.5 rounded-lg bg-themeSubtle border border-themeBorder text-themeBlue hover:bg-themeBlue hover:text-themeWhite text-[11px] font-bold transition">
+                                <i class="fa-solid fa-phone"></i>
+                            </a>
+                            <a href="https://wa.me/91${stu.phone}?text=${waMsg}" target="_blank" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-themeWhite text-[11px] font-bold transition">
+                                <i class="fa-brands fa-whatsapp mr-1"></i>Remind
+                            </a>
+                            <a href="view-students.html?id=${encodeURIComponent(stu.docId)}" class="px-2.5 py-1.5 rounded-lg bg-themeBlue hover:bg-themeAccent text-themeWhite text-[11px] font-bold transition">
+                                Open <i class="fa-solid fa-arrow-up-right-from-square text-[9px] ml-0.5"></i>
+                            </a>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        // ==================== ENQUIRIES MODAL ====================
+        function openEnquiriesModal() {
+            document.getElementById("enqSearchInput").value = "";
+            renderEnquiriesModalList();
+            const modal = document.getElementById("enquiriesListModal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function closeEnquiriesModal() {
+            const modal = document.getElementById("enquiriesListModal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        function renderEnquiriesModalList() {
+            const q = document.getElementById("enqSearchInput").value.trim().toLowerCase();
+            const body = document.getElementById("enquiriesModalBody");
+
+            const filtered = allEnquiries.filter(enq =>
+                !q ||
+                String(enq.name || "").toLowerCase().includes(q) ||
+                String(enq.phone || "").includes(q) ||
+                String(enq.note || "").toLowerCase().includes(q)
+            );
+
+            if (filtered.length === 0) {
+                body.innerHTML = `
+                    <div class="py-10 text-center space-y-1.5 bg-themeWhite rounded-2xl border border-themeBorder">
+                        <i class="fa-solid fa-address-book text-2xl text-purple-400"></i>
+                        <p class="text-sm font-bold text-themeBlue">No Enquiries Found</p>
+                        <p class="text-xs text-themeMuted">Add walk-in student enquiries from Dashboard or using the form above.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            body.innerHTML = filtered.map(enq => {
+                const waMsg = encodeURIComponent(`Hello *${enq.name}*, thank you for visiting *Mahaveer Library*, Rajendra Nagar, Patna! Let us know when you would like to confirm your study desk.`);
+                return `
+                    <div class="bg-themeWhite rounded-2xl border border-purple-200 p-3.5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-2">
+                                <h4 class="font-heading text-sm font-extrabold text-themeBlue truncate">${enq.name}</h4>
+                                <span class="px-2 py-0.5 rounded bg-purple-50 text-purple-700 text-[10px] font-bold shrink-0">${enq.dateStr || "Recent"}</span>
+                            </div>
+                            <p class="text-xs font-semibold text-themeText mt-0.5">
+                                <i class="fa-solid fa-phone text-purple-600 text-[10px] mr-1"></i>${enq.phone}
+                            </p>
+                            ${enq.note ? `<p class="text-[11px] text-themeMuted mt-1">${enq.note}</p>` : ""}
+                        </div>
+
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <a href="tel:+91${enq.phone}" class="px-2.5 py-1.5 rounded-lg bg-themeBlue text-themeWhite text-[11px] font-bold hover:bg-themeBlueHover transition">
+                                <i class="fa-solid fa-phone mr-1"></i>Call
+                            </a>
+                            <a href="https://wa.me/91${enq.phone}?text=${waMsg}" target="_blank" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 text-themeWhite text-[11px] font-bold hover:bg-emerald-700 transition">
+                                <i class="fa-brands fa-whatsapp mr-1"></i>WhatsApp
+                            </a>
+                            <button type="button" onclick="deleteEnquiryFromSummary('${enq.docId}')" class="px-2.5 py-1.5 rounded-lg bg-red-50 border border-red-200 text-red-600 hover:bg-red-600 hover:text-white text-[11px] font-bold transition cursor-pointer">
+                                <i class="fa-solid fa-trash-can"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        async function saveNewEnquiryFromSummary(e) {
+            e.preventDefault();
+            const name = document.getElementById("quickEnqName").value.trim();
+            const phone = document.getElementById("quickEnqPhone").value.trim();
+            const note = document.getElementById("quickEnqNote").value.trim();
+            const btn = document.getElementById("quickEnqSaveBtn");
+
+            btn.disabled = true;
+            btn.innerText = "Saving...";
+            try {
+                const now = new Date();
+                const enqId = `ENQ_${Date.now()}`;
+                await setDoc(doc(db, "enquiries", enqId), {
+                    id: enqId,
+                    name,
+                    phone,
+                    note,
+                    dateStr: now.toISOString().split("T")[0],
+                    createdAt: now.toISOString()
+                });
+                document.getElementById("summaryQuickEnquiryForm").reset();
+                await loadAndRenderSummary();
+                renderEnquiriesModalList();
+            } catch (err) {
+                console.error("Save enquiry error:", err);
+                alert("Could not save enquiry. Check internet or Firestore rules.");
+            } finally {
+                btn.disabled = false;
+                btn.innerText = "+ Save";
+            }
+        }
+
+        async function deleteEnquiryFromSummary(docId) {
+            if (!confirm("Delete this student enquiry?")) return;
+            try {
+                await deleteDoc(doc(db, "enquiries", docId));
+                await loadAndRenderSummary();
+                renderEnquiriesModalList();
+            } catch (err) {
+                console.error("Delete enquiry error:", err);
+            }
+        }
+
+        // ==================== MONTHLY HISTORY MODAL ====================
+        function getAllMonthsSummaryRows() {
+            const monthSet = new Set([getCurrentMonthKey()]);
+            allStudents.forEach(s => monthSet.add(s.monthKey));
+            Object.keys(savedMonthlySnapshots).forEach(k => monthSet.add(k));
+
+            return [...monthSet]
+                .sort((a, b) => b.localeCompare(a))
+                .map(key => {
+                    const liveList = allStudents.filter(s => s.monthKey === key);
+                    const snap = savedMonthlySnapshots[key];
+
+                    if (liveList.length > 0) {
+                        const m = computeFinancialMetrics(liveList);
+                        return { monthKey: key, label: formatMonthLabel(key), source: "Live", ...m };
+                    }
+                    if (snap) {
+                        return {
+                            monthKey: key,
+                            label: formatMonthLabel(key),
+                            source: "Archived",
+                            totalStudents: snap.totalStudents || 0,
+                            totalFeeAll: snap.totalFeeAll || 0,
+                            collectedMoney: snap.collectedMoney || 0,
+                            totalRemaining: snap.totalRemaining || 0,
+                            overdueCount: snap.overdueCount || 0,
+                            overdueAmount: snap.overdueAmount || 0,
+                            duesCount: snap.duesCount || 0,
+                            duesAmount: snap.duesAmount || 0,
+                            lockerTotal: snap.lockerTotal || 0
+                        };
+                    }
+                    return {
+                        monthKey: key,
+                        label: formatMonthLabel(key),
+                        source: "Live",
+                        totalStudents: 0, totalFeeAll: 0, collectedMoney: 0, totalRemaining: 0,
+                        overdueCount: 0, overdueAmount: 0, duesCount: 0, duesAmount: 0, lockerTotal: 0
+                    };
+                });
+        }
+
+        function openMonthlyHistoryModal() {
+            const rows = getAllMonthsSummaryRows();
+            const body = document.getElementById("monthlyHistoryBody");
+
+            body.innerHTML = rows.map(row => `
+                <div class="bg-themeWhite rounded-2xl border border-themeBorder p-4 shadow-sm space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-themeBorder">
+                        <div class="flex items-center gap-2">
+                            <h4 class="font-heading text-base font-extrabold text-themeBlue">${row.label}</h4>
+                            <span class="px-2 py-0.5 rounded-md bg-themeSubtle border border-themeBorder text-[10px] font-bold text-themeMuted">${row.totalStudents} Students</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button type="button" onclick="selectMonthView('${row.monthKey}'); closeMonthlyHistoryModal();" class="px-3 py-1.5 rounded-lg bg-themeSubtle border border-themeBorder hover:bg-themeBlue hover:text-themeWhite text-themeBlue text-[11px] font-bold transition cursor-pointer">
+                                Open Month
+                            </button>
+                            <button type="button" onclick="downloadSpecificMonthExcel('${row.monthKey}')" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-themeWhite text-[11px] font-bold transition cursor-pointer">
+                                <i class="fa-solid fa-file-excel mr-1"></i>Excel
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-center">
+                        <div class="p-2 rounded-xl bg-themeSubtle">
+                            <span class="block text-[9px] font-bold uppercase text-themeMuted">Total Fee</span>
+                            <span class="font-heading text-sm font-extrabold text-themeBlue">${formatINR(row.totalFeeAll)}</span>
+                        </div>
+                        <div class="p-2 rounded-xl bg-emerald-50">
+                            <span class="block text-[9px] font-bold uppercase text-emerald-700">Collected</span>
+                            <span class="font-heading text-sm font-extrabold text-emerald-700">${formatINR(row.collectedMoney)}</span>
+                        </div>
+                        <div class="p-2 rounded-xl bg-orange-50">
+                            <span class="block text-[9px] font-bold uppercase text-themeAccent">Remaining</span>
+                            <span class="font-heading text-sm font-extrabold text-themeAccent">${formatINR(row.totalRemaining)}</span>
+                        </div>
+                        <div class="p-2 rounded-xl bg-red-50">
+                            <span class="block text-[9px] font-bold uppercase text-red-600">Overdue (${row.overdueCount})</span>
+                            <span class="font-heading text-sm font-extrabold text-red-600">${formatINR(row.overdueAmount)}</span>
+                        </div>
+                        <div class="p-2 rounded-xl bg-amber-50 col-span-2 sm:col-span-1">
+                            <span class="block text-[9px] font-bold uppercase text-amber-800">Pending Dues (${row.duesCount})</span>
+                            <span class="font-heading text-sm font-extrabold text-amber-700">${formatINR(row.duesAmount)}</span>
+                        </div>
+                    </div>
+                </div>
+            `).join("");
+
+            const modal = document.getElementById("monthlyHistoryModal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function closeMonthlyHistoryModal() {
+            const modal = document.getElementById("monthlyHistoryModal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        function selectMonthView(monthKey) {
+            selectedMonthKey = monthKey || "ALL";
+            const select = document.getElementById("monthViewSelect");
+            if (select) select.value = selectedMonthKey;
+            renderAllSummaryCards();
+        }
+
+        // ==================== EXCEL (.XLSX) + CSV FALLBACK EXPORT ====================
+        function buildStudentExcelRow(stu) {
+            return {
+                "S.NO": stu.id || "",
+                "Student Name": stu.name || "",
+                "Mobile": stu.phone || "",
+                "Father Name": stu.father || "",
+                "Exam Goal": stu.exam || "",
+                "Seat": stu.seat || "",
+                "Shift": stu.shiftDisplayName || "",
+                "Study Time": stu.timeLabel || "",
+                "Join Date": stu.joinDate || "",
+                "Valid Till": stu.validTill || "",
+                "Days Left": stu.daysLeft === null ? "" : stu.daysLeft,
+                "Status": stu.isExpired ? "EXPIRED / OVERDUE" : (stu.calcUnpaidBalance > 0 ? "PENDING DUES" : "ACTIVE / PAID"),
+                "Total Fee (INR)": stu.calcTotalFee,
+                "Paid Fee (INR)": stu.calcPaidFee,
+                "Pending Dues (INR)": stu.duesReceivable,
+                "Overdue To Collect (INR)": stu.overdueReceivable,
+                "Payment Mode": stu.payMode || "",
+                "Locker No": stu.hasLocker ? (stu.lockerNo || "Allotted") : "No",
+                "Locker Deposit (INR)": stu.hasLocker ? (Number(stu.lockerDeposit) || 0) : 0,
+                "Address": stu.address || ""
+            };
+        }
+
+        function downloadExcelReport(overrideMonthKey = null) {
+            const targetKey = overrideMonthKey || selectedMonthKey;
+            const targetStudents = getFilteredStudentsForMonth(targetKey);
+            const metrics = computeFinancialMetrics(targetStudents);
+            const monthLabel = formatMonthLabel(targetKey);
+            const fileSlug = targetKey === "ALL" ? `All_Records_${getCurrentMonthKey()}` : targetKey;
+
+            const monthlySummarySheet = getAllMonthsSummaryRows().map(r => ({
+                "Month": r.label,
+                "Month Key": r.monthKey,
+                "Total Students": r.totalStudents,
+                "Total Fee (INR)": r.totalFeeAll,
+                "Collected (INR)": r.collectedMoney,
+                "Total Remaining (INR)": r.totalRemaining,
+                "Overdue Students": r.overdueCount,
+                "Overdue To Collect (INR)": r.overdueAmount,
+                "Pending Dues Students": r.duesCount,
+                "Pending Dues To Collect (INR)": r.duesAmount,
+                "Locker Deposits Held (INR)": r.lockerTotal
+            }));
+
+            const overviewSheet = [
+                { "Metric": "Report Scope", "Value": monthLabel },
+                { "Metric": "Generated On", "Value": new Date().toLocaleString("en-IN") },
+                { "Metric": "Total Students", "Value": metrics.totalStudents },
+                { "Metric": "Active Students", "Value": targetStudents.filter(s => !s.isExpired).length },
+                { "Metric": "Expired / Overdue Students", "Value": metrics.overdueCount },
+                { "Metric": "Expiring in 0–2 Days", "Value": targetStudents.filter(s => s.daysLeft !== null && s.daysLeft >= 0 && s.daysLeft <= 2).length },
+                { "Metric": "Expiring in 3–5 Days", "Value": targetStudents.filter(s => s.daysLeft !== null && s.daysLeft >= 3 && s.daysLeft <= 5).length },
+                { "Metric": "Expiring in 6–7 Days", "Value": targetStudents.filter(s => s.daysLeft !== null && s.daysLeft >= 6 && s.daysLeft <= 7).length },
+                { "Metric": "Pending Dues Students", "Value": metrics.duesCount },
+                { "Metric": "Total Fee (INR)", "Value": metrics.totalFeeAll },
+                { "Metric": "Total Collected (INR)", "Value": metrics.collectedMoney },
+                { "Metric": "Total Remaining To Collect (INR)", "Value": metrics.totalRemaining },
+                { "Metric": "To Collect From Overdue (INR)", "Value": metrics.overdueAmount },
+                { "Metric": "To Collect From Pending Dues (INR)", "Value": metrics.duesAmount },
+                { "Metric": "Refundable Locker Deposits (INR)", "Value": metrics.lockerTotal },
+                { "Metric": "Walk-In Enquiries Count", "Value": allEnquiries.length }
+            ];
+
+            const studentRows = targetStudents.map(buildStudentExcelRow);
+            const pendingRows = targetStudents
+                .filter(s => s.isExpired || s.calcUnpaidBalance > 0)
+                .map(buildStudentExcelRow);
+            const enquiryRows = allEnquiries.map(e => ({
+                "Date": e.dateStr || "",
+                "Visitor Name": e.name || "",
+                "Mobile": e.phone || "",
+                "Note / Shift": e.note || ""
+            }));
+
+            // Real .xlsx workbook using SheetJS
+            if (typeof window.XLSX !== "undefined") {
+                const wb = window.XLSX.utils.book_new();
+                window.XLSX.utils.book_append_sheet(wb, window.XLSX.utils.json_to_sheet(overviewSheet), "Overview");
+                window.XLSX.utils.book_append_sheet(wb, window.XLSX.utils.json_to_sheet(studentRows.length ? studentRows : [{ Info: "No students in this range" }]), "Students");
+                window.XLSX.utils.book_append_sheet(wb, window.XLSX.utils.json_to_sheet(pendingRows.length ? pendingRows : [{ Info: "No overdue or dues" }]), "Overdue & Dues");
+                window.XLSX.utils.book_append_sheet(wb, window.XLSX.utils.json_to_sheet(monthlySummarySheet), "Monthly Ledger");
+                window.XLSX.utils.book_append_sheet(wb, window.XLSX.utils.json_to_sheet(enquiryRows.length ? enquiryRows : [{ Info: "No enquiries" }]), "Enquiries");
+                window.XLSX.writeFile(wb, `Mahaveer_Library_Summary_${fileSlug}.xlsx`);
+                return;
+            }
+
+            // Fallback CSV if SheetJS CDN is blocked offline
+            const headers = Object.keys(studentRows[0] || { "Info": "" });
+            const csvLines = [
+                headers.join(","),
+                ...studentRows.map(r => headers.map(h => `"${String(r[h] ?? "").replace(/"/g, '""')}"`).join(","))
+            ];
+            const blob = new Blob(["\uFEFF" + csvLines.join("\n")], { type: "text/csv;charset=utf-8;" });
+            const link = document.createElement("a");
+            link.href = URL.createObjectURL(blob);
+            link.download = `Mahaveer_Library_Summary_${fileSlug}.csv`;
+            link.click();
+        }
+
+        function downloadSpecificMonthExcel(monthKey) {
+            downloadExcelReport(monthKey);
+        }
+
+        // Expose to window
+        window.openCategoryModal = openCategoryModal;
+        window.closeCategoryModal = closeCategoryModal;
+        window.renderCategoryModalList = renderCategoryModalList;
+        window.openEnquiriesModal = openEnquiriesModal;
+        window.closeEnquiriesModal = closeEnquiriesModal;
+        window.renderEnquiriesModalList = renderEnquiriesModalList;
+        window.saveNewEnquiryFromSummary = saveNewEnquiryFromSummary;
+        window.deleteEnquiryFromSummary = deleteEnquiryFromSummary;
+        window.openMonthlyHistoryModal = openMonthlyHistoryModal;
+        window.closeMonthlyHistoryModal = closeMonthlyHistoryModal;
+        window.selectMonthView = selectMonthView;
+        window.downloadExcelReport = downloadExcelReport;
+        window.downloadSpecificMonthExcel = downloadSpecificMonthExcel;
+
+        window.onclick = function (event) {
+            if (event.target === document.getElementById("categoryListModal")) closeCategoryModal();
+            if (event.target === document.getElementById("enquiriesListModal")) closeEnquiriesModal();
+            if (event.target === document.getElementById("monthlyHistoryModal")) closeMonthlyHistoryModal();
+        };
+
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") {
+                closeCategoryModal();
+                closeEnquiriesModal();
+                closeMonthlyHistoryModal();
+            }
+        });
+
         document.getElementById("refreshSummaryBtn")?.addEventListener("click", loadAndRenderSummary);
 
         setProtectedShellVisible(false);
@@ -366,12 +1419,14 @@
             loadAndRenderSummary();
         });
 
-        window.addEventListener("pageshow", () => {
-            setProtectedShellVisible(false);
-            protectAdminPage(() => {
-                setProtectedShellVisible(true);
-                loadAndRenderSummary();
-            });
+        window.addEventListener("pageshow", (event) => {
+            if (event.persisted) {
+                setProtectedShellVisible(false);
+                protectAdminPage(() => {
+                    setProtectedShellVisible(true);
+                    loadAndRenderSummary();
+                });
+            }
         });
     </script>
 </body>
