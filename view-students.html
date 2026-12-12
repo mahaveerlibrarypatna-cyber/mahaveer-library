@@ -125,7 +125,7 @@
             </div>
 
             <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-                <button type="button" onclick="downloadStudentsExcel()" title="Download Student List in Excel" class="inline-flex items-center justify-center gap-1.5 px-3 sm:px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-themeWhite text-xs font-bold shadow-sm transition cursor-pointer">
+                <button type="button" onclick="openExcelMonthModal()" title="Download Monthly Excel" class="inline-flex items-center justify-center gap-1.5 px-3 sm:px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-themeWhite text-xs font-bold shadow-sm transition cursor-pointer">
                     <i class="fa-solid fa-file-excel"></i>
                     <span class="hidden sm:inline">Download Excel</span>
                     <span class="sm:hidden">Excel</span>
@@ -216,7 +216,7 @@
 
     <!-- ==================== 3. COMPACT FOOTER ==================== -->
     <footer class="bg-themeBlue text-themeWhite border-t-2 border-themeAccent py-3.5 mt-6 w-full">
-        <div class="app-container px-4 sm:px-6 lg:px-10 flex flex-col sm:flex-row justify-between items-center gap-1 text-[11px] text-orange-200 text-center">
+        <div class="app-container px-4 sm:px-6 lg:px-10 flex flex-col sm:flex-row justify-between items-center gap-1 text-[11px] text-indigo-200 text-center">
             <p><strong class="text-themeWhite">Mahaveer Library</strong> • Student Records</p>
             <p>&copy; 2026 Rajendra Nagar, Patna</p>
         </div>
@@ -250,6 +250,61 @@
         </div>
     </div>
 
+    <!-- ==================== 4.5 MONTHLY EXCEL EXPORT MODAL ==================== -->
+    <div id="excelMonthModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-slate-900/75 backdrop-blur-sm p-0 sm:p-5">
+        <div class="bg-themeWhite w-full max-w-lg rounded-t-3xl sm:rounded-3xl border-t-2 sm:border-2 border-emerald-600 shadow-2xl overflow-hidden modal-animate max-h-[88vh] flex flex-col">
+
+            <!-- Modal Header -->
+            <div class="px-5 py-4 bg-emerald-600 text-themeWhite flex items-center justify-between gap-2 shrink-0">
+                <div class="min-w-0">
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-emerald-100 block">Auto-Switches Every 1st of Month</span>
+                    <h3 class="font-heading text-lg font-extrabold flex items-center gap-2 truncate">
+                        <i class="fa-solid fa-file-excel"></i>
+                        <span>Download Monthly Excel</span>
+                    </h3>
+                </div>
+                <button type="button" onclick="closeExcelMonthModal()" aria-label="Close" class="w-8 h-8 rounded-xl bg-white/20 hover:bg-white/30 text-themeWhite flex items-center justify-center text-sm cursor-pointer shrink-0 transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="p-4 sm:p-5 overflow-y-auto space-y-4 flex-1 bg-themeSubtle/40">
+
+                <!-- Quick Month Picker -->
+                <div class="p-4 rounded-2xl bg-themeWhite border border-themeBorder space-y-3 shadow-sm">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <label for="excelMonthSelect" class="text-[11px] font-extrabold uppercase tracking-wider text-themeBlue">
+                            <i class="fa-regular fa-calendar-days text-emerald-600 mr-1"></i> Select Month
+                        </label>
+                        <span id="excelCurrentMonthTag" class="px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[10px] font-extrabold">
+                            Active Month
+                        </span>
+                    </div>
+
+                    <select id="excelMonthSelect" class="w-full px-3.5 py-2.5 rounded-xl border border-themeBorder bg-themeSubtle focus:bg-themeWhite focus:outline-none focus:border-emerald-600 text-sm font-bold text-themeBlue cursor-pointer">
+                        <!-- Populated dynamically -->
+                    </select>
+
+                    <button type="button" onclick="downloadSelectedMonthExcel()" class="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-themeWhite font-heading font-bold text-xs sm:text-sm shadow-sm transition flex items-center justify-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-download"></i>
+                        <span>Download Selected Month (.xlsx)</span>
+                    </button>
+                </div>
+
+                <!-- Month-by-Month Separate Archive List -->
+                <div class="space-y-2">
+                    <div class="flex items-center justify-between px-0.5">
+                        <span class="text-[10px] font-extrabold uppercase tracking-wider text-themeMuted">All Saved Monthly Sheets</span>
+                        <span class="text-[10px] font-semibold text-themeMuted">Separate file per month</span>
+                    </div>
+                    <div id="excelMonthsListBody" class="space-y-2"></div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
     <!-- ==================== 5. FIREBASE + DIRECTORY ENGINE ==================== -->
     <script type="module">
         import {
@@ -257,6 +312,7 @@
             collection,
             doc,
             getDocs,
+            setDoc,
             updateDoc,
             deleteDoc,
             protectAdminPage
@@ -267,6 +323,7 @@
         let studentsCache = [];
         let currentStatusFilter = 'all';
         let activeModalStudentId = null;
+        let monthlyExportsCache = {}; // { "YYYY-MM": { monthKey, monthLabel, students: [...] } }
 
         function cleanPhotoUrl(rawUrl) {
             if (!rawUrl) return "";
@@ -422,6 +479,7 @@
 
             populateDynamicShiftFilter();
             renderStudentsList();
+            syncMonthlyExportArchives();
         }
 
         function initDirectoryPage() {
@@ -702,7 +760,7 @@
                         <p class="text-[10px] text-themeMuted text-right">Mode: <strong class="text-themeText">${stu.payMode || 'Cash'}</strong></p>
                     </div>
 
-                 ${lockerCardHtml}
+                    ${lockerCardHtml}
 
                     <div class="space-y-1.5">
                         <div class="flex items-center justify-between gap-2">
@@ -815,7 +873,7 @@ Thank you!`
                             <div class="col-span-2"><label class="block text-[10px] font-bold uppercase text-themeAccent mb-1">Study Time (e.g. 09:00 AM - 02:00 PM) *</label><input type="text" id="editTimeRange" required value="${getStudentTimeLabel(stu).replace('–', '-')}" class="w-full px-3 py-2 rounded-xl border border-themeAccent bg-white text-xs font-bold text-themeBlue"></div>
                             <div class="col-span-2"><label class="block text-[10px] font-bold uppercase text-themeMuted mb-1">Address</label><input type="text" id="editAddress" value="${stu.address || ''}" class="w-full px-3 py-2 rounded-xl border border-themeBorder bg-white text-xs font-semibold"></div>
                             <div class="col-span-2 pt-2 border-t border-themeBorder space-y-2">
-                                <label class="flex items-center justify-between cursor-pointer"><span class="text-[10px] font-extrabold uppercase text-themeBlue"><i class="fa-solid fa-vault mr-1 text-themeAccent"></i> Personal Locker (Refundable)</span><input type="checkbox" id="editHasLocker" ${stu.hasLocker ? 'checked' : ''} onchange="toggleEditLockerFields()" class="w-4 h-4 accent-orange-600"></label>
+                                <label class="flex items-center justify-between cursor-pointer"><span class="text-[10px] font-extrabold uppercase text-themeBlue"><i class="fa-solid fa-vault mr-1 text-themeAccent"></i> Personal Locker (Refundable)</span><input type="checkbox" id="editHasLocker" ${stu.hasLocker ? 'checked' : ''} onchange="toggleEditLockerFields()" class="w-4 h-4 accent-indigo-600"></label>
                                 <div id="editLockerFields" class="grid grid-cols-2 gap-2 ${stu.hasLocker ? '' : 'hidden'}">
                                     <div><label class="block text-[9px] font-bold uppercase text-themeMuted mb-0.5">Locker No</label><input type="text" id="editLockerNo" value="${stu.lockerNo || ''}" class="w-full px-2.5 py-1.5 rounded-lg border border-themeBorder bg-white text-xs font-bold uppercase"></div>
                                     <div><label class="block text-[9px] font-bold uppercase text-themeMuted mb-0.5">Deposit (₹)</label><input type="number" id="editLockerDeposit" value="${stu.lockerDeposit || 200}" min="0" class="w-full px-2.5 py-1.5 rounded-lg border border-themeBorder bg-white text-xs font-bold text-emerald-700"></div>
@@ -1025,32 +1083,222 @@ Thank you!`
             await loadStudentsFromFirebase();
         }
 
+        // ==================== MONTHLY AUTO-ROLLOVER EXCEL EXPORT ENGINE ====================
+        function getCurrentMonthKey() {
+            const now = new Date();
+            return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+        }
 
-        function downloadStudentsExcel() {
-            const searchQuery = (document.getElementById('searchInput')?.value || '').trim().toLowerCase();
-            const shiftFilter = document.getElementById('shiftFilterSelect')?.value || 'all';
+        function formatMonthLabel(monthKey) {
+            if (!monthKey || monthKey === 'ALL_LIVE') return 'All Current Students (Filtered View)';
+            const [y, m] = String(monthKey).split('-').map(Number);
+            if (!y || !m) return monthKey;
+            return new Date(y, m - 1, 1).toLocaleDateString('en-IN', { month: 'long', year: 'numeric' });
+        }
 
-            const filtered = studentsCache.filter(stu => {
-                const stuShiftUpper = getStudentShiftName(stu);
-                const matchesStatus = currentStatusFilter === 'all' || stu.feeStatus === currentStatusFilter;
-                const matchesShift = shiftFilter === 'all' || stuShiftUpper === shiftFilter;
-                const matchesSearch = !searchQuery ||
-                    String(stu.name || '').toLowerCase().includes(searchQuery) ||
-                    String(stu.seat || '').toLowerCase().includes(searchQuery) ||
-                    String(stu.phone || '').includes(searchQuery) ||
-                    String(stu.id || '').toLowerCase().includes(searchQuery) ||
-                    stuShiftUpper.toLowerCase().includes(searchQuery) ||
-                    getStudentTimeLabel(stu).toLowerCase().includes(searchQuery) ||
-                    String(stu.lockerNo || '').toLowerCase().includes(searchQuery);
-                return matchesStatus && matchesShift && matchesSearch;
+        function getStudentJoinMonthKey(stu) {
+            const raw = stu.joinDate || stu.createdAt || stu.validTill || '';
+            const match = String(raw).match(/^(\d{4}-\d{2})/);
+            return match ? match[1] : getCurrentMonthKey();
+        }
+
+        function serializeStudentForArchive(stu) {
+            return {
+                id: stu.id || "",
+                name: stu.name || "",
+                phone: stu.phone || "",
+                father: stu.father || "",
+                seat: stu.seat || "",
+                shift: stu.shift || "",
+                shiftName: stu.shiftName || "",
+                startTime: stu.startTime || "",
+                endTime: stu.endTime || "",
+                customShiftTime: stu.customShiftTime || "",
+                exam: stu.exam || "",
+                idProof: stu.idProof || "",
+                joinDate: stu.joinDate || "",
+                validTill: stu.validTill || "",
+                feeStatus: stu.feeStatus || "paid",
+                totalFee: Number(stu.totalFee) || 0,
+                paidFee: Number(stu.paidFee) || 0,
+                dueAmount: Number(stu.dueAmount) || 0,
+                payMode: stu.payMode || "Cash",
+                hasLocker: Boolean(stu.hasLocker),
+                lockerNo: stu.lockerNo || "",
+                lockerDeposit: Number(stu.lockerDeposit) || 0,
+                address: stu.address || "",
+                photoUrl: cleanPhotoUrl(stu.photoUrl),
+                aadhaarPhotoUrl: cleanPhotoUrl(stu.aadhaarPhotoUrl)
+            };
+        }
+
+        // Auto-switches to a new monthly sheet on the 1st of every month & keeps past months locked
+        async function syncMonthlyExportArchives() {
+            const currentKey = getCurrentMonthKey();
+            const currentLabel = formatMonthLabel(currentKey);
+
+            // 1. Fetch all previously archived monthly sheets
+            try {
+                const snap = await getDocs(collection(db, "monthly_student_exports"));
+                monthlyExportsCache = {};
+                snap.docs.forEach(d => {
+                    monthlyExportsCache[d.id] = d.data();
+                });
+            } catch (err) {
+                console.warn("Could not read monthly_student_exports:", err.message);
+            }
+
+            // 2. Save/refresh ONLY the active current month (past months stay frozen)
+            const currentSnapshot = {
+                monthKey: currentKey,
+                monthLabel: currentLabel,
+                studentCount: studentsCache.length,
+                updatedAt: new Date().toISOString(),
+                students: studentsCache.map(serializeStudentForArchive)
+            };
+
+            monthlyExportsCache[currentKey] = currentSnapshot;
+
+            try {
+                await setDoc(doc(db, "monthly_student_exports", currentKey), currentSnapshot);
+            } catch (err) {
+                console.warn("Monthly export snapshot save skipped:", err.message);
+            }
+
+            if (!document.getElementById('excelMonthModal')?.classList.contains('hidden')) {
+                renderExcelMonthOptions();
+            }
+        }
+
+        function getAvailableMonthKeys() {
+            const currentKey = getCurrentMonthKey();
+            const keySet = new Set([currentKey]);
+
+            Object.keys(monthlyExportsCache).forEach(k => {
+                if (/^\d{4}-\d{2}$/.test(k)) keySet.add(k);
+            });
+            studentsCache.forEach(stu => {
+                const mk = getStudentJoinMonthKey(stu);
+                if (/^\d{4}-\d{2}$/.test(mk)) keySet.add(mk);
             });
 
-            if (filtered.length === 0) {
-                alert("No students found to export.");
+            return [...keySet].sort((a, b) => b.localeCompare(a));
+        }
+
+        function getStudentsListForMonth(monthKey) {
+            const currentKey = getCurrentMonthKey();
+            if (monthKey === 'ALL_LIVE' || monthKey === currentKey) {
+                return studentsCache;
+            }
+            const archived = monthlyExportsCache[monthKey];
+            if (archived && Array.isArray(archived.students) && archived.students.length > 0) {
+                return archived.students;
+            }
+            return studentsCache.filter(stu => getStudentJoinMonthKey(stu) === monthKey);
+        }
+
+        function renderExcelMonthOptions() {
+            const currentKey = getCurrentMonthKey();
+            const keys = getAvailableMonthKeys();
+            const select = document.getElementById('excelMonthSelect');
+            const listBody = document.getElementById('excelMonthsListBody');
+            const tag = document.getElementById('excelCurrentMonthTag');
+
+            if (tag) {
+                tag.innerText = `Current: ${formatMonthLabel(currentKey)}`;
+            }
+
+            if (select) {
+                select.innerHTML = keys.map(k => {
+                    const label = formatMonthLabel(k);
+                    const count = getStudentsListForMonth(k).length;
+                    const suffix = k === currentKey ? ' (Current Month)' : '';
+                    return `<option value="${k}">${label}${suffix} — ${count} Students</option>`;
+                }).join('') + `<option value="ALL_LIVE">All Current Students (Filtered View) — ${studentsCache.length} Total</option>`;
+            }
+
+            if (listBody) {
+                listBody.innerHTML = keys.map(k => {
+                    const isCurrent = k === currentKey;
+                    const list = getStudentsListForMonth(k);
+                    const isArchived = !isCurrent && Boolean(monthlyExportsCache[k]?.students?.length);
+                    const badgeHtml = isCurrent
+                        ? `<span class="px-2 py-0.5 rounded-md bg-emerald-50 border border-emerald-200 text-emerald-700 text-[9px] font-extrabold uppercase">Current • Live</span>`
+                        : (isArchived
+                            ? `<span class="px-2 py-0.5 rounded-md bg-themeSubtle border border-themeBorder text-themeBlue text-[9px] font-extrabold uppercase">Saved Record</span>`
+                            : `<span class="px-2 py-0.5 rounded-md bg-themeSubtle border border-themeBorder text-themeMuted text-[9px] font-bold uppercase">By Join Date</span>`);
+
+                    return `
+                        <div class="p-3 rounded-xl bg-themeWhite border ${isCurrent ? 'border-emerald-300' : 'border-themeBorder'} flex items-center justify-between gap-2 shadow-sm">
+                            <div class="min-w-0">
+                                <div class="flex flex-wrap items-center gap-1.5">
+                                    <span class="font-heading text-xs sm:text-sm font-extrabold text-themeBlue">${formatMonthLabel(k)}</span>
+                                    ${badgeHtml}
+                                </div>
+                                <p class="text-[11px] text-themeMuted mt-0.5">${list.length} student${list.length === 1 ? '' : 's'} in this month</p>
+                            </div>
+                            <button type="button" onclick="downloadStudentsExcel('${k}')" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-themeWhite text-[11px] font-bold transition cursor-pointer shrink-0 flex items-center gap-1.5">
+                                <i class="fa-solid fa-file-excel"></i>
+                                <span>Excel</span>
+                            </button>
+                        </div>
+                    `;
+                }).join('');
+            }
+        }
+
+        function openExcelMonthModal() {
+            renderExcelMonthOptions();
+            const modal = document.getElementById('excelMonthModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            syncMonthlyExportArchives();
+        }
+
+        function closeExcelMonthModal() {
+            const modal = document.getElementById('excelMonthModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function downloadSelectedMonthExcel() {
+            const chosenKey = document.getElementById('excelMonthSelect')?.value || getCurrentMonthKey();
+            downloadStudentsExcel(chosenKey);
+        }
+
+        function downloadStudentsExcel(monthKey = null) {
+            const targetKey = monthKey || getCurrentMonthKey();
+            let exportList = [];
+
+            if (targetKey === 'ALL_LIVE') {
+                const searchQuery = (document.getElementById('searchInput')?.value || '').trim().toLowerCase();
+                const shiftFilter = document.getElementById('shiftFilterSelect')?.value || 'all';
+
+                exportList = studentsCache.filter(stu => {
+                    const stuShiftUpper = getStudentShiftName(stu);
+                    const matchesStatus = currentStatusFilter === 'all' || stu.feeStatus === currentStatusFilter;
+                    const matchesShift = shiftFilter === 'all' || stuShiftUpper === shiftFilter;
+                    const matchesSearch = !searchQuery ||
+                        String(stu.name || '').toLowerCase().includes(searchQuery) ||
+                        String(stu.seat || '').toLowerCase().includes(searchQuery) ||
+                        String(stu.phone || '').includes(searchQuery) ||
+                        String(stu.id || '').toLowerCase().includes(searchQuery) ||
+                        stuShiftUpper.toLowerCase().includes(searchQuery) ||
+                        getStudentTimeLabel(stu).toLowerCase().includes(searchQuery) ||
+                        String(stu.lockerNo || '').toLowerCase().includes(searchQuery);
+                    return matchesStatus && matchesShift && matchesSearch;
+                });
+            } else {
+                exportList = getStudentsListForMonth(targetKey);
+            }
+
+            if (exportList.length === 0) {
+                alert(`No student records found for ${formatMonthLabel(targetKey)}.`);
                 return;
             }
 
-            const studentRows = filtered.map(stu => {
+            const studentRows = exportList.map(stu => {
+                const effectiveStatus = stu.feeStatus || computeEffectiveStatus(stu);
                 const isOpenSeat = String(stu.seat || '').trim().toUpperCase() === 'OPEN';
                 const paidFee = Number(stu.paidFee) || 0;
                 const dueAmount = Number(stu.dueAmount) || 0;
@@ -1058,9 +1306,9 @@ Thank you!`
                     ? (Number(stu.totalFee) || 0)
                     : (paidFee + dueAmount);
 
-                const statusLabel = stu.feeStatus === 'overdue'
+                const statusLabel = effectiveStatus === 'overdue'
                     ? 'OVERDUE'
-                    : (stu.feeStatus === 'dues' ? 'DUES PENDING' : 'PAID');
+                    : (effectiveStatus === 'dues' ? 'DUES PENDING' : 'PAID');
 
                 return {
                     "S.NO": stu.id || "",
@@ -1088,9 +1336,11 @@ Thank you!`
                 };
             });
 
-            const todayStr = new Date().toISOString().split('T')[0];
-            const filterTag = currentStatusFilter !== 'all' ? `_${currentStatusFilter.toUpperCase()}` : '';
-            const fileNameBase = `Mahaveer_Library_Students${filterTag}_${todayStr}`;
+            const monthTitle = formatMonthLabel(targetKey);
+            const fileSlug = targetKey === 'ALL_LIVE'
+                ? `All_Filtered_${new Date().toISOString().split('T')[0]}`
+                : monthTitle.replace(/\s+/g, '_');
+            const fileNameBase = `Mahaveer_Library_Students_${fileSlug}`;
 
             if (typeof window.XLSX !== 'undefined') {
                 const wb = window.XLSX.utils.book_new();
@@ -1098,30 +1348,13 @@ Thank you!`
                 // Sheet 1: Full Student Directory
                 const wsStudents = window.XLSX.utils.json_to_sheet(studentRows);
                 wsStudents['!cols'] = [
-                    { wch: 8 },  // S.NO
-                    { wch: 22 }, // Student Name
-                    { wch: 15 }, // Mobile Number
-                    { wch: 20 }, // Father Name
-                    { wch: 12 }, // Seat No
-                    { wch: 14 }, // Shift
-                    { wch: 22 }, // Study Time
-                    { wch: 16 }, // Exam Goal
-                    { wch: 18 }, // ID Proof
-                    { wch: 13 }, // Joining Date
-                    { wch: 13 }, // Valid Till
-                    { wch: 14 }, // Fee Status
-                    { wch: 15 }, // Total Fee
-                    { wch: 14 }, // Paid Fee
-                    { wch: 17 }, // Pending Dues
-                    { wch: 14 }, // Payment Mode
-                    { wch: 14 }, // Locker Allotted
-                    { wch: 12 }, // Locker No
-                    { wch: 18 }, // Locker Deposit
-                    { wch: 28 }, // Address
-                    { wch: 30 }, // Profile Photo Link
-                    { wch: 30 }  // Aadhaar Photo Link
+                    { wch: 8 }, { wch: 22 }, { wch: 15 }, { wch: 20 }, { wch: 12 },
+                    { wch: 14 }, { wch: 22 }, { wch: 16 }, { wch: 18 }, { wch: 13 },
+                    { wch: 13 }, { wch: 14 }, { wch: 15 }, { wch: 14 }, { wch: 17 },
+                    { wch: 14 }, { wch: 14 }, { wch: 12 }, { wch: 18 }, { wch: 28 },
+                    { wch: 30 }, { wch: 30 }
                 ];
-                window.XLSX.utils.book_append_sheet(wb, wsStudents, "Students");
+                window.XLSX.utils.book_append_sheet(wb, wsStudents, targetKey === 'ALL_LIVE' ? 'Students' : targetKey);
 
                 // Sheet 2: Quick Totals Summary
                 const totalFeeSum = studentRows.reduce((s, r) => s + r["Total Fee (INR)"], 0);
@@ -1131,23 +1364,23 @@ Thank you!`
 
                 const summaryRows = [
                     { "Field": "Library Name", "Details": LIB_NAME },
+                    { "Field": "Report Month", "Details": monthTitle },
                     { "Field": "Exported On", "Details": new Date().toLocaleString("en-IN") },
-                    { "Field": "Status Filter Applied", "Details": currentStatusFilter.toUpperCase() },
-                    { "Field": "Shift Filter Applied", "Details": shiftFilter.toUpperCase() },
-                    { "Field": "Total Students Exported", "Details": filtered.length },
-                    { "Field": "Paid Students", "Details": filtered.filter(s => s.feeStatus === 'paid').length },
-                    { "Field": "Dues Pending Students", "Details": filtered.filter(s => s.feeStatus === 'dues').length },
-                    { "Field": "Overdue Students", "Details": filtered.filter(s => s.feeStatus === 'overdue').length },
+                    { "Field": "Total Students", "Details": exportList.length },
+                    { "Field": "Paid Students", "Details": studentRows.filter(r => r["Fee Status"] === 'PAID').length },
+                    { "Field": "Dues Pending Students", "Details": studentRows.filter(r => r["Fee Status"] === 'DUES PENDING').length },
+                    { "Field": "Overdue Students", "Details": studentRows.filter(r => r["Fee Status"] === 'OVERDUE').length },
                     { "Field": "Total Fee (INR)", "Details": totalFeeSum },
                     { "Field": "Total Paid (INR)", "Details": totalPaidSum },
                     { "Field": "Total Pending Dues (INR)", "Details": totalDuesSum },
                     { "Field": "Total Locker Deposits Held (INR)", "Details": totalLockerSum }
                 ];
                 const wsSummary = window.XLSX.utils.json_to_sheet(summaryRows);
-                wsSummary['!cols'] = [{ wch: 30 }, { wch: 26 }];
+                wsSummary['!cols'] = [{ wch: 30 }, { wch: 28 }];
                 window.XLSX.utils.book_append_sheet(wb, wsSummary, "Summary");
 
                 window.XLSX.writeFile(wb, `${fileNameBase}.xlsx`);
+                closeExcelMonthModal();
                 return;
             }
 
@@ -1164,9 +1397,14 @@ Thank you!`
             link.href = URL.createObjectURL(blob);
             link.download = `${fileNameBase}.csv`;
             link.click();
+            closeExcelMonthModal();
         }
 
+        // Expose Functions to Window
         window.setStatusFilter = setStatusFilter;
+        window.openExcelMonthModal = openExcelMonthModal;
+        window.closeExcelMonthModal = closeExcelMonthModal;
+        window.downloadSelectedMonthExcel = downloadSelectedMonthExcel;
         window.downloadStudentsExcel = downloadStudentsExcel;
         window.renderStudentsList = renderStudentsList;
         window.openStudentDetailModal = openStudentDetailModal;
@@ -1185,7 +1423,15 @@ Thank you!`
 
         window.onclick = function (event) {
             if (event.target === document.getElementById('studentDetailModal')) closeStudentModal();
+            if (event.target === document.getElementById('excelMonthModal')) closeExcelMonthModal();
         };
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeStudentModal();
+                closeExcelMonthModal();
+            }
+        });
 
         protectAdminPage(() => {
             initDirectoryPage();
