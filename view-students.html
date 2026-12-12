@@ -9,6 +9,9 @@
     <!-- Tailwind CSS Framework -->
     <script src="https://cdn.tailwindcss.com"></script>
 
+    <!-- SheetJS for Excel (.xlsx) Export -->
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+
     <!-- Google Fonts: Plus Jakarta Sans & Inter -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 
@@ -121,7 +124,12 @@
                 </div>
             </div>
 
-            <div class="flex items-center gap-2 shrink-0">
+            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                <button type="button" onclick="downloadStudentsExcel()" title="Download Student List in Excel" class="inline-flex items-center justify-center gap-1.5 px-3 sm:px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-themeWhite text-xs font-bold shadow-sm transition cursor-pointer">
+                    <i class="fa-solid fa-file-excel"></i>
+                    <span class="hidden sm:inline">Download Excel</span>
+                    <span class="sm:hidden">Excel</span>
+                </button>
                 <a href="add-student.html" class="inline-flex items-center justify-center gap-1.5 px-3 sm:px-4 py-2 rounded-xl bg-themeAccent text-themeWhite text-xs font-bold hover:bg-themeAccentHover shadow-sm transition">
                     <i class="fa-solid fa-user-plus"></i>
                     <span>Add</span>
@@ -1017,7 +1025,149 @@ Thank you!`
             await loadStudentsFromFirebase();
         }
 
+
+        function downloadStudentsExcel() {
+            const searchQuery = (document.getElementById('searchInput')?.value || '').trim().toLowerCase();
+            const shiftFilter = document.getElementById('shiftFilterSelect')?.value || 'all';
+
+            const filtered = studentsCache.filter(stu => {
+                const stuShiftUpper = getStudentShiftName(stu);
+                const matchesStatus = currentStatusFilter === 'all' || stu.feeStatus === currentStatusFilter;
+                const matchesShift = shiftFilter === 'all' || stuShiftUpper === shiftFilter;
+                const matchesSearch = !searchQuery ||
+                    String(stu.name || '').toLowerCase().includes(searchQuery) ||
+                    String(stu.seat || '').toLowerCase().includes(searchQuery) ||
+                    String(stu.phone || '').includes(searchQuery) ||
+                    String(stu.id || '').toLowerCase().includes(searchQuery) ||
+                    stuShiftUpper.toLowerCase().includes(searchQuery) ||
+                    getStudentTimeLabel(stu).toLowerCase().includes(searchQuery) ||
+                    String(stu.lockerNo || '').toLowerCase().includes(searchQuery);
+                return matchesStatus && matchesShift && matchesSearch;
+            });
+
+            if (filtered.length === 0) {
+                alert("No students found to export.");
+                return;
+            }
+
+            const studentRows = filtered.map(stu => {
+                const isOpenSeat = String(stu.seat || '').trim().toUpperCase() === 'OPEN';
+                const paidFee = Number(stu.paidFee) || 0;
+                const dueAmount = Number(stu.dueAmount) || 0;
+                const totalFee = (stu.totalFee !== undefined && stu.totalFee !== null && stu.totalFee !== '')
+                    ? (Number(stu.totalFee) || 0)
+                    : (paidFee + dueAmount);
+
+                const statusLabel = stu.feeStatus === 'overdue'
+                    ? 'OVERDUE'
+                    : (stu.feeStatus === 'dues' ? 'DUES PENDING' : 'PAID');
+
+                return {
+                    "S.NO": stu.id || "",
+                    "Student Name": stu.name || "",
+                    "Mobile Number": stu.phone || "",
+                    "Father Name": stu.father || "",
+                    "Seat No": isOpenSeat ? "OPEN SEAT" : String(stu.seat || ""),
+                    "Shift": getStudentShiftName(stu),
+                    "Study Time": getStudentTimeLabel(stu),
+                    "Exam Goal": stu.exam || "",
+                    "ID Proof": stu.idProof || "",
+                    "Joining Date": stu.joinDate || "",
+                    "Valid Till": stu.validTill || "",
+                    "Fee Status": statusLabel,
+                    "Total Fee (INR)": totalFee,
+                    "Paid Fee (INR)": paidFee,
+                    "Pending Dues (INR)": dueAmount,
+                    "Payment Mode": stu.payMode || "Cash",
+                    "Locker Allotted": stu.hasLocker ? "Yes" : "No",
+                    "Locker No": stu.hasLocker ? (stu.lockerNo || "Allotted") : "",
+                    "Locker Deposit (INR)": stu.hasLocker ? (Number(stu.lockerDeposit) || 0) : 0,
+                    "Address": stu.address || "",
+                    "Profile Photo Link": cleanPhotoUrl(stu.photoUrl),
+                    "Aadhaar Photo Link": cleanPhotoUrl(stu.aadhaarPhotoUrl)
+                };
+            });
+
+            const todayStr = new Date().toISOString().split('T')[0];
+            const filterTag = currentStatusFilter !== 'all' ? `_${currentStatusFilter.toUpperCase()}` : '';
+            const fileNameBase = `Mahaveer_Library_Students${filterTag}_${todayStr}`;
+
+            if (typeof window.XLSX !== 'undefined') {
+                const wb = window.XLSX.utils.book_new();
+
+                // Sheet 1: Full Student Directory
+                const wsStudents = window.XLSX.utils.json_to_sheet(studentRows);
+                wsStudents['!cols'] = [
+                    { wch: 8 },  // S.NO
+                    { wch: 22 }, // Student Name
+                    { wch: 15 }, // Mobile Number
+                    { wch: 20 }, // Father Name
+                    { wch: 12 }, // Seat No
+                    { wch: 14 }, // Shift
+                    { wch: 22 }, // Study Time
+                    { wch: 16 }, // Exam Goal
+                    { wch: 18 }, // ID Proof
+                    { wch: 13 }, // Joining Date
+                    { wch: 13 }, // Valid Till
+                    { wch: 14 }, // Fee Status
+                    { wch: 15 }, // Total Fee
+                    { wch: 14 }, // Paid Fee
+                    { wch: 17 }, // Pending Dues
+                    { wch: 14 }, // Payment Mode
+                    { wch: 14 }, // Locker Allotted
+                    { wch: 12 }, // Locker No
+                    { wch: 18 }, // Locker Deposit
+                    { wch: 28 }, // Address
+                    { wch: 30 }, // Profile Photo Link
+                    { wch: 30 }  // Aadhaar Photo Link
+                ];
+                window.XLSX.utils.book_append_sheet(wb, wsStudents, "Students");
+
+                // Sheet 2: Quick Totals Summary
+                const totalFeeSum = studentRows.reduce((s, r) => s + r["Total Fee (INR)"], 0);
+                const totalPaidSum = studentRows.reduce((s, r) => s + r["Paid Fee (INR)"], 0);
+                const totalDuesSum = studentRows.reduce((s, r) => s + r["Pending Dues (INR)"], 0);
+                const totalLockerSum = studentRows.reduce((s, r) => s + r["Locker Deposit (INR)"], 0);
+
+                const summaryRows = [
+                    { "Field": "Library Name", "Details": LIB_NAME },
+                    { "Field": "Exported On", "Details": new Date().toLocaleString("en-IN") },
+                    { "Field": "Status Filter Applied", "Details": currentStatusFilter.toUpperCase() },
+                    { "Field": "Shift Filter Applied", "Details": shiftFilter.toUpperCase() },
+                    { "Field": "Total Students Exported", "Details": filtered.length },
+                    { "Field": "Paid Students", "Details": filtered.filter(s => s.feeStatus === 'paid').length },
+                    { "Field": "Dues Pending Students", "Details": filtered.filter(s => s.feeStatus === 'dues').length },
+                    { "Field": "Overdue Students", "Details": filtered.filter(s => s.feeStatus === 'overdue').length },
+                    { "Field": "Total Fee (INR)", "Details": totalFeeSum },
+                    { "Field": "Total Paid (INR)", "Details": totalPaidSum },
+                    { "Field": "Total Pending Dues (INR)", "Details": totalDuesSum },
+                    { "Field": "Total Locker Deposits Held (INR)", "Details": totalLockerSum }
+                ];
+                const wsSummary = window.XLSX.utils.json_to_sheet(summaryRows);
+                wsSummary['!cols'] = [{ wch: 30 }, { wch: 26 }];
+                window.XLSX.utils.book_append_sheet(wb, wsSummary, "Summary");
+
+                window.XLSX.writeFile(wb, `${fileNameBase}.xlsx`);
+                return;
+            }
+
+            // Fallback CSV if offline
+            const headers = Object.keys(studentRows[0]);
+            const csvLines = [
+                headers.join(','),
+                ...studentRows.map(row =>
+                    headers.map(h => `"${String(row[h] ?? '').replace(/"/g, '""')}"`).join(',')
+                )
+            ];
+            const blob = new Blob(["\uFEFF" + csvLines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = `${fileNameBase}.csv`;
+            link.click();
+        }
+
         window.setStatusFilter = setStatusFilter;
+        window.downloadStudentsExcel = downloadStudentsExcel;
         window.renderStudentsList = renderStudentsList;
         window.openStudentDetailModal = openStudentDetailModal;
         window.closeStudentModal = closeStudentModal;
