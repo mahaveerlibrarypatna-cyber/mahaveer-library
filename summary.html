@@ -651,7 +651,7 @@
             return { total, paid, unpaidBalance };
         }
 
-        function enrichStudent(raw, docId) {
+       function enrichStudent(raw, docId) {
             const daysLeft = getDaysUntilExpiry(raw);
             const isExpired = daysLeft !== null && daysLeft < 0;
             const bill = getStudentBillingNumbers(raw);
@@ -661,11 +661,29 @@
             if (isExpired) feeStatus = "overdue";
             else if (hasPendingDues) feeStatus = "dues";
 
-            // Receivable logic:
-            // - Expired student: if unpaid balance exists, collect unpaid balance; if already paid last cycle, collect renewal fee (totalFee)
-            // - Active student with dues: collect unpaidBalance
-            const overdueReceivable = isExpired ? (bill.unpaidBalance > 0 ? bill.unpaidBalance : bill.total) : 0;
-            const duesReceivable = (!isExpired && hasPendingDues) ? bill.unpaidBalance : 0;
+            let calcPaidFee = 0;
+            let overdueReceivable = 0;
+            let duesReceivable = 0;
+            let calcTotalFee = 0;
+
+            if (isExpired) {
+                if (hasPendingDues) {
+                    // Expired with partial balance still unpaid from the record
+                    calcPaidFee = bill.paid;
+                    overdueReceivable = bill.unpaidBalance;
+                    calcTotalFee = calcPaidFee + overdueReceivable;
+                } else {
+                    // Expired after completing previous paid cycle -> renewal due now (not counted in current Collected)
+                    calcPaidFee = 0;
+                    overdueReceivable = bill.total;
+                    calcTotalFee = overdueReceivable;
+                }
+            } else {
+                // Active student
+                calcPaidFee = bill.paid;
+                duesReceivable = bill.unpaidBalance;
+                calcTotalFee = calcPaidFee + duesReceivable;
+            }
 
             return {
                 ...raw,
@@ -677,8 +695,8 @@
                 monthKey: getStudentMonthKey(raw),
                 shiftDisplayName: getStudentShiftName(raw),
                 timeLabel: getStudentTimeLabel(raw),
-                calcTotalFee: bill.total,
-                calcPaidFee: bill.paid,
+                calcTotalFee,
+                calcPaidFee,
                 calcUnpaidBalance: bill.unpaidBalance,
                 overdueReceivable,
                 duesReceivable
