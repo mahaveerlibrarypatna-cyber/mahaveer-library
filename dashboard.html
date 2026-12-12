@@ -354,56 +354,97 @@
 
             <div class="p-3 sm:p-5 overflow-y-auto flex-1 space-y-3.5">
 
-                <!-- Shift Filter Bar & Color Guide -->
-                <div class="rounded-2xl bg-themeSubtle/80 border border-themeBorder p-3 sm:p-3.5 space-y-2.5">
+                <!-- 3-Mode Map Controls: ALL | TIME SEARCH (AM/PM) | SHIFT SEARCH -->
+                <div class="rounded-2xl bg-themeSubtle/80 border border-themeBorder p-3 sm:p-3.5 space-y-3">
                     <div class="flex flex-wrap items-center justify-between gap-2">
-                        <span class="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-themeBlue">
-                            <i class="fa-regular fa-clock text-themeAccent mr-1"></i> Select Shift View
-                        </span>
+                        <div class="inline-flex items-center gap-1.5 bg-themeWhite p-1 rounded-xl border border-themeBorder">
+                            <button type="button" id="modeBtnAll" onclick="setMapViewMode('all')" class="px-3 py-1.5 rounded-lg bg-themeBlue text-themeWhite text-[11px] font-extrabold transition cursor-pointer">
+                                <i class="fa-solid fa-border-all mr-1"></i>All Seats
+                            </button>
+                            <button type="button" id="modeBtnTime" onclick="setMapViewMode('time')" class="px-3 py-1.5 rounded-lg text-themeBlue hover:bg-themeSubtle text-[11px] font-extrabold transition cursor-pointer">
+                                <i class="fa-regular fa-clock mr-1"></i>Time Search
+                            </button>
+                            <button type="button" id="modeBtnShift" onclick="setMapViewMode('shift')" class="px-3 py-1.5 rounded-lg text-themeBlue hover:bg-themeSubtle text-[11px] font-extrabold transition cursor-pointer">
+                                <i class="fa-solid fa-magnifying-glass mr-1"></i>Shift Search
+                            </button>
+                        </div>
+
                         <div id="mapFilterLegend" class="flex flex-wrap items-center gap-2.5 text-[10px] font-bold">
-                            <span class="flex items-center gap-1 text-themeBlue"><i class="w-2.5 h-2.5 rounded-xs bg-themeWhite border border-themeBlue inline-block"></i>All Free</span>
-                            <span class="flex items-center gap-1 text-themeAccent"><i class="w-2.5 h-2.5 rounded-xs bg-themeAccent inline-block"></i>Shift Free (Partial)</span>
-                            <span class="flex items-center gap-1 text-red-600"><i class="w-2.5 h-2.5 rounded-xs bg-red-600 inline-block"></i>Full Booked</span>
+                            <span class="flex items-center gap-1 text-themeBlue"><i class="w-2.5 h-2.5 rounded-xs bg-themeWhite border border-themeBlue inline-block"></i>Empty</span>
+                            <span class="flex items-center gap-1 text-themeAccent"><i class="w-2.5 h-2.5 rounded-xs bg-themeAccent inline-block"></i>Time Free (6AM–9PM)</span>
+                            <span class="flex items-center gap-1 text-red-600"><i class="w-2.5 h-2.5 rounded-xs bg-red-600 inline-block"></i>Full (6AM–9PM)</span>
                         </div>
                     </div>
 
-                    <!-- Shift Buttons -->
-                    <div class="grid grid-cols-2 sm:grid-cols-5 gap-1.5 sm:gap-2">
-                        <button type="button" onclick="setMapShiftFilter('all', this)" class="map-shift-btn px-2.5 py-2 rounded-xl border-2 border-themeBlue bg-themeBlue text-themeWhite text-left transition cursor-pointer shadow-2xs">
-                            <span class="map-btn-title block text-[11px] font-extrabold leading-tight text-themeWhite">All Shifts</span>
-                            <span class="map-btn-sub block text-[9px] font-semibold text-amber-200 mt-0.5">Full overview</span>
-                        </button>
-                        <button type="button" onclick="setMapShiftFilter('morning', this)" class="map-shift-btn px-2.5 py-2 rounded-xl border border-themeBorder bg-themeWhite text-themeBlue hover:border-themeAccent text-left transition cursor-pointer">
-                            <span class="map-btn-title block text-[11px] font-extrabold leading-tight text-themeBlue">Morning</span>
-                            <span class="map-btn-sub block text-[9px] font-medium text-themeMuted mt-0.5">06 AM – 11 AM</span>
-                        </button>
-                        <button type="button" onclick="setMapShiftFilter('afternoon', this)" class="map-shift-btn px-2.5 py-2 rounded-xl border border-themeBorder bg-themeWhite text-themeBlue hover:border-themeAccent text-left transition cursor-pointer">
-                            <span class="map-btn-title block text-[11px] font-extrabold leading-tight text-themeBlue">Afternoon</span>
-                            <span class="map-btn-sub block text-[9px] font-medium text-themeMuted mt-0.5">11 AM – 04 PM</span>
-                        </button>
-                        <button type="button" onclick="setMapShiftFilter('evening', this)" class="map-shift-btn px-2.5 py-2 rounded-xl border border-themeBorder bg-themeWhite text-themeBlue hover:border-themeAccent text-left transition cursor-pointer">
-                            <span class="map-btn-title block text-[11px] font-extrabold leading-tight text-themeBlue">Evening</span>
-                            <span class="map-btn-sub block text-[9px] font-medium text-themeMuted mt-0.5">04 PM – 09 PM</span>
-                        </button>
-                        <button type="button" onclick="setMapShiftFilter('custom', this)" class="map-shift-btn col-span-2 sm:col-span-1 px-2.5 py-2 rounded-xl border border-dashed border-themeAccent bg-themeWhite text-themeBlue hover:bg-themeLightBlue/40 text-left transition cursor-pointer">
-                            <span class="map-btn-title block text-[11px] font-extrabold leading-tight text-themeBlue"><i class="fa-solid fa-sliders text-themeAccent mr-1"></i>Custom</span>
-                            <span class="map-btn-sub block text-[9px] font-medium text-themeMuted mt-0.5">Check custom hours</span>
-                        </button>
+                    <!-- MODE 2 PANEL: TIME RANGE SEARCH (AM/PM) -->
+                    <div id="mapTimeSearchPanel" class="hidden pt-2.5 border-t border-themeBorder/80 space-y-2.5">
+                        <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end">
+                            <div class="sm:col-span-5 space-y-1">
+                                <span class="block text-[9px] font-extrabold uppercase text-themeMuted">From Time</span>
+                                <div class="grid grid-cols-3 gap-1.5">
+                                    <select id="mapSearchStartH" onchange="applyMapTimeSearch()" class="px-2 py-1.5 rounded-lg border border-themeBorder bg-themeWhite text-xs font-extrabold text-themeBlue">
+                                        <option value="1">01</option><option value="2">02</option><option value="3">03</option><option value="4">04</option>
+                                        <option value="5">05</option><option value="6" selected>06</option><option value="7">07</option><option value="8">08</option>
+                                        <option value="9">09</option><option value="10">10</option><option value="11">11</option><option value="12">12</option>
+                                    </select>
+                                    <select id="mapSearchStartM" onchange="applyMapTimeSearch()" class="px-2 py-1.5 rounded-lg border border-themeBorder bg-themeWhite text-xs font-extrabold text-themeBlue">
+                                        <option value="00" selected>00</option><option value="15">15</option><option value="30">30</option><option value="45">45</option>
+                                    </select>
+                                    <select id="mapSearchStartMer" onchange="applyMapTimeSearch()" class="px-2 py-1.5 rounded-lg border border-themeBorder bg-themeBlue text-themeWhite text-xs font-extrabold">
+                                        <option value="AM" selected>AM</option><option value="PM">PM</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="sm:col-span-5 space-y-1">
+                                <span class="block text-[9px] font-extrabold uppercase text-themeMuted">To Time</span>
+                                <div class="grid grid-cols-3 gap-1.5">
+                                    <select id="mapSearchEndH" onchange="applyMapTimeSearch()" class="px-2 py-1.5 rounded-lg border border-themeBorder bg-themeWhite text-xs font-extrabold text-themeBlue">
+                                        <option value="1">01</option><option value="2">02</option><option value="3">03</option><option value="4">04</option>
+                                        <option value="5">05</option><option value="6">06</option><option value="7">07</option><option value="8">08</option>
+                                        <option value="9">09</option><option value="10">10</option><option value="11" selected>11</option><option value="12">12</option>
+                                    </select>
+                                    <select id="mapSearchEndM" onchange="applyMapTimeSearch()" class="px-2 py-1.5 rounded-lg border border-themeBorder bg-themeWhite text-xs font-extrabold text-themeBlue">
+                                        <option value="00" selected>00</option><option value="15">15</option><option value="30">30</option><option value="45">45</option>
+                                    </select>
+                                    <select id="mapSearchEndMer" onchange="applyMapTimeSearch()" class="px-2 py-1.5 rounded-lg border border-themeBorder bg-themeBlue text-themeWhite text-xs font-extrabold">
+                                        <option value="AM" selected>AM</option><option value="PM">PM</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="sm:col-span-2">
+                                <span id="mapTimeResultCount" class="block text-center px-2.5 py-2 rounded-lg bg-themeWhite border border-themeBorder text-[10px] font-extrabold text-themeAccent">
+                                    181 Free
+                                </span>
+                            </div>
+                        </div>
                     </div>
 
-                    <!-- Custom Shift Time Picker -->
-                    <div id="mapCustomTimeBar" class="hidden pt-2 border-t border-themeBorder/80 grid grid-cols-2 sm:grid-cols-12 gap-2 items-center">
-                        <div class="sm:col-span-4">
-                            <label for="mapCustomStart" class="block text-[9px] font-bold uppercase text-themeMuted mb-0.5">From Time</label>
-                            <input type="time" id="mapCustomStart" value="09:00" onchange="onMapCustomTimeChange()" class="w-full px-2.5 py-1.5 rounded-lg border border-themeBorder bg-themeWhite text-xs font-bold text-themeBlue focus:outline-none focus:border-themeAccent">
+                    <!-- MODE 3 PANEL: SHIFT NAME SEARCH WITH AUTO-SUGGESTIONS & SPELL FIX -->
+                    <div id="mapShiftSearchPanel" class="hidden pt-2.5 border-t border-themeBorder/80 space-y-2">
+                        <div class="flex items-center gap-2">
+                            <input
+                                type="text"
+                                id="mapShiftSearchInput"
+                                oninput="onMapShiftSearchInput()"
+                                onkeydown="if(event.key==='Enter'){ event.preventDefault(); applyMapShiftSearch(); }"
+                                placeholder="Type shift name (e.g. MORNING, AFTERNOON, FULL DAY, NIGHT)..."
+                                class="flex-1 min-w-0 px-3 py-2 rounded-xl border border-themeBorder bg-themeWhite focus:outline-none focus:border-themeAccent text-xs font-extrabold text-themeBlue uppercase"
+                            >
+                            <button type="button" onclick="applyMapShiftSearch()" class="px-3.5 py-2 rounded-xl bg-themeAccent hover:bg-themeAccentHover text-themeWhite text-xs font-bold cursor-pointer shrink-0">
+                                Search
+                            </button>
+                            <button type="button" onclick="clearMapShiftSearch()" class="px-3 py-2 rounded-xl bg-themeWhite border border-themeBorder text-themeMuted hover:text-themeBlue text-xs font-bold cursor-pointer shrink-0">
+                                Clear
+                            </button>
                         </div>
-                        <div class="sm:col-span-4">
-                            <label for="mapCustomEnd" class="block text-[9px] font-bold uppercase text-themeMuted mb-0.5">To Time</label>
-                            <input type="time" id="mapCustomEnd" value="14:00" onchange="onMapCustomTimeChange()" class="w-full px-2.5 py-1.5 rounded-lg border border-themeBorder bg-themeWhite text-xs font-bold text-themeBlue focus:outline-none focus:border-themeAccent">
-                        </div>
-                        <div class="col-span-2 sm:col-span-4 text-[10px] font-semibold text-themeMuted sm:pt-3">
-                            Checks overlap with all booked shifts
-                        </div>
+
+                        <!-- Live Suggestions Chips -->
+                        <div id="mapShiftSuggestions" class="flex flex-wrap items-center gap-1.5"></div>
+
+                        <!-- Auto-Corrected Match Info -->
+                        <div id="mapShiftStatusLine" class="hidden text-[11px] font-bold text-themeBlue"></div>
                     </div>
                 </div>
 
@@ -587,9 +628,19 @@
         let selectedSeatInspector = null;
         let activeFeeModalType = 'overdue';
         let activeModalStudentId = null;
-        let mapShiftFilter = 'all';
-        let mapCustomStartVal = '09:00';
-        let mapCustomEndVal = '14:00';
+        const STANDARD_SHIFTS = ["MORNING", "AFTERNOON", "EVENING", "FULL DAY", "NIGHT", "DOUBLE SHIFT", "CUSTOM"];
+        const SHIFT_ALIASES = {
+            "MRNG": "MORNING", "MOR": "MORNING", "MORN": "MORNING", "MORINING": "MORNING", "MORNIG": "MORNING", "MORINIG": "MORNING",
+            "AFT": "AFTERNOON", "AFTR": "AFTERNOON", "AFTERNON": "AFTERNOON", "AFTRNOON": "AFTERNOON", "NOON": "AFTERNOON",
+            "EVE": "EVENING", "EVNG": "EVENING", "EVNING": "EVENING", "EVENIG": "EVENING",
+            "FULL": "FULL DAY", "FULLDAY": "FULL DAY", "FULDAY": "FULL DAY", "FUL DAY": "FULL DAY", "24HR": "FULL DAY", "24X7": "FULL DAY",
+            "NGHT": "NIGHT", "NITE": "NIGHT", "NIGT": "NIGHT",
+            "DBL": "DOUBLE SHIFT", "DOUBLE": "DOUBLE SHIFT", "DUBBLE": "DOUBLE SHIFT"
+        };
+
+        let mapViewMode = 'all'; // 'all' | 'time' | 'shift'
+        let mapShiftSearchActiveTerm = '';
+        let mapShiftMatchedSeats = new Set();
 
         function cleanPhotoUrl(rawUrl) {
             if (!rawUrl) return "";
@@ -628,12 +679,9 @@
         }
 
         function getShiftDisplay(stu, full = false) {
-            if (stu.shift === 'custom') {
-                return stu.customShiftTime ? `Custom (${stu.customShiftTime})` : 'Custom Shift';
-            }
-            const shiftObj = LIB_SETTINGS.shifts.find(sh => sh.id === stu.shift);
-            if (!shiftObj) return stu.shift;
-            return full ? `${shiftObj.name} (${shiftObj.time})` : shiftObj.name;
+            const name = getStudentShiftName(stu);
+            const time = getStudentTimeLabel(stu);
+            return full ? `${name} (${time})` : name;
         }
 
         // 5-Day Grace Period & Expiry Info for both Overdue and Dues
@@ -694,19 +742,196 @@
             };
         }
 
+       function levenshtein(a, b) {
+            const m = a.length, n = b.length;
+            const dp = Array.from({ length: m + 1 }, () => Array(n + 1).fill(0));
+            for (let i = 0; i <= m; i++) dp[i][0] = i;
+            for (let j = 0; j <= n; j++) dp[0][j] = j;
+            for (let i = 1; i <= m; i++) {
+                for (let j = 1; j <= n; j++) {
+                    const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+                    dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost);
+                }
+            }
+            return dp[m][n];
+        }
+
+        function getAllUniqueShiftNames() {
+            const fromDb = studentsCache
+                .map(s => getStudentShiftName(s))
+                .filter(Boolean);
+            return [...new Set([...STANDARD_SHIFTS, ...fromDb])];
+        }
+
+        function fixShiftSpelling(rawInput) {
+            const cleaned = String(rawInput || "").trim().toUpperCase().replace(/\s+/g, " ");
+            if (!cleaned) return { corrected: "", wasFixed: false };
+            if (SHIFT_ALIASES[cleaned]) {
+                return { corrected: SHIFT_ALIASES[cleaned], wasFixed: SHIFT_ALIASES[cleaned] !== cleaned };
+            }
+            const candidates = getAllUniqueShiftNames();
+            if (candidates.includes(cleaned)) return { corrected: cleaned, wasFixed: false };
+
+            let bestMatch = cleaned;
+            let bestDist = Infinity;
+            for (const cand of candidates) {
+                const dist = levenshtein(cleaned, cand);
+                const maxAllowed = cand.length >= 6 ? 2 : 1;
+                if (dist <= maxAllowed && dist < bestDist) {
+                    bestDist = dist;
+                    bestMatch = cand;
+                }
+            }
+            return { corrected: bestMatch, wasFixed: bestMatch !== cleaned };
+        }
+
+        function toMinutes12h(hour, min, mer) {
+            let h = parseInt(hour, 10) || 12;
+            const m = parseInt(min, 10) || 0;
+            const ap = String(mer || "AM").toUpperCase();
+            if (ap === "PM" && h < 12) h += 12;
+            if (ap === "AM" && h === 12) h = 0;
+            return h * 60 + m;
+        }
+
+        function formatMinutes12h(totalMin) {
+            const norm = ((totalMin % 1440) + 1440) % 1440;
+            let h = Math.floor(norm / 60);
+            const m = norm % 60;
+            const ap = h >= 12 ? "PM" : "AM";
+            h = h % 12 || 12;
+            return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")} ${ap}`;
+        }
+
+        function parseCustomShiftRange(text) {
+            if (!text) return null;
+            const matches = String(text).match(/(\d{1,2})(?::(\d{2}))?\s*(am|pm)?/gi);
+            if (!matches || matches.length < 2) return null;
+
+            const toMin = (token) => {
+                const m = token.trim().match(/(\d{1,2})(?::(\d{2}))?\s*(am|pm)?/i);
+                if (!m) return null;
+                let hr = parseInt(m[1], 10);
+                const mn = parseInt(m[2] || "0", 10);
+                const mer = (m[3] || "").toLowerCase();
+                if (mer === "pm" && hr < 12) hr += 12;
+                if (mer === "am" && hr === 12) hr = 0;
+                return hr * 60 + mn;
+            };
+
+            const start = toMin(matches[0]);
+            const end = toMin(matches[1]);
+            if (start === null || end === null) return null;
+            return [start, end];
+        }
+
+        function getStudentShiftName(stu) {
+            const raw = String(stu.shiftName || stu.shift || "").trim().toUpperCase();
+            if (raw === "FULLDAY") return "FULL DAY";
+            return raw || "CUSTOM";
+        }
+
+        function getStudentTimeRange(stu) {
+            if (typeof stu.startMin === "number" && typeof stu.endMin === "number") {
+                return [stu.startMin, stu.endMin];
+            }
+            if (stu.customShiftTime) {
+                const parsed = parseCustomShiftRange(stu.customShiftTime);
+                if (parsed) return parsed;
+            }
+            const sh = String(stu.shift || "").toLowerCase();
+            if (sh === "morning") return [360, 660];
+            if (sh === "afternoon") return [660, 960];
+            if (sh === "evening") return [960, 1260];
+            if (sh === "fullday" || sh === "full day") return [0, 1440];
+            return null;
+        }
+
+        function getStudentTimeLabel(stu) {
+            if (stu.startTime && stu.endTime) return `${stu.startTime} – ${stu.endTime}`;
+            if (stu.customShiftTime) return stu.customShiftTime;
+            const r = getStudentTimeRange(stu);
+            if (r) {
+                if (r[0] === 0 && r[1] === 1440) return "Open 24 Hours";
+                return `${formatMinutes12h(r[0])} – ${formatMinutes12h(r[1])}`;
+            }
+            return "Time Not Set";
+        }
+
+        function toTimeSegments(start, end) {
+            if (start === end) return [[0, 1440]];
+            if (start < end) return [[start, end]];
+            return [[start, 1440], [0, end]];
+        }
+
+        function rangesOverlap(s1, e1, s2, e2) {
+            const segs1 = toTimeSegments(s1, e1);
+            const segs2 = toTimeSegments(s2, e2);
+            for (const [a, b] of segs1) {
+                for (const [c, d] of segs2) {
+                    if (a < d && c < b) return true;
+                }
+            }
+            return false;
+        }
+
+        // Library daytime window: 6:00 AM (360) to 9:00 PM (1260)
+        function getDaytimeCoverage6to9(occupants) {
+            const DAY_START = 360;  // 06:00 AM
+            const DAY_END   = 1260; // 09:00 PM
+            const clipped = [];
+
+            for (const occ of occupants) {
+                const r = getStudentTimeRange(occ);
+                if (!r) continue;
+                const segs = toTimeSegments(r[0], r[1]);
+                for (const [a, b] of segs) {
+                    const cs = Math.max(DAY_START, a);
+                    const ce = Math.min(DAY_END, b);
+                    if (cs < ce) clipped.push([cs, ce]);
+                }
+            }
+
+            if (clipped.length === 0) {
+                return { isFull: false, freeSlots: [[DAY_START, DAY_END]] };
+            }
+
+            clipped.sort((x, y) => x[0] - y[0]);
+            const merged = [clipped[0]];
+            for (let i = 1; i < clipped.length; i++) {
+                const prev = merged[merged.length - 1];
+                if (clipped[i][0] <= prev[1]) {
+                    prev[1] = Math.max(prev[1], clipped[i][1]);
+                } else {
+                    merged.push(clipped[i]);
+                }
+            }
+
+            const freeSlots = [];
+            let cursor = DAY_START;
+            for (const [a, b] of merged) {
+                if (a > cursor) freeSlots.push([cursor, a]);
+                cursor = Math.max(cursor, b);
+            }
+            if (cursor < DAY_END) freeSlots.push([cursor, DAY_END]);
+
+            return { isFull: freeSlots.length === 0, freeSlots };
+        }
+
         function getSeatState(seatNum) {
             const code = String(seatNum);
             const seatOccupants = studentsCache.filter(s => String(s.seat || '').trim() === code);
-            if (seatOccupants.length === 0) return { status: 'free', hasAlert: false, occupants: [] };
+            if (seatOccupants.length === 0) {
+                return { status: 'free', hasAlert: false, occupants: [], freeSlots: [[360, 1260]] };
+            }
 
             const hasAlert = seatOccupants.some(s => s.feeStatus === 'overdue' || s.feeStatus === 'dues');
-            const hasFullDay = seatOccupants.some(s => s.shift === 'fullday');
-            const regularShiftsCount = 3;
+            const cov = getDaytimeCoverage6to9(seatOccupants);
 
-            if (hasFullDay || seatOccupants.length >= regularShiftsCount) {
-                return { status: 'full', hasAlert, occupants: seatOccupants };
+            if (cov.isFull) {
+                return { status: 'full', hasAlert, occupants: seatOccupants, freeSlots: [] };
             }
-            return { status: 'partial', hasAlert, occupants: seatOccupants };
+            return { status: 'partial', hasAlert, occupants: seatOccupants, freeSlots: cov.freeSlots };
         }
 
         function refreshDashboardKPIs() {
@@ -734,6 +959,7 @@
             const modal = document.getElementById('seatMapModal');
             modal.classList.remove('hidden');
             modal.classList.add('flex');
+            renderShiftSuggestions('');
             renderOwnerSeatMap();
             loadStudentsFromFirebase();
         }
@@ -744,151 +970,158 @@
             modal.classList.remove('flex');
         }
 
-        function hhmmToMinutes(timeStr) {
-            if (!timeStr || !timeStr.includes(':')) return null;
-            const [h, m] = timeStr.split(':').map(Number);
-            if (isNaN(h) || isNaN(m)) return null;
-            return h * 60 + m;
-        }
-
-        function parseCustomShiftRange(text) {
-            if (!text) return null;
-            const matches = String(text).match(/(\d{1,2})(?::(\d{2}))?\s*(am|pm)?/gi);
-            if (!matches || matches.length < 2) return null;
-
-            const toMin = (token) => {
-                const m = token.trim().match(/(\d{1,2})(?::(\d{2}))?\s*(am|pm)?/i);
-                if (!m) return null;
-                let hr = parseInt(m[1], 10);
-                const min = parseInt(m[2] || '0', 10);
-                const mer = (m[3] || '').toLowerCase();
-                if (mer === 'pm' && hr < 12) hr += 12;
-                if (mer === 'am' && hr === 12) hr = 0;
-                return hr * 60 + min;
+        function getMapSearchTimeData() {
+            const sh = document.getElementById('mapSearchStartH')?.value || '6';
+            const sm = document.getElementById('mapSearchStartM')?.value || '00';
+            const smer = document.getElementById('mapSearchStartMer')?.value || 'AM';
+            const eh = document.getElementById('mapSearchEndH')?.value || '11';
+            const em = document.getElementById('mapSearchEndM')?.value || '00';
+            const emer = document.getElementById('mapSearchEndMer')?.value || 'AM';
+            return {
+                startMin: toMinutes12h(sh, sm, smer),
+                endMin: toMinutes12h(eh, em, emer),
+                startStr: `${String(sh).padStart(2,'0')}:${sm} ${smer}`,
+                endStr: `${String(eh).padStart(2,'0')}:${em} ${emer}`
             };
-
-            const start = toMin(matches[0]);
-            const end = toMin(matches[1]);
-            if (start === null || end === null) return null;
-            return [start, end];
         }
 
-        function toTimeSegments(start, end) {
-            if (start === end) return [[0, 1440]];
-            if (start < end) return [[start, end]];
-            return [[start, 1440], [0, end]];
-        }
+        function isSeatBookedInSearchedTime(seatNum) {
+            const code = String(seatNum);
+            const occupants = studentsCache.filter(s => String(s.seat || '').trim() === code);
+            if (occupants.length === 0) return false;
 
-        function rangesOverlap(s1, e1, s2, e2) {
-            const segs1 = toTimeSegments(s1, e1);
-            const segs2 = toTimeSegments(s2, e2);
-            for (const [a, b] of segs1) {
-                for (const [c, d] of segs2) {
-                    if (a < d && c < b) return true;
+            const q = getMapSearchTimeData();
+            for (const occ of occupants) {
+                const r = getStudentTimeRange(occ);
+                if (r && rangesOverlap(q.startMin, q.endMin, r[0], r[1])) {
+                    return true;
                 }
             }
             return false;
         }
 
-        function getStudentTimeRange(stu) {
-            if (stu.shift === 'morning')   return [360, 660];
-            if (stu.shift === 'afternoon') return [660, 960];
-            if (stu.shift === 'evening')   return [960, 1260];
-            if (stu.shift === 'fullday')   return [0, 1440];
-            if (stu.shift === 'custom')    return parseCustomShiftRange(stu.customShiftTime);
-            return null;
-        }
+        function setMapViewMode(mode) {
+            mapViewMode = mode;
 
-        function getSelectedFilterRange() {
-            if (mapShiftFilter === 'morning')   return [360, 660];
-            if (mapShiftFilter === 'afternoon') return [660, 960];
-            if (mapShiftFilter === 'evening')   return [960, 1260];
-            if (mapShiftFilter === 'custom') {
-                const s = hhmmToMinutes(mapCustomStartVal);
-                const e = hhmmToMinutes(mapCustomEndVal);
-                if (s !== null && e !== null) return [s, e];
-            }
-            return null;
-        }
+            const activeCls = 'px-3 py-1.5 rounded-lg bg-themeBlue text-themeWhite text-[11px] font-extrabold transition cursor-pointer';
+            const idleCls   = 'px-3 py-1.5 rounded-lg text-themeBlue hover:bg-themeSubtle text-[11px] font-extrabold transition cursor-pointer';
 
-        // Returns 'all_free' (White), 'shift_available' (Orange Blink), or 'shift_booked' (Red)
-        function getSeatShiftFilterStatus(seatNum) {
-            const code = String(seatNum);
-            const occupants = studentsCache.filter(s => String(s.seat || '').trim() === code);
+            document.getElementById('modeBtnAll').className = mode === 'all' ? activeCls : idleCls;
+            document.getElementById('modeBtnTime').className = mode === 'time' ? activeCls : idleCls;
+            document.getElementById('modeBtnShift').className = mode === 'shift' ? activeCls : idleCls;
 
-            // Completely empty seat -> White
-            if (occupants.length === 0) return 'all_free';
-
-            // Full-day or all 3 regular shifts booked -> Red
-            if (occupants.some(s => s.shift === 'fullday') || occupants.length >= 3) {
-                return 'shift_booked';
-            }
-
-            const filterRange = getSelectedFilterRange();
-
-            for (const occ of occupants) {
-                if (mapShiftFilter !== 'custom' && occ.shift === mapShiftFilter) {
-                    return 'shift_booked';
-                }
-                if (filterRange) {
-                    const occRange = getStudentTimeRange(occ);
-                    if (occRange && rangesOverlap(filterRange[0], filterRange[1], occRange[0], occRange[1])) {
-                        return 'shift_booked';
-                    }
-                }
-            }
-
-            // Partially booked seat where selected shift is AVAILABLE -> Orange Blink
-            return 'shift_available';
-        }
-
-        function setMapShiftFilter(shiftId, btnEl) {
-            mapShiftFilter = shiftId;
-
-            document.querySelectorAll('.map-shift-btn').forEach(btn => {
-                btn.className = 'map-shift-btn px-2.5 py-2 rounded-xl border border-themeBorder bg-themeWhite text-themeBlue hover:border-themeAccent text-left transition cursor-pointer';
-                const titleEl = btn.querySelector('.map-btn-title');
-                const subEl = btn.querySelector('.map-btn-sub');
-                if (titleEl) titleEl.className = 'map-btn-title block text-[11px] font-extrabold leading-tight text-themeBlue';
-                if (subEl) subEl.className = 'map-btn-sub block text-[9px] font-medium text-themeMuted mt-0.5';
-            });
-
-            if (btnEl) {
-                btnEl.className = 'map-shift-btn px-2.5 py-2 rounded-xl border-2 border-themeBlue bg-themeBlue text-themeWhite text-left transition cursor-pointer shadow-2xs';
-                const titleEl = btnEl.querySelector('.map-btn-title');
-                const subEl = btnEl.querySelector('.map-btn-sub');
-                if (titleEl) titleEl.className = 'map-btn-title block text-[11px] font-extrabold leading-tight text-themeWhite';
-                if (subEl) subEl.className = 'map-btn-sub block text-[9px] font-semibold text-amber-200 mt-0.5';
-            }
-
-            const customBar = document.getElementById('mapCustomTimeBar');
-            if (customBar) {
-                customBar.classList.toggle('hidden', shiftId !== 'custom');
-            }
+            document.getElementById('mapTimeSearchPanel').classList.toggle('hidden', mode !== 'time');
+            document.getElementById('mapShiftSearchPanel').classList.toggle('hidden', mode !== 'shift');
 
             const legend = document.getElementById('mapFilterLegend');
-            if (legend) {
-                if (shiftId === 'all') {
-                    legend.innerHTML = `
-                        <span class="flex items-center gap-1 text-themeBlue"><i class="w-2.5 h-2.5 rounded-xs bg-themeWhite border border-themeBlue inline-block"></i>All Free</span>
-                        <span class="flex items-center gap-1 text-themeAccent"><i class="w-2.5 h-2.5 rounded-xs bg-themeAccent inline-block"></i>Shift Free (Partial)</span>
-                        <span class="flex items-center gap-1 text-red-600"><i class="w-2.5 h-2.5 rounded-xs bg-red-600 inline-block"></i>Full Booked</span>
-                    `;
-                } else {
-                    legend.innerHTML = `
-                        <span class="flex items-center gap-1 text-themeBlue"><i class="w-2.5 h-2.5 rounded-xs bg-themeWhite border border-themeBlue inline-block"></i>Empty Seat</span>
-                        <span class="flex items-center gap-1 text-themeAccent"><i class="w-2.5 h-2.5 rounded-xs bg-themeAccent orange-blink inline-block"></i>Selected Shift Free</span>
-                        <span class="flex items-center gap-1 text-red-600"><i class="w-2.5 h-2.5 rounded-xs bg-red-600 inline-block"></i>Shift / Full Booked</span>
-                    `;
-                }
+            if (mode === 'all') {
+                legend.innerHTML = `
+                    <span class="flex items-center gap-1 text-themeBlue"><i class="w-2.5 h-2.5 rounded-xs bg-themeWhite border border-themeBlue inline-block"></i>Empty</span>
+                    <span class="flex items-center gap-1 text-themeAccent"><i class="w-2.5 h-2.5 rounded-xs bg-themeAccent inline-block"></i>Time Free (6AM–9PM)</span>
+                    <span class="flex items-center gap-1 text-red-600"><i class="w-2.5 h-2.5 rounded-xs bg-red-600 inline-block"></i>Full (6AM–9PM)</span>
+                `;
+            } else if (mode === 'time') {
+                legend.innerHTML = `
+                    <span class="flex items-center gap-1 text-themeAccent"><i class="w-2.5 h-2.5 rounded-xs bg-themeAccent orange-blink inline-block"></i>Free in Searched Time</span>
+                    <span class="flex items-center gap-1 text-red-600"><i class="w-2.5 h-2.5 rounded-xs bg-red-600 inline-block"></i>Booked in Searched Time</span>
+                `;
+                applyMapTimeSearch();
+                return;
+            } else {
+                legend.innerHTML = `
+                    <span class="flex items-center gap-1 text-themeAccent"><i class="w-2.5 h-2.5 rounded-xs bg-themeAccent orange-blink inline-block"></i>Matching Shift Seat</span>
+                    <span class="flex items-center gap-1 text-themeMuted"><i class="w-2.5 h-2.5 rounded-xs bg-themeWhite border border-themeBorder inline-block"></i>Other Seats</span>
+                `;
+                renderShiftSuggestions(document.getElementById('mapShiftSearchInput')?.value || '');
             }
 
             renderOwnerSeatMap();
         }
 
-        function onMapCustomTimeChange() {
-            mapCustomStartVal = document.getElementById('mapCustomStart')?.value || '09:00';
-            mapCustomEndVal = document.getElementById('mapCustomEnd')?.value || '14:00';
+        function applyMapTimeSearch() {
+            let freeCount = 0;
+            for (let i = 1; i <= 181; i++) {
+                if (!isSeatBookedInSearchedTime(i)) freeCount++;
+            }
+            const countEl = document.getElementById('mapTimeResultCount');
+            if (countEl) countEl.innerText = `${freeCount} / 181 Free`;
+            renderOwnerSeatMap();
+        }
+
+        function renderShiftSuggestions(rawVal) {
+            const box = document.getElementById('mapShiftSuggestions');
+            if (!box) return;
+            const query = String(rawVal || '').trim().toUpperCase();
+            const allNames = getAllUniqueShiftNames();
+
+            const filtered = query
+                ? allNames.filter(name => name.includes(query) || levenshtein(query, name) <= 2)
+                : allNames;
+
+            box.innerHTML = filtered.slice(0, 8).map(name => `
+                <button type="button" onclick="selectMapShiftSuggestion('${name}')" class="px-2.5 py-1 rounded-lg bg-themeWhite hover:bg-themeBlue hover:text-themeWhite border border-themeBorder text-[10px] font-extrabold text-themeBlue transition cursor-pointer">
+                    ${name}
+                </button>
+            `).join('');
+        }
+
+        function onMapShiftSearchInput() {
+            const el = document.getElementById('mapShiftSearchInput');
+            const pos = el.selectionStart;
+            el.value = el.value.toUpperCase();
+            try { el.setSelectionRange(pos, pos); } catch (_) {}
+            renderShiftSuggestions(el.value);
+            if (!el.value.trim()) {
+                mapShiftSearchActiveTerm = '';
+                mapShiftMatchedSeats.clear();
+                document.getElementById('mapShiftStatusLine').classList.add('hidden');
+                renderOwnerSeatMap();
+            } else {
+                applyMapShiftSearch(false);
+            }
+        }
+
+        function selectMapShiftSuggestion(val) {
+            document.getElementById('mapShiftSearchInput').value = val;
+            applyMapShiftSearch(true);
+        }
+
+        function applyMapShiftSearch(replaceInputText = true) {
+            const inputEl = document.getElementById('mapShiftSearchInput');
+            const statusLine = document.getElementById('mapShiftStatusLine');
+            const raw = inputEl.value.trim();
+
+            if (!raw) {
+                clearMapShiftSearch();
+                return;
+            }
+
+            const { corrected, wasFixed } = fixShiftSpelling(raw);
+            if (replaceInputText && wasFixed) {
+                inputEl.value = corrected;
+            }
+            mapShiftSearchActiveTerm = corrected;
+
+            const matchedStudents = studentsCache.filter(stu => {
+                const sName = getStudentShiftName(stu);
+                return sName === corrected || sName.includes(corrected);
+            });
+
+            mapShiftMatchedSeats = new Set(matchedStudents.map(s => String(s.seat || '').trim().toUpperCase()));
+
+            statusLine.classList.remove('hidden');
+            const fixNote = wasFixed ? ` (auto-corrected from "${raw.toUpperCase()}")` : '';
+            statusLine.innerHTML = `Showing <span class="text-themeAccent">${matchedStudents.length}</span> student${matchedStudents.length === 1 ? '' : 's'} on <span class="text-themeAccent">${mapShiftMatchedSeats.size}</span> seat${mapShiftMatchedSeats.size === 1 ? '' : 's'} for <strong>${corrected}</strong>${fixNote}`;
+
+            renderOwnerSeatMap();
+        }
+
+        function clearMapShiftSearch() {
+            document.getElementById('mapShiftSearchInput').value = '';
+            mapShiftSearchActiveTerm = '';
+            mapShiftMatchedSeats.clear();
+            document.getElementById('mapShiftStatusLine').classList.add('hidden');
+            renderShiftSuggestions('');
             renderOwnerSeatMap();
         }
 
@@ -900,8 +1133,9 @@
             return `
                 <div class="${wrapperClass}">
                     ${seatArray.map(num => {
+                        const code = String(num);
                         const state = getSeatState(num);
-                        const isSelected = String(selectedSeatInspector) === String(num);
+                        const isSelected = String(selectedSeatInspector) === code;
                         const isPremium = isPremiumRow || PREMIUM_SEATS.has(num);
                         const isLarge = LARGE_SEATS.has(num);
 
@@ -911,12 +1145,9 @@
 
                         let isLightBg = true;
 
-                        if (mapShiftFilter === 'all') {
+                        if (mapViewMode === 'all') {
                             const blinkClass = state.hasAlert ? 'overdue-blink' : '';
                             if (state.status === 'free') {
-                                colorClass = isPremium
-                                    ? 'bg-gradient-to-b from-white to-amber-50 border-[1.5px] border-amber-400 text-amber-900 hover:border-amber-600 shadow-2xs'
-                                    : 'bg-themeWhite border border-themeBlue/40 text-themeBlue hover:border-themeBlue';
                                 isLightBg = true;
                             } else if (state.status === 'partial') {
                                 colorClass = `bg-themeAccent border border-themeAccent text-themeWhite shadow-2xs ${blinkClass}`;
@@ -925,20 +1156,33 @@
                                 colorClass = `bg-red-600 border border-red-700 text-themeWhite shadow-xs ${blinkClass}`;
                                 isLightBg = false;
                             }
-                        } else {
-                            const filteredStatus = getSeatShiftFilterStatus(num);
-                            const alertBlink = state.hasAlert ? 'overdue-blink' : '';
-                            if (filteredStatus === 'all_free') {
-                                colorClass = isPremium
-                                    ? 'bg-gradient-to-b from-white to-amber-50 border-[1.5px] border-amber-400 text-amber-900 hover:border-amber-600 shadow-2xs'
-                                    : 'bg-themeWhite border border-themeBlue/40 text-themeBlue hover:border-themeBlue';
-                                isLightBg = true;
-                            } else if (filteredStatus === 'shift_available') {
-                                colorClass = 'bg-themeAccent border border-themeAccent text-themeWhite shadow-2xs orange-blink';
+                        } else if (mapViewMode === 'time') {
+                            const booked = isSeatBookedInSearchedTime(num);
+                            if (booked) {
+                                colorClass = 'bg-red-600 border border-red-700 text-themeWhite';
                                 isLightBg = false;
                             } else {
-                                colorClass = `bg-red-600 border border-red-700 text-themeWhite ${alertBlink}`;
+                                // Free in searched time -> Orange Blinking (NOT white)
+                                colorClass = 'bg-themeAccent border border-themeAccent text-themeWhite shadow-2xs orange-blink';
                                 isLightBg = false;
+                            }
+                        } else if (mapViewMode === 'shift') {
+                            if (mapShiftSearchActiveTerm) {
+                                if (mapShiftMatchedSeats.has(code)) {
+                                    colorClass = 'bg-themeAccent border-2 border-themeBlue text-themeWhite shadow-xs orange-blink';
+                                    isLightBg = false;
+                                } else {
+                                    colorClass = 'bg-themeWhite/60 border border-themeBorder/70 text-themeMuted/60';
+                                    isLightBg = true;
+                                }
+                            } else {
+                                if (state.status === 'partial') {
+                                    colorClass = 'bg-themeAccent border border-themeAccent text-themeWhite';
+                                    isLightBg = false;
+                                } else if (state.status === 'full') {
+                                    colorClass = 'bg-red-600 border border-red-700 text-themeWhite';
+                                    isLightBg = false;
+                                }
                             }
                         }
 
@@ -1106,6 +1350,15 @@
             const badge = document.getElementById('inspectorStatusBadge');
             const body = document.getElementById('inspectorBody');
 
+            // Build pre-filled Assign link (includes searched time if Time Search mode is open)
+            let assignHref = `add-student.html?seat=${encodeURIComponent(seatCode)}`;
+            if (mapViewMode === 'time') {
+                const q = getMapSearchTimeData();
+                assignHref += `&start=${encodeURIComponent(q.startStr)}&end=${encodeURIComponent(q.endStr)}`;
+            } else if (mapViewMode === 'shift' && mapShiftSearchActiveTerm) {
+                assignHref += `&shift=${encodeURIComponent(mapShiftSearchActiveTerm)}`;
+            }
+
             if (String(seatCode || '').trim().toUpperCase() === 'OPEN') {
                 const openStudents = studentsCache.filter(s => String(s.seat || '').trim().toUpperCase() === 'OPEN');
                 title.innerText = 'Open Seat';
@@ -1115,13 +1368,7 @@
                 badge.className = 'px-2 py-0.5 rounded-md bg-themeBlue text-themeWhite text-[10px] font-extrabold uppercase shrink-0';
                 badge.innerText = `${openStudents.length} Total`;
 
-                let openHtml = `
-                    <div class="space-y-2">
-                        <a href="add-student.html?seat=OPEN" class="w-full py-2 px-3 rounded-xl bg-themeAccent hover:bg-themeAccentHover text-themeWhite text-xs font-bold flex items-center justify-center gap-1.5 transition shadow-xs">
-                            <i class="fa-solid fa-user-plus"></i> + Add Open Seat Student
-                        </a>
-                `;
-
+                let openHtml = `<div class="space-y-2.5">`;
                 if (openStudents.length === 0) {
                     openHtml += `
                         <div class="py-4 text-center text-xs text-themeMuted bg-themeWhite rounded-xl border border-dashed border-themeBorder">
@@ -1131,12 +1378,16 @@
                 } else {
                     openHtml += `<div class="space-y-2 max-h-[45vh] overflow-y-auto pr-0.5">`;
                     openStudents.forEach(occ => {
-                        openHtml += buildInspectorOccupantCard(occ, getShiftDisplay(occ, false));
+                        openHtml += buildInspectorOccupantCard(occ);
                     });
                     openHtml += `</div>`;
                 }
 
-                openHtml += `</div>`;
+                openHtml += `
+                    <a href="${assignHref}" class="w-full py-2.5 px-3 rounded-xl bg-themeBlue hover:bg-themeAccent text-themeWhite text-xs font-extrabold flex items-center justify-center gap-1.5 transition shadow-xs">
+                        <i class="fa-solid fa-user-plus"></i> + Assign Student to Open Seat
+                    </a>
+                </div>`;
                 body.innerHTML = openHtml;
                 return;
             }
@@ -1159,76 +1410,111 @@
                 typeTag.innerHTML = '';
             }
 
-            if (state.hasAlert) {
-                badge.className = 'px-2 py-0.5 rounded-md bg-red-600 text-themeWhite text-[10px] font-extrabold uppercase overdue-blink shrink-0';
-                badge.innerText = 'Grace / Due';
-            } else if (state.status === 'free') {
+            if (state.status === 'free') {
                 badge.className = 'px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 text-[10px] font-extrabold uppercase shrink-0';
-                badge.innerText = 'Free';
+                badge.innerText = 'Empty';
             } else if (state.status === 'partial') {
                 badge.className = 'px-2 py-0.5 rounded-md bg-orange-100 text-themeAccent text-[10px] font-extrabold uppercase shrink-0';
-                badge.innerText = 'Partial';
+                badge.innerText = `${state.occupants.length} Booked`;
             } else {
-                badge.className = 'px-2 py-0.5 rounded-md bg-red-100 text-red-700 text-[10px] font-extrabold uppercase shrink-0';
-                badge.innerText = 'Full';
+                badge.className = 'px-2 py-0.5 rounded-md bg-red-600 text-themeWhite text-[10px] font-extrabold uppercase shrink-0';
+                badge.innerText = 'Full (6AM–9PM)';
             }
 
-            let html = '<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2">';
-            const fullDayStudent = state.occupants.find(s => s.shift === 'fullday');
-            const customStudents = state.occupants.filter(s => s.shift === 'custom');
-
-            const displayShifts = LIB_SETTINGS.shifts.filter(sh => sh.id !== 'custom');
-
-            displayShifts.forEach(shift => {
-                const occupant = fullDayStudent || state.occupants.find(s => s.shift === shift.id);
-                if (occupant) {
-                    html += buildInspectorOccupantCard(occupant, shift.name);
-                } else {
-                    html += `
-                        <div class="p-2.5 rounded-xl bg-themeWhite border border-dashed border-themeAccent/40 flex items-center justify-between gap-2">
-                            <div class="min-w-0">
-                                <p class="text-[9px] font-bold uppercase text-themeBlue truncate">${shift.name}</p>
-                                <p class="text-[11px] font-semibold text-emerald-600">Vacant</p>
-                            </div>
-                            <a href="add-student.html?seat=${seatCode}&shift=${shift.id}" class="px-2.5 py-1 rounded-lg bg-themeBlue text-themeWhite text-[10px] font-bold hover:bg-themeAccent transition shrink-0">
-                                + Assign
-                            </a>
+            // Free time slots summary (6:00 AM - 9:00 PM)
+            const freeSlotsHtml = state.freeSlots.length > 0
+                ? `
+                    <div class="p-2.5 rounded-xl bg-themeWhite border border-themeBorder space-y-1">
+                        <span class="block text-[9px] font-extrabold uppercase tracking-wider text-emerald-700">
+                            <i class="fa-regular fa-clock mr-1"></i>Available Slots (6 AM – 9 PM)
+                        </span>
+                        <div class="flex flex-wrap gap-1">
+                            ${state.freeSlots.map(([a, b]) => `
+                                <span class="px-2 py-0.5 rounded-md bg-emerald-50 border border-emerald-200 text-emerald-800 text-[10px] font-bold">
+                                    ${formatMinutes12h(a)} – ${formatMinutes12h(b)}
+                                </span>
+                            `).join('')}
                         </div>
-                    `;
-                }
-            });
+                    </div>
+                `
+                : `
+                    <div class="p-2 rounded-xl bg-red-50 border border-red-200 text-[10px] font-extrabold text-red-600 text-center">
+                        Full Day Covered (06:00 AM – 09:00 PM)
+                    </div>
+                `;
 
-            customStudents.forEach(occ => {
-                html += buildInspectorOccupantCard(occ, getShiftDisplay(occ, false));
-            });
+            let html = `<div class="space-y-2.5">${freeSlotsHtml}`;
 
-            html += '</div>';
+            if (state.occupants.length === 0) {
+                html += `
+                    <div class="py-4 text-center text-xs text-themeMuted bg-themeWhite rounded-xl border border-dashed border-themeBorder">
+                        No students currently assigned to Seat #${seatCode}.
+                    </div>
+                `;
+            } else {
+                html += `<div class="space-y-2 max-h-[42vh] overflow-y-auto pr-0.5">`;
+                state.occupants.forEach(occ => {
+                    html += buildInspectorOccupantCard(occ);
+                });
+                html += `</div>`;
+            }
+
+            // Single Assign button at the bottom
+            html += `
+                <a href="${assignHref}" class="w-full py-2.5 px-3 rounded-xl bg-themeBlue hover:bg-themeAccent text-themeWhite text-xs font-extrabold flex items-center justify-center gap-1.5 transition shadow-xs">
+                    <i class="fa-solid fa-user-plus"></i> + Assign Student to Seat #${seatCode}
+                </a>
+            </div>`;
+
             body.innerHTML = html;
         }
 
-        function buildInspectorOccupantCard(occupant, shiftLabel) {
+        function buildInspectorOccupantCard(occupant) {
             const grace = getStudentGraceInfo(occupant);
-            const cardStyle = occupant.feeStatus === 'overdue'
-                ? 'border-l-4 border-l-red-600 bg-red-50/40 border-red-200'
-                : (occupant.feeStatus === 'dues'
-                    ? 'border-l-4 border-l-orange-500 bg-orange-50/40 border-orange-200'
-                    : 'border-l-4 border-l-emerald-500 bg-themeWhite border-themeBorder');
+            const months = getSubscriptionMonths(occupant);
+            const shiftLabel = getStudentShiftName(occupant);
+            const timeLabel = getStudentTimeLabel(occupant);
 
-            const statusBadge = occupant.feeStatus === 'overdue'
+            // 1-Month Plan -> Full Yellow ID Card | 3-Month Plan -> Full Green ID Card
+            let cardClass = 'bg-themeWhite border border-themeBorder text-themeText';
+            let nameClass = 'text-themeBlue';
+            let metaClass = 'text-themeMuted';
+            let planPill = '';
+
+            if (months === 1) {
+                cardClass = 'bg-yellow-300 border-2 border-yellow-600 text-stone-950 shadow-xs';
+                nameClass = 'text-stone-950';
+                metaClass = 'text-stone-800';
+                planPill = `<span class="px-1.5 py-0.5 rounded bg-stone-900 text-yellow-300 text-[9px] font-extrabold uppercase">1M PLAN</span>`;
+            } else if (months === 3) {
+                cardClass = 'bg-emerald-600 border-2 border-emerald-800 text-themeWhite shadow-xs';
+                nameClass = 'text-themeWhite';
+                metaClass = 'text-emerald-100';
+                planPill = `<span class="px-1.5 py-0.5 rounded bg-white text-emerald-800 text-[9px] font-extrabold uppercase">3M PLAN</span>`;
+            }
+
+            const alertBadge = occupant.feeStatus === 'overdue'
                 ? `<span class="overdue-blink px-1.5 py-0.5 rounded bg-red-600 text-themeWhite text-[9px] font-extrabold uppercase">${grace.badgeLabel}</span>`
                 : (occupant.feeStatus === 'dues'
-                    ? `<span class="overdue-blink px-1.5 py-0.5 rounded bg-orange-500 text-themeWhite text-[9px] font-extrabold uppercase">DUES ₹${occupant.dueAmount} • ${grace.graceLeft}d</span>`
-                    : `<span class="px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 text-[9px] font-extrabold uppercase">PAID</span>`);
+                    ? `<span class="overdue-blink px-1.5 py-0.5 rounded bg-orange-600 text-themeWhite text-[9px] font-extrabold uppercase">DUES ₹${occupant.dueAmount} • ${grace.graceLeft}d</span>`
+                    : `<span class="px-1.5 py-0.5 rounded bg-black/15 text-[9px] font-extrabold uppercase">PAID</span>`);
 
             return `
-                <div onclick="openStudentDetailModal('${occupant.docId}', 'profile')" class="p-2.5 rounded-xl border ${cardStyle} hover:border-themeAccent cursor-pointer transition">
-                    <div class="flex justify-between items-center gap-1">
-                        <span class="text-[9px] font-bold uppercase text-themeMuted truncate">${shiftLabel}</span>
-                        ${statusBadge}
+                <div onclick="openStudentDetailModal('${occupant.docId}', 'profile')" class="p-2.5 rounded-xl ${cardClass} hover:scale-[1.01] cursor-pointer transition space-y-1">
+                    <div class="flex flex-wrap justify-between items-center gap-1">
+                        <div class="flex items-center gap-1 flex-wrap">
+                            <span class="px-1.5 py-0.5 rounded bg-black/15 text-[9px] font-extrabold uppercase">S.NO: ${occupant.id}</span>
+                            <span class="px-1.5 py-0.5 rounded bg-black/15 text-[9px] font-extrabold uppercase">${shiftLabel}</span>
+                            ${planPill}
+                        </div>
+                        ${alertBadge}
                     </div>
-                    <p class="text-xs font-extrabold mt-1 truncate ${grace.shouldBlink ? 'text-red-600 overdue-blink' : 'text-themeBlue'}">${occupant.name}</p>
-                    <p class="text-[10px] font-medium ${grace.shouldBlink ? 'text-red-600' : 'text-themeMuted'} mt-0.5">
-                        ${grace.subText}
+                    <p class="text-xs sm:text-sm font-extrabold truncate ${nameClass}">${occupant.name}</p>
+                    <p class="text-[10px] font-bold ${metaClass}">
+                        <i class="fa-regular fa-clock text-[9px] mr-1"></i>${timeLabel}
+                    </p>
+                    <p class="text-[10px] font-semibold ${metaClass}">
+                        <i class="fa-solid fa-phone text-[8px] mr-1"></i>${occupant.phone} • ${grace.subText}
                     </p>
                 </div>
             `;
@@ -1357,74 +1643,45 @@
             return null;
         }
 
-        // Full Yellow Profile for 1-Month, Full Green Profile for 3-Month
         function getStudentProfileTheme(stu) {
             const months = getSubscriptionMonths(stu);
+            const planBadgeText = months === 1 ? '1 MONTH' : (months === 3 ? '3 MONTH' : '');
 
-            if (months === 1) {
-                return {
-                    planBadgeText: '1 MONTH',
-                    modalBorder: 'border-t-2 sm:border-2 border-yellow-500',
-                    headerBg: 'bg-yellow-400 text-stone-950',
-                    badgeClass: stu.feeStatus === 'overdue' ? 'bg-red-600 text-white overdue-blink' : 'bg-stone-900 text-yellow-300',
-                    badgeText: stu.feeStatus === 'overdue' ? 'OVERDUE' : (stu.feeStatus === 'dues' ? 'DUES' : '1M ACTIVE'),
-                    bodyBg: 'bg-yellow-50',
-                    cardBg: 'bg-yellow-100/75 border-yellow-300',
-                    headingText: 'text-yellow-900',
-                    footerBg: 'bg-yellow-100 border-yellow-300'
-                };
-            }
-
-            if (months === 3) {
-                return {
-                    planBadgeText: '3 MONTH',
-                    modalBorder: 'border-t-2 sm:border-2 border-emerald-600',
-                    headerBg: 'bg-emerald-600 text-themeWhite',
-                    badgeClass: stu.feeStatus === 'overdue' ? 'bg-red-600 text-white overdue-blink' : 'bg-white text-emerald-800',
-                    badgeText: stu.feeStatus === 'overdue' ? 'OVERDUE' : (stu.feeStatus === 'dues' ? 'DUES' : '3M ACTIVE'),
-                    bodyBg: 'bg-emerald-50',
-                    cardBg: 'bg-emerald-100/70 border-emerald-300',
-                    headingText: 'text-emerald-900',
-                    footerBg: 'bg-emerald-100 border-emerald-300'
-                };
-            }
-
-            // Default fallback for custom durations
             if (stu.feeStatus === 'overdue') {
                 return {
-                    planBadgeText: '',
+                    planBadgeText,
                     modalBorder: 'border-t-2 sm:border-2 border-red-600',
                     headerBg: 'bg-red-600 text-themeWhite',
                     badgeClass: 'bg-white text-red-600 overdue-blink',
                     badgeText: 'OVERDUE',
-                    bodyBg: 'bg-red-50/50',
+                    bodyBg: 'bg-red-50/45',
                     cardBg: 'bg-white border-red-200',
                     headingText: 'text-red-600',
                     footerBg: 'bg-red-50 border-red-200'
                 };
             } else if (stu.feeStatus === 'dues') {
                 return {
-                    planBadgeText: '',
+                    planBadgeText,
                     modalBorder: 'border-t-2 sm:border-2 border-orange-500',
                     headerBg: 'bg-orange-500 text-themeWhite',
                     badgeClass: 'bg-white text-orange-700',
                     badgeText: 'DUES PENDING',
-                    bodyBg: 'bg-orange-50/50',
+                    bodyBg: 'bg-orange-50/45',
                     cardBg: 'bg-white border-orange-200',
                     headingText: 'text-orange-700',
                     footerBg: 'bg-orange-50 border-orange-200'
                 };
             } else {
                 return {
-                    planBadgeText: '',
-                    modalBorder: 'border-t-2 sm:border-2 border-themeBlue',
-                    headerBg: 'bg-themeBlue text-themeWhite',
-                    badgeClass: 'bg-white text-themeBlue',
-                    badgeText: 'ACTIVE',
-                    bodyBg: 'bg-themeSubtle/40',
-                    cardBg: 'bg-white border-themeBorder',
-                    headingText: 'text-themeBlue',
-                    footerBg: 'bg-themeSubtle border-themeBorder'
+                    planBadgeText,
+                    modalBorder: 'border-t-2 sm:border-2 border-emerald-600',
+                    headerBg: 'bg-emerald-600 text-themeWhite',
+                    badgeClass: 'bg-white text-emerald-700',
+                    badgeText: 'PAID • ACTIVE',
+                    bodyBg: 'bg-emerald-50/45',
+                    cardBg: 'bg-white border-emerald-200',
+                    headingText: 'text-emerald-800',
+                    footerBg: 'bg-emerald-50 border-emerald-200'
                 };
             }
         }
@@ -1607,9 +1864,9 @@ Thank you!`
                             <div><label class="block text-[10px] font-bold uppercase text-themeMuted mb-1">Exam Goal</label><input type="text" id="editExam" value="${stu.exam || ''}" class="w-full px-3 py-2 rounded-xl border border-themeBorder bg-white text-xs font-semibold"></div>
                             <div><label class="block text-[10px] font-bold uppercase text-themeMuted mb-1">ID Proof</label><input type="text" id="editIdProof" value="${stu.idProof || ''}" class="w-full px-3 py-2 rounded-xl border border-themeBorder bg-white text-xs font-semibold"></div>
                             <div><label class="block text-[10px] font-bold uppercase text-themeMuted mb-1">Seat (1–181 or OPEN) *</label><input type="text" id="editSeat" required value="${stu.seat}" placeholder="1-181 or OPEN" class="w-full px-3 py-2 rounded-xl border border-themeBorder bg-white text-xs font-extrabold text-themeBlue uppercase"></div>
-                            <div><label class="block text-[10px] font-bold uppercase text-themeMuted mb-1">Shift *</label><select id="editShift" onchange="toggleEditCustomShift()" class="w-full px-2.5 py-2 rounded-xl border border-themeBorder bg-white text-xs font-bold text-themeBlue">${shiftOptions}</select></div>
+                            <div><label class="block text-[10px] font-bold uppercase text-themeMuted mb-1">Shift Label</label><input type="text" id="editShiftName" value="${getStudentShiftName(stu)}" onblur="this.value = fixShiftSpelling(this.value).corrected" class="w-full px-3 py-2 rounded-xl border border-themeBorder bg-white text-xs font-extrabold text-themeBlue uppercase"></div>
                             <div><label class="block text-[10px] font-bold uppercase text-red-600 mb-1">Valid Till *</label><input type="date" id="editValidTill" required value="${stu.validTill || ''}" class="w-full px-2.5 py-2 rounded-xl border border-red-300 bg-white text-xs font-extrabold text-red-600"></div>
-                            <div id="editCustomShiftWrap" class="col-span-2 ${stu.shift === 'custom' ? '' : 'hidden'}"><label class="block text-[10px] font-bold uppercase text-themeAccent mb-1">Custom Shift Timing</label><input type="text" id="editCustomShiftTime" value="${stu.customShiftTime || ''}" class="w-full px-3 py-2 rounded-xl border border-themeAccent/40 bg-white text-xs font-semibold text-themeBlue"></div>
+                            <div class="col-span-2"><label class="block text-[10px] font-bold uppercase text-themeAccent mb-1">Study Time (e.g. 06:00 AM - 11:00 AM) *</label><input type="text" id="editTimeRange" required value="${getStudentTimeLabel(stu).replace('–', '-')}" class="w-full px-3 py-2 rounded-xl border border-themeAccent/40 bg-white text-xs font-bold text-themeBlue"></div>
                             <div class="col-span-2"><label class="block text-[10px] font-bold uppercase text-themeMuted mb-1">Address</label><input type="text" id="editAddress" value="${stu.address || ''}" class="w-full px-3 py-2 rounded-xl border border-themeBorder bg-white text-xs font-semibold"></div>
                             <div class="col-span-2 pt-2 border-t border-black/10 space-y-2">
                                 <label class="flex items-center justify-between cursor-pointer"><span class="text-[10px] font-extrabold uppercase text-themeBlue"><i class="fa-solid fa-vault mr-1 text-themeAccent"></i> Personal Locker (Refundable)</span><input type="checkbox" id="editHasLocker" ${stu.hasLocker ? 'checked' : ''} onchange="toggleEditLockerFields()" class="w-4 h-4 accent-blue-600"></label>
@@ -1782,7 +2039,9 @@ Thank you!`
 
         async function saveEditedStudent(e) {
             e.preventDefault();
-            const shiftVal = document.getElementById('editShift').value;
+            const shiftName = fixShiftSpelling(document.getElementById('editShiftName').value).corrected || 'CUSTOM';
+            const timeText = document.getElementById('editTimeRange').value.trim();
+            const parsed = parseCustomShiftRange(timeText);
             const hasLocker = document.getElementById('editHasLocker').checked;
 
             const updates = {
@@ -1793,8 +2052,13 @@ Thank you!`
                 exam: document.getElementById('editExam').value.trim(),
                 idProof: document.getElementById('editIdProof').value.trim(),
                 seat: String(document.getElementById('editSeat').value).trim().toUpperCase(),
-                shift: shiftVal,
-                customShiftTime: shiftVal === 'custom' ? document.getElementById('editCustomShiftTime').value.trim() : '',
+                shift: shiftName,
+                shiftName,
+                customShiftTime: timeText,
+                startTime: parsed ? formatMinutes12h(parsed[0]) : '',
+                endTime: parsed ? formatMinutes12h(parsed[1]) : '',
+                startMin: parsed ? parsed[0] : null,
+                endMin: parsed ? parsed[1] : null,
                 validTill: document.getElementById('editValidTill').value,
                 address: document.getElementById('editAddress').value.trim(),
                 hasLocker,
@@ -1910,8 +2174,13 @@ Thank you!`
         };
         window.openSeatMapModal = openSeatMapModal;
         window.closeSeatMapModal = closeSeatMapModal;
-        window.setMapShiftFilter = setMapShiftFilter;
-        window.onMapCustomTimeChange = onMapCustomTimeChange;
+        window.setMapViewMode = setMapViewMode;
+        window.applyMapTimeSearch = applyMapTimeSearch;
+        window.onMapShiftSearchInput = onMapShiftSearchInput;
+        window.selectMapShiftSuggestion = selectMapShiftSuggestion;
+        window.applyMapShiftSearch = applyMapShiftSearch;
+        window.clearMapShiftSearch = clearMapShiftSearch;
+        window.fixShiftSpelling = fixShiftSpelling;
         window.inspectSeat = inspectSeat;
         window.openFeeListModal = openFeeListModal;
         window.closeFeeListModal = closeFeeListModal;

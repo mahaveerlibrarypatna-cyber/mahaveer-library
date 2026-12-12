@@ -239,40 +239,109 @@
                     </span>
                 </div>
 
-                <!-- Shift Selector + Selected Seat Indicator -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
-                    <div class="space-y-2.5">
-                        <div>
-                            <label class="block text-[11px] font-bold uppercase tracking-wider text-themeText mb-1.5">
-                                Select Shift <span class="text-red-500">*</span>
-                            </label>
-                            <select id="stuShift" required onchange="onShiftChange()" class="w-full px-3.5 py-2.5 rounded-xl border border-themeBorder bg-themeSubtle/40 focus:bg-themeWhite focus:outline-none focus:border-themeAccent text-sm font-bold text-themeBlue">
-                                <!-- Populated dynamically -->
-                            </select>
+                <!-- Custom Time Range (AM/PM) + Shift Name + Selected Seat -->
+                <div class="space-y-4">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 sm:gap-4">
+                        
+                        <!-- Option 1: Custom Time Range with AM/PM -->
+                        <div class="lg:col-span-7 p-3.5 rounded-2xl bg-themeSubtle/60 border border-themeBorder space-y-3">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <label class="text-[11px] font-extrabold uppercase tracking-wider text-themeBlue">
+                                    <i class="fa-regular fa-clock text-themeAccent mr-1"></i> Study Time (From – To) <span class="text-red-500">*</span>
+                                </label>
+                                <span id="stuTimePreviewBadge" class="px-2.5 py-0.5 rounded-lg bg-themeBlue text-themeWhite text-[11px] font-extrabold">
+                                    06:00 AM - 11:00 AM
+                                </span>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <!-- From Time -->
+                                <div class="space-y-1">
+                                    <span class="block text-[10px] font-bold uppercase text-themeMuted">From Time</span>
+                                    <div class="grid grid-cols-3 gap-1.5">
+                                        <select id="stuStartHour" onchange="onTimeRangeChange()" class="px-2 py-2 rounded-xl border border-themeBorder bg-themeWhite text-xs font-extrabold text-themeBlue">
+                                            <option value="1">01</option><option value="2">02</option><option value="3">03</option><option value="4">04</option>
+                                            <option value="5">05</option><option value="6" selected>06</option><option value="7">07</option><option value="8">08</option>
+                                            <option value="9">09</option><option value="10">10</option><option value="11">11</option><option value="12">12</option>
+                                        </select>
+                                        <select id="stuStartMin" onchange="onTimeRangeChange()" class="px-2 py-2 rounded-xl border border-themeBorder bg-themeWhite text-xs font-extrabold text-themeBlue">
+                                            <option value="00" selected>00</option><option value="15">15</option><option value="30">30</option><option value="45">45</option>
+                                        </select>
+                                        <select id="stuStartMer" onchange="onTimeRangeChange()" class="px-2 py-2 rounded-xl border border-themeBorder bg-themeBlue text-themeWhite text-xs font-extrabold">
+                                            <option value="AM" selected>AM</option><option value="PM">PM</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <!-- To Time -->
+                                <div class="space-y-1">
+                                    <span class="block text-[10px] font-bold uppercase text-themeMuted">To Time</span>
+                                    <div class="grid grid-cols-3 gap-1.5">
+                                        <select id="stuEndHour" onchange="onTimeRangeChange()" class="px-2 py-2 rounded-xl border border-themeBorder bg-themeWhite text-xs font-extrabold text-themeBlue">
+                                            <option value="1">01</option><option value="2">02</option><option value="3">03</option><option value="4">04</option>
+                                            <option value="5">05</option><option value="6">06</option><option value="7">07</option><option value="8">08</option>
+                                            <option value="9">09</option><option value="10">10</option><option value="11" selected>11</option><option value="12">12</option>
+                                        </select>
+                                        <select id="stuEndMin" onchange="onTimeRangeChange()" class="px-2 py-2 rounded-xl border border-themeBorder bg-themeWhite text-xs font-extrabold text-themeBlue">
+                                            <option value="00" selected>00</option><option value="15">15</option><option value="30">30</option><option value="45">45</option>
+                                        </select>
+                                        <select id="stuEndMer" onchange="onTimeRangeChange()" class="px-2 py-2 rounded-xl border border-themeBorder bg-themeBlue text-themeWhite text-xs font-extrabold">
+                                            <option value="AM" selected>AM</option><option value="PM">PM</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Quick Time Fill Chips -->
+                            <div class="flex flex-wrap items-center gap-1.5 pt-1">
+                                <span class="text-[9px] font-bold uppercase text-themeMuted mr-1">Quick Fill:</span>
+                                <button type="button" onclick="applyQuickTimePreset('MORNING', 6, '00', 'AM', 11, '00', 'AM')" class="px-2 py-1 rounded-lg bg-themeWhite border border-themeBorder hover:border-themeAccent text-[10px] font-bold text-themeBlue cursor-pointer">Morning (6–11)</button>
+                                <button type="button" onclick="applyQuickTimePreset('AFTERNOON', 11, '00', 'AM', 4, '00', 'PM')" class="px-2 py-1 rounded-lg bg-themeWhite border border-themeBorder hover:border-themeAccent text-[10px] font-bold text-themeBlue cursor-pointer">Afternoon (11–4)</button>
+                                <button type="button" onclick="applyQuickTimePreset('EVENING', 4, '00', 'PM', 9, '00', 'PM')" class="px-2 py-1 rounded-lg bg-themeWhite border border-themeBorder hover:border-themeAccent text-[10px] font-bold text-themeBlue cursor-pointer">Evening (4–9)</button>
+                                <button type="button" onclick="applyQuickTimePreset('FULL DAY', 6, '00', 'AM', 9, '00', 'PM')" class="px-2 py-1 rounded-lg bg-themeWhite border border-themeBorder hover:border-themeAccent text-[10px] font-bold text-themeBlue cursor-pointer">Full Day (6–9)</button>
+                                <button type="button" onclick="applyQuickTimePreset('NIGHT', 9, '00', 'PM', 6, '00', 'AM')" class="px-2 py-1 rounded-lg bg-themeWhite border border-themeBorder hover:border-themeAccent text-[10px] font-bold text-themeBlue cursor-pointer">Night (9–6)</button>
+                            </div>
                         </div>
 
-                        <div id="customShiftBox" class="hidden p-3 rounded-xl bg-blue-50/70 border border-themeAccent/40">
-                            <label for="stuCustomShiftTime" class="block text-[10px] font-extrabold uppercase tracking-wider text-themeAccent mb-1">
-                                <i class="fa-regular fa-clock mr-1"></i> Enter Custom Timing <span class="text-red-500">*</span>
-                            </label>
-                            <input 
-                                type="text" 
-                                id="stuCustomShiftTime" 
-                                placeholder="e.g. 09:00 AM - 05:00 PM or Night 9 PM - 6 AM" 
-                                class="w-full px-3 py-2 rounded-lg border border-themeBorder bg-themeWhite focus:outline-none focus:border-themeAccent text-xs sm:text-sm font-semibold text-themeBlue"
-                            >
-                        </div>
-                    </div>
+                        <!-- Option 2: Shift Name (Auto UPPERCASE + Spell Corrector) -->
+                        <div class="lg:col-span-5 p-3.5 rounded-2xl bg-themeSubtle/60 border border-themeBorder flex flex-col justify-between gap-3">
+                            <div>
+                                <label for="stuShiftName" class="block text-[11px] font-extrabold uppercase tracking-wider text-themeBlue mb-1.5">
+                                    <i class="fa-solid fa-tag text-themeAccent mr-1"></i> Shift Label (Optional)
+                                </label>
+                                <input
+                                    type="text"
+                                    id="stuShiftName"
+                                    list="shiftNameSuggestions"
+                                    oninput="onShiftNameInput()"
+                                    onblur="onShiftNameBlur()"
+                                    placeholder="e.g. MORNING, FULL DAY, CUSTOM"
+                                    class="w-full px-3.5 py-2.5 rounded-xl border border-themeBorder bg-themeWhite focus:outline-none focus:border-themeAccent text-sm font-extrabold text-themeBlue uppercase"
+                                >
+                                <datalist id="shiftNameSuggestions">
+                                    <option value="MORNING"></option>
+                                    <option value="AFTERNOON"></option>
+                                    <option value="EVENING"></option>
+                                    <option value="FULL DAY"></option>
+                                    <option value="NIGHT"></option>
+                                    <option value="DOUBLE SHIFT"></option>
+                                </datalist>
+                                <p id="stuShiftSpellNote" class="hidden text-[10px] font-bold text-emerald-700 mt-1.5"></p>
+                            </div>
 
-                    <div>
-                        <label class="block text-[11px] font-bold uppercase tracking-wider text-themeText mb-1.5">
-                            Selected Cabin Seat <span class="text-red-500">*</span>
-                        </label>
-                        <div id="selectedSeatDisplay" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-dashed border-themeAccent/40 bg-themeSubtle/50 text-sm font-extrabold text-themeMuted flex items-center justify-between">
-                            <span>Tap any vacant seat below</span>
-                            <i class="fa-solid fa-chair text-themeAccent/50"></i>
+                            <!-- Selected Cabin Seat Display -->
+                            <div>
+                                <label class="block text-[11px] font-bold uppercase tracking-wider text-themeText mb-1">
+                                    Selected Cabin Seat <span class="text-red-500">*</span>
+                                </label>
+                                <div id="selectedSeatDisplay" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-dashed border-themeAccent/40 bg-themeWhite text-sm font-extrabold text-themeMuted flex items-center justify-between">
+                                    <span>Tap any vacant seat below</span>
+                                    <i class="fa-solid fa-chair text-themeAccent/50"></i>
+                                </div>
+                                <input type="hidden" id="stuSeatHidden" required>
+                            </div>
                         </div>
-                        <input type="hidden" id="stuSeatHidden" required>
+
                     </div>
                 </div>
 
@@ -490,13 +559,15 @@
         const PREMIUM_SEATS = new Set([154, 155, 156, 157, 158, 164, 163, 162, 161, 160, 159, 176, 177, 178, 179, 180, 181]);
         const LARGE_SEATS   = new Set([26, 27, 65, 64, 1, 54, 128]);
 
-        const SHIFT_OPTIONS = [
-            { id: "morning", name: "Morning Shift", time: "06:00 AM - 11:00 AM" },
-            { id: "afternoon", name: "Afternoon Shift", time: "11:00 AM - 04:00 PM" },
-            { id: "evening", name: "Evening Shift", time: "04:00 PM - 09:00 PM" },
-            { id: "fullday", name: "Full-Day Reserved", time: "Open 24 Hours" },
-            { id: "custom", name: "Customize Shift", time: "Enter Custom Time" }
-        ];
+        const STANDARD_SHIFTS = ["MORNING", "AFTERNOON", "EVENING", "FULL DAY", "NIGHT", "DOUBLE SHIFT", "CUSTOM"];
+        const SHIFT_ALIASES = {
+            "MRNG": "MORNING", "MOR": "MORNING", "MORN": "MORNING", "MORINING": "MORNING", "MORNIG": "MORNING", "MORINIG": "MORNING",
+            "AFT": "AFTERNOON", "AFTR": "AFTERNOON", "AFTERNON": "AFTERNOON", "AFTRNOON": "AFTERNOON", "NOON": "AFTERNOON",
+            "EVE": "EVENING", "EVNG": "EVENING", "EVNING": "EVENING", "EVENINGG": "EVENING", "EVENIG": "EVENING",
+            "FULL": "FULL DAY", "FULLDAY": "FULL DAY", "FULDAY": "FULL DAY", "FUL DAY": "FULL DAY", "24HR": "FULL DAY", "24X7": "FULL DAY", "ALL DAY": "FULL DAY",
+            "NGHT": "NIGHT", "NITE": "NIGHT", "NIGT": "NIGHT", "NIGHTT": "NIGHT",
+            "DBL": "DOUBLE SHIFT", "DOUBLE": "DOUBLE SHIFT", "DUBBLE": "DOUBLE SHIFT"
+        };
 
         const LIB_NAME = "Mahaveer Library";
 
@@ -507,6 +578,149 @@
             if (!rawUrl) return "";
             const match = String(rawUrl).trim().match(/https?:\/\/[^\s"'<>]+/i);
             return match ? match[0] : "";
+        }
+
+        function levenshtein(a, b) {
+            const m = a.length, n = b.length;
+            const dp = Array.from({ length: m + 1 }, () => Array(n + 1).fill(0));
+            for (let i = 0; i <= m; i++) dp[i][0] = i;
+            for (let j = 0; j <= n; j++) dp[0][j] = j;
+            for (let i = 1; i <= m; i++) {
+                for (let j = 1; j <= n; j++) {
+                    const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+                    dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost);
+                }
+            }
+            return dp[m][n];
+        }
+
+        function fixShiftSpelling(rawInput) {
+            const cleaned = String(rawInput || "").trim().toUpperCase().replace(/\s+/g, " ");
+            if (!cleaned) return { corrected: "", wasFixed: false };
+            if (SHIFT_ALIASES[cleaned]) {
+                return { corrected: SHIFT_ALIASES[cleaned], wasFixed: SHIFT_ALIASES[cleaned] !== cleaned };
+            }
+            if (STANDARD_SHIFTS.includes(cleaned)) {
+                return { corrected: cleaned, wasFixed: false };
+            }
+
+            const existingShifts = [...new Set(studentsCache.map(s => String(s.shiftName || s.shift || "").trim().toUpperCase()).filter(Boolean))];
+            const candidates = [...new Set([...STANDARD_SHIFTS, ...existingShifts])];
+
+            let bestMatch = cleaned;
+            let bestDist = Infinity;
+            for (const cand of candidates) {
+                const dist = levenshtein(cleaned, cand);
+                const maxAllowed = cand.length >= 6 ? 2 : 1;
+                if (dist <= maxAllowed && dist < bestDist) {
+                    bestDist = dist;
+                    bestMatch = cand;
+                }
+            }
+            return { corrected: bestMatch, wasFixed: bestMatch !== cleaned };
+        }
+
+        function toMinutes12h(hour, min, mer) {
+            let h = parseInt(hour, 10) || 12;
+            const m = parseInt(min, 10) || 0;
+            const ap = String(mer || "AM").toUpperCase();
+            if (ap === "PM" && h < 12) h += 12;
+            if (ap === "AM" && h === 12) h = 0;
+            return h * 60 + m;
+        }
+
+        function format12hParts(hour, min, mer) {
+            const h = String(parseInt(hour, 10) || 12).padStart(2, "0");
+            const m = String(parseInt(min, 10) || 0).padStart(2, "0");
+            return `${h}:${m} ${String(mer || "AM").toUpperCase()}`;
+        }
+
+        function parseTimeRangeText(text) {
+            if (!text) return null;
+            const matches = String(text).match(/(\d{1,2})(?::(\d{2}))?\s*(am|pm)?/gi);
+            if (!matches || matches.length < 2) return null;
+
+            const toMin = (token) => {
+                const m = token.trim().match(/(\d{1,2})(?::(\d{2}))?\s*(am|pm)?/i);
+                if (!m) return null;
+                let hr = parseInt(m[1], 10);
+                const mn = parseInt(m[2] || "0", 10);
+                const mer = (m[3] || "").toLowerCase();
+                if (mer === "pm" && hr < 12) hr += 12;
+                if (mer === "am" && hr === 12) hr = 0;
+                return hr * 60 + mn;
+            };
+
+            const s = toMin(matches[0]);
+            const e = toMin(matches[1]);
+            if (s === null || e === null) return null;
+            return [s, e];
+        }
+
+        function getStudentTimeRange(stu) {
+            if (typeof stu.startMin === "number" && typeof stu.endMin === "number") {
+                return [stu.startMin, stu.endMin];
+            }
+            if (stu.customShiftTime) {
+                const parsed = parseTimeRangeText(stu.customShiftTime);
+                if (parsed) return parsed;
+            }
+            const sh = String(stu.shift || "").toLowerCase();
+            if (sh === "morning") return [360, 660];
+            if (sh === "afternoon") return [660, 960];
+            if (sh === "evening") return [960, 1260];
+            if (sh === "fullday" || sh === "full day") return [0, 1440];
+            return null;
+        }
+
+        function toSegments(start, end) {
+            if (start === end) return [[0, 1440]];
+            if (start < end) return [[start, end]];
+            return [[start, 1440], [0, end]];
+        }
+
+        function rangesOverlap(s1, e1, s2, e2) {
+            const segs1 = toSegments(s1, e1);
+            const segs2 = toSegments(s2, e2);
+            for (const [a, b] of segs1) {
+                for (const [c, d] of segs2) {
+                    if (a < d && c < b) return true;
+                }
+            }
+            return false;
+        }
+
+        function getFormTimeData() {
+            const sh = document.getElementById("stuStartHour").value;
+            const sm = document.getElementById("stuStartMin").value;
+            const smer = document.getElementById("stuStartMer").value;
+            const eh = document.getElementById("stuEndHour").value;
+            const em = document.getElementById("stuEndMin").value;
+            const emer = document.getElementById("stuEndMer").value;
+
+            const startTime = format12hParts(sh, sm, smer);
+            const endTime = format12hParts(eh, em, emer);
+            const startMin = toMinutes12h(sh, sm, smer);
+            const endMin = toMinutes12h(eh, em, emer);
+
+            return {
+                startTime,
+                endTime,
+                startMin,
+                endMin,
+                label: `${startTime} - ${endTime}`
+            };
+        }
+
+        function setFormTimeFromString(timeStr, prefix) {
+            const m = String(timeStr || "").trim().match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/i);
+            if (!m) return;
+            const hr = String(parseInt(m[1], 10));
+            const min = ["00", "15", "30", "45"].includes(m[2]) ? m[2] : "00";
+            const mer = m[3].toUpperCase();
+            document.getElementById(`${prefix}Hour`).value = hr;
+            document.getElementById(`${prefix}Min`).value = min;
+            document.getElementById(`${prefix}Mer`).value = mer;
         }
 
         function generateNextStudentId(students) {
@@ -536,20 +750,19 @@
             document.getElementById('stuJoinDate').value = today;
             calculateValidityDate();
 
-            const shiftSelect = document.getElementById('stuShift');
-            shiftSelect.innerHTML = SHIFT_OPTIONS.map(sh =>
-                `<option value="${sh.id}">${sh.name} (${sh.time})</option>`
-            ).join('');
-
             const urlParams = new URLSearchParams(window.location.search);
             const preSeat = urlParams.get('seat');
+            const preStart = urlParams.get('start');
+            const preEnd = urlParams.get('end');
             const preShift = urlParams.get('shift');
 
-            if (preShift && SHIFT_OPTIONS.some(s => s.id === preShift)) {
-                shiftSelect.value = preShift;
+            if (preStart) setFormTimeFromString(preStart, "stuStart");
+            if (preEnd) setFormTimeFromString(preEnd, "stuEnd");
+            if (preShift) {
+                document.getElementById("stuShiftName").value = fixShiftSpelling(preShift).corrected;
             }
 
-            toggleCustomShiftInput();
+            document.getElementById("stuTimePreviewBadge").innerText = getFormTimeData().label;
             renderVisualSeatPicker(preSeat);
         }
 
@@ -578,30 +791,60 @@
             document.getElementById('stuLockerDeposit').required = checked;
         }
 
-        function toggleCustomShiftInput() {
-            const shiftVal = document.getElementById('stuShift').value;
-            const customBox = document.getElementById('customShiftBox');
-            const customInput = document.getElementById('stuCustomShiftTime');
-            customBox.classList.toggle('hidden', shiftVal !== 'custom');
-            customInput.required = (shiftVal === 'custom');
-        }
-
-        function onShiftChange() {
-            toggleCustomShiftInput();
-            if (String(chosenSeatCode).trim().toUpperCase() !== 'OPEN') {
+        function onTimeRangeChange() {
+            const t = getFormTimeData();
+            document.getElementById("stuTimePreviewBadge").innerText = t.label;
+            if (chosenSeatCode && String(chosenSeatCode).toUpperCase() !== "OPEN" && isSeatOccupiedInShift(chosenSeatCode)) {
                 chosenSeatCode = "";
+                updateSelectedSeatUI();
             }
-            updateSelectedSeatUI();
             renderVisualSeatPicker();
         }
 
-        function isSeatOccupiedInShift(seatNum, shiftId) {
+        function applyQuickTimePreset(shiftName, sh, sm, smer, eh, em, emer) {
+            document.getElementById("stuStartHour").value = String(sh);
+            document.getElementById("stuStartMin").value = sm;
+            document.getElementById("stuStartMer").value = smer;
+            document.getElementById("stuEndHour").value = String(eh);
+            document.getElementById("stuEndMin").value = em;
+            document.getElementById("stuEndMer").value = emer;
+            document.getElementById("stuShiftName").value = shiftName;
+            document.getElementById("stuShiftSpellNote").classList.add("hidden");
+            onTimeRangeChange();
+        }
+
+        function onShiftNameInput() {
+            const el = document.getElementById("stuShiftName");
+            const pos = el.selectionStart;
+            el.value = el.value.toUpperCase();
+            try { el.setSelectionRange(pos, pos); } catch (_) {}
+        }
+
+        function onShiftNameBlur() {
+            const el = document.getElementById("stuShiftName");
+            const note = document.getElementById("stuShiftSpellNote");
+            const { corrected, wasFixed } = fixShiftSpelling(el.value);
+            el.value = corrected;
+            if (wasFixed) {
+                note.innerText = `Auto-corrected to "${corrected}"`;
+                note.classList.remove("hidden");
+            } else {
+                note.classList.add("hidden");
+            }
+        }
+
+        function isSeatOccupiedInShift(seatNum) {
             const code = String(seatNum);
-            const occupants = studentsCache.filter(s => String(s.seat) === code);
+            const occupants = studentsCache.filter(s => String(s.seat || "").trim() === code);
             if (occupants.length === 0) return false;
-            if (shiftId === 'fullday') return true;
-            if (occupants.some(o => o.shift === 'fullday')) return true;
-            if (shiftId !== 'custom' && occupants.some(o => o.shift === shiftId)) return true;
+
+            const t = getFormTimeData();
+            for (const occ of occupants) {
+                const occRange = getStudentTimeRange(occ);
+                if (occRange && rangesOverlap(t.startMin, t.endMin, occRange[0], occRange[1])) {
+                    return true;
+                }
+            }
             return false;
         }
 
@@ -646,7 +889,7 @@
         }
 
         function renderVisualSeatPicker(preselectSeat = null) {
-            const chosenShift = document.getElementById('stuShift').value;
+            const chosenShift = "time";
             const gridContainer = document.getElementById('visualSeatPickerGrid');
             const hintBadge = document.getElementById('vacantCountHint');
 
@@ -869,11 +1112,16 @@
                 const idProof = document.getElementById('stuIdProof').value.trim();
                 const address = document.getElementById('stuAddress').value.trim();
 
-                const shiftId = document.getElementById('stuShift').value;
-                const customShiftTime = shiftId === 'custom' ? document.getElementById('stuCustomShiftTime').value.trim() : "";
+                const timeData = getFormTimeData();
+                const rawShiftName = document.getElementById('stuShiftName').value;
+                const shiftName = fixShiftSpelling(rawShiftName).corrected || "CUSTOM";
+                const shiftId = shiftName;
+                const customShiftTime = timeData.label;
 
                 const joinDate = document.getElementById('stuJoinDate').value;
                 const validTill = document.getElementById('stuValidTill').value;
+                const durationNum = parseInt(document.getElementById('stuDurationNum').value, 10) || 1;
+                const durationUnit = document.getElementById('stuDurationUnit').value;
                 const totalFee = parseFloat(document.getElementById('stuTotalFee').value) || 0;
                 const paidFee = parseFloat(document.getElementById('stuPaidFee').value) || 0;
                 const dueAmount = Math.max(0, totalFee - paidFee);
@@ -899,6 +1147,11 @@
                     address,
                     seat: normalizedSeat,
                     shift: shiftId,
+                    shiftName,
+                    startTime: timeData.startTime,
+                    endTime: timeData.endTime,
+                    startMin: timeData.startMin,
+                    endMin: timeData.endMin,
                     customShiftTime,
                     joinDate,
                     validTill,
@@ -919,10 +1172,7 @@
                 const docId = `${customId}_${Date.now()}`;
                 await setDoc(doc(db, "students", docId), newStudent);
 
-                const shiftObj = SHIFT_OPTIONS.find(s => s.id === shiftId);
-                const shiftLabel = shiftId === 'custom'
-                    ? `Custom (${customShiftTime})`
-                    : (shiftObj ? `${shiftObj.name} (${shiftObj.time})` : shiftId);
+                const shiftLabel = `${shiftName} (${timeData.label})`;
 
                 const lockerRowHtml = hasLocker
                     ? `<div class="flex justify-between pt-1.5 border-t border-themeBorder"><span class="text-themeMuted">Locker Deposit (Refundable):</span><strong class="text-emerald-600">₹${lockerDeposit}${lockerNo ? ' (' + lockerNo + ')' : ''}</strong></div>`
@@ -987,7 +1237,10 @@ Thank you for joining!`
         window.previewPhotoUrl = previewPhotoUrl;
         window.handlePhotoError = handlePhotoError;
         window.toggleLockerBox = toggleLockerBox;
-        window.onShiftChange = onShiftChange;
+        window.onTimeRangeChange = onTimeRangeChange;
+        window.applyQuickTimePreset = applyQuickTimePreset;
+        window.onShiftNameInput = onShiftNameInput;
+        window.onShiftNameBlur = onShiftNameBlur;
         window.selectVisualSeat = selectVisualSeat;
         window.calculateValidityDate = calculateValidityDate;
         window.calculateDues = calculateDues;

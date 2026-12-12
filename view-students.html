@@ -387,13 +387,27 @@
             return "paid";
         }
 
+        function getStudentShiftName(stu) {
+            const raw = String(stu.shiftName || stu.shift || '').trim().toUpperCase();
+            if (raw === 'FULLDAY') return 'FULL DAY';
+            return raw || 'CUSTOM';
+        }
+
+        function getStudentTimeLabel(stu) {
+            if (stu.startTime && stu.endTime) return `${stu.startTime} – ${stu.endTime}`;
+            if (stu.customShiftTime) return stu.customShiftTime;
+            const sh = String(stu.shift || '').toLowerCase();
+            if (sh === 'morning') return '06:00 AM – 11:00 AM';
+            if (sh === 'afternoon') return '11:00 AM – 04:00 PM';
+            if (sh === 'evening') return '04:00 PM – 09:00 PM';
+            if (sh === 'fullday' || sh === 'full day') return 'Open 24 Hours';
+            return '';
+        }
+
         function getShiftDisplay(stu, full = false) {
-            if (stu.shift === 'custom') {
-                return stu.customShiftTime ? `Custom (${stu.customShiftTime})` : 'Custom Shift';
-            }
-            const shiftObj = SHIFT_OPTIONS.find(sh => sh.id === stu.shift);
-            if (!shiftObj) return stu.shift;
-            return full ? `${shiftObj.name} (${shiftObj.time})` : shiftObj.name;
+            const name = getStudentShiftName(stu);
+            const time = getStudentTimeLabel(stu);
+            return full && time ? `${name} (${time})` : (time ? `${name} • ${time}` : name);
         }
 
         async function loadStudentsFromFirebase() {
@@ -423,16 +437,18 @@
             }
         }
 
-        function initDirectoryPage() {
+        function populateDynamicShiftFilter() {
             const shiftSelect = document.getElementById('shiftFilterSelect');
-            SHIFT_OPTIONS.forEach(sh => {
-                const opt = document.createElement('option');
-                opt.value = sh.id;
-                opt.innerText = sh.name;
-                shiftSelect.appendChild(opt);
-            });
+            const prev = shiftSelect.value || 'all';
+            const names = [...new Set(studentsCache.map(s => getStudentShiftName(s)).filter(Boolean))].sort();
+            shiftSelect.innerHTML = `<option value="all">All Shifts</option>` +
+                names.map(n => `<option value="${n}">${n}</option>`).join('');
+            shiftSelect.value = names.includes(prev) ? prev : 'all';
+        }
 
+        function initDirectoryPage() {
             loadStudentsFromFirebase().then(() => {
+                populateDynamicShiftFilter();
                 const urlParams = new URLSearchParams(window.location.search);
                 const urlFilter = urlParams.get('filter');
                 const urlId = urlParams.get('id');
@@ -482,12 +498,15 @@
 
             const filtered = studentsCache.filter(stu => {
                 const matchesStatus = currentStatusFilter === 'all' || stu.feeStatus === currentStatusFilter;
-                const matchesShift = shiftFilter === 'all' || stu.shift === shiftFilter;
+                const stuShiftUpper = getStudentShiftName(stu);
+                const matchesShift = shiftFilter === 'all' || stuShiftUpper === shiftFilter;
                 const matchesSearch = !searchQuery ||
                     String(stu.name).toLowerCase().includes(searchQuery) ||
                     String(stu.seat).toLowerCase().includes(searchQuery) ||
                     String(stu.phone).includes(searchQuery) ||
                     String(stu.id).toLowerCase().includes(searchQuery) ||
+                    stuShiftUpper.toLowerCase().includes(searchQuery) ||
+                    getStudentTimeLabel(stu).toLowerCase().includes(searchQuery) ||
                     String(stu.lockerNo || '').toLowerCase().includes(searchQuery);
                 return matchesStatus && matchesShift && matchesSearch;
             });
@@ -555,9 +574,9 @@
                             ${leftVisualHtml}
 
                             <div class="min-w-0">
-                                <div class="flex flex-wrap items-center gap-1">
-                                    <span class="text-[10px] font-extrabold text-themeMuted">S.NO: ${stu.id}</span>
-                                    ${stu.exam ? `<span class="px-1.5 py-0.2 rounded bg-themeSubtle text-themeBlue text-[9px] font-bold truncate">${stu.exam}</span>` : ''}
+                               <div class="flex flex-wrap items-center gap-1">
+                                    <span class="px-1.5 py-0.5 rounded text-[10px] font-extrabold ${getSubscriptionMonths(stu) === 1 ? 'bg-yellow-300 text-stone-950 border border-yellow-500' : (getSubscriptionMonths(stu) === 3 ? 'bg-emerald-600 text-white' : 'text-themeMuted')}">S.NO: ${stu.id}${getSubscriptionMonths(stu) === 1 ? ' • 1M' : (getSubscriptionMonths(stu) === 3 ? ' • 3M' : '')}</span>
+                                    ${stu.exam ? `<span class="px-1.5 py-0.5 rounded bg-themeSubtle text-themeBlue text-[9px] font-bold truncate">${stu.exam}</span>` : ''}
                                     ${lockerBadgeHtml}
                                 </div>
                                 <h3 class="font-heading text-sm sm:text-base font-extrabold text-themeBlue truncate">${stu.name}</h3>
