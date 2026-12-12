@@ -117,6 +117,118 @@
 </head>
 <body class="min-h-screen flex flex-col justify-between antialiased selection:bg-themeAccent selection:text-themeWhite">
 
+<!-- ==================== PIN LOCK OVERLAY SCREEN ==================== -->
+    <div id="summaryPinLockScreen" class="min-h-screen w-full flex items-center justify-center px-4 py-8">
+        <div id="pinLockCard" class="w-full max-w-sm bg-themeWhite rounded-3xl border-2 border-themeBorder shadow-xl overflow-hidden modal-animate">
+            <div class="h-1.5 w-full bg-gradient-to-r from-themeBlue via-themeAccent to-themeBlue"></div>
+
+            <div class="px-6 pt-7 pb-5 text-center bg-themeSubtle/60 border-b border-themeBorder">
+                <div class="w-14 h-14 rounded-2xl bg-themeBlue text-themeWhite flex items-center justify-center text-2xl mx-auto mb-3 shadow-md">
+                    <i id="pinLockIcon" class="fa-solid fa-lock"></i>
+                </div>
+                <span id="pinLockBadge" class="inline-block px-3 py-1 rounded-full bg-themeLightBlue text-themeBlue text-[10px] font-extrabold uppercase tracking-widest mb-2">
+                    Owner Protected
+                </span>
+                <h1 id="pinLockTitle" class="font-heading text-xl font-extrabold text-themeBlue">
+                    Summary Locked
+                </h1>
+                <p id="pinLockSubtitle" class="text-xs text-themeMuted mt-1">
+                    Checking security lock...
+                </p>
+            </div>
+
+            <!-- Loading State -->
+            <div id="pinLoadingState" class="p-8 text-center space-y-2">
+                <i class="fa-solid fa-spinner fa-spin text-2xl text-themeAccent"></i>
+                <p class="text-xs font-bold text-themeMuted">Verifying security settings...</p>
+            </div>
+
+            <!-- Unlock Form (Normal Use) -->
+            <form id="pinUnlockForm" onsubmit="handleUnlockSummary(event)" class="hidden p-6 space-y-4">
+                <div>
+                    <label for="enterPinInput" class="block text-[11px] font-bold uppercase tracking-wider text-themeText mb-1.5">
+                        Enter Secret PIN
+                    </label>
+                    <div class="relative">
+                        <input
+                            type="password"
+                            id="enterPinInput"
+                            inputmode="numeric"
+                            pattern="[0-9]{4,8}"
+                            maxlength="8"
+                            required
+                            autocomplete="off"
+                            placeholder="••••"
+                            class="w-full px-4 py-3 pr-11 rounded-xl border-2 border-themeBorder bg-themeSubtle/40 focus:bg-themeWhite focus:outline-none focus:border-themeAccent text-center font-heading text-lg font-extrabold tracking-[0.4em] text-themeBlue"
+                        >
+                        <button type="button" onclick="togglePinEye('enterPinInput', 'enterPinEye')" aria-label="Toggle PIN" class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-themeMuted hover:text-themeAccent cursor-pointer">
+                            <i id="enterPinEye" class="fa-regular fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <p id="pinUnlockError" class="hidden text-xs font-bold text-red-600 bg-red-50 border border-red-200 rounded-xl p-2.5 text-center"></p>
+
+                <button type="submit" id="unlockSubmitBtn" class="w-full py-3 rounded-xl bg-themeBlue hover:bg-themeBlueHover text-themeWhite font-heading font-bold text-sm shadow-md transition flex items-center justify-center gap-2 cursor-pointer">
+                    <i class="fa-solid fa-unlock-keyhole text-amber-300"></i>
+                    <span>Unlock Summary</span>
+                </button>
+
+                <a href="dashboard.html" class="block w-full text-center py-2.5 rounded-xl bg-themeSubtle border border-themeBorder text-xs font-bold text-themeBlue hover:border-themeAccent transition">
+                    <i class="fa-solid fa-arrow-left mr-1 text-themeAccent"></i> Back to Dashboard
+                </a>
+            </form>
+
+            <!-- First-Time Setup Form (Only runs once when no PIN is saved yet) -->
+            <form id="pinSetupForm" onsubmit="handleSetupSummaryPin(event)" class="hidden p-6 space-y-3.5">
+                <div>
+                    <label for="setupNewPin" class="block text-[11px] font-bold uppercase tracking-wider text-themeText mb-1">
+                        Create 4–8 Digit PIN *
+                    </label>
+                    <input
+                        type="password"
+                        id="setupNewPin"
+                        inputmode="numeric"
+                        pattern="[0-9]{4,8}"
+                        maxlength="8"
+                        required
+                        autocomplete="new-password"
+                        placeholder="Enter 4 to 8 digits"
+                        class="w-full px-4 py-2.5 rounded-xl border border-themeBorder bg-themeSubtle/40 focus:bg-themeWhite focus:outline-none focus:border-themeAccent text-center font-heading text-base font-extrabold tracking-[0.3em] text-themeBlue"
+                    >
+                </div>
+
+                <div>
+                    <label for="setupConfirmPin" class="block text-[11px] font-bold uppercase tracking-wider text-themeText mb-1">
+                        Confirm PIN *
+                    </label>
+                    <input
+                        type="password"
+                        id="setupConfirmPin"
+                        inputmode="numeric"
+                        pattern="[0-9]{4,8}"
+                        maxlength="8"
+                        required
+                        autocomplete="new-password"
+                        placeholder="Re-enter same PIN"
+                        class="w-full px-4 py-2.5 rounded-xl border border-themeBorder bg-themeSubtle/40 focus:bg-themeWhite focus:outline-none focus:border-themeAccent text-center font-heading text-base font-extrabold tracking-[0.3em] text-themeBlue"
+                    >
+                </div>
+
+                <p id="pinSetupError" class="hidden text-xs font-bold text-red-600 bg-red-50 border border-red-200 rounded-xl p-2.5 text-center"></p>
+
+                <button type="submit" id="setupPinBtn" class="w-full py-3 rounded-xl bg-themeAccent hover:bg-themeAccentHover text-themeWhite font-heading font-bold text-sm shadow-md transition flex items-center justify-center gap-2 cursor-pointer">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <span>Save PIN & Open Summary</span>
+                </button>
+
+                <a href="dashboard.html" class="block w-full text-center py-2 rounded-xl bg-themeSubtle border border-themeBorder text-xs font-bold text-themeMuted hover:text-themeBlue transition">
+                    Cancel
+                </a>
+            </form>
+        </div>
+    </div>
+
     <div id="protectedPageShell">
         <!-- ==================== 1. HEADER ==================== -->
         <header class="sticky top-0 z-40 w-full bg-themeWhite/95 backdrop-blur-sm border-b border-themeBorder shadow-sm">
@@ -135,15 +247,23 @@
                 </div>
 
                 <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-                    <button type="button" onclick="downloadExcelReport()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-themeWhite text-xs font-bold transition cursor-pointer shadow-sm shrink-0">
-                        <i class="fa-solid fa-file-excel"></i>
-                        <span class="hidden sm:inline">Download Excel</span>
-                        <span class="sm:hidden">Excel</span>
+                    <button type="button" onclick="openChangePinModal()" title="Change Summary PIN" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-themeSubtle border border-themeBorder text-themeBlue text-xs font-bold hover:border-themeAccent transition cursor-pointer shrink-0">
+                        <i class="fa-solid fa-key text-themeAccent"></i>
+                        <span class="hidden md:inline">Change PIN</span>
                     </button>
 
-                    <button type="button" id="refreshSummaryBtn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-themeAccent text-themeWhite text-xs font-bold hover:bg-themeAccentHover transition cursor-pointer shrink-0">
+                    <button type="button" onclick="lockSummaryNow()" title="Lock Summary" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-themeBlue text-themeWhite text-xs font-bold hover:bg-themeBlueHover transition cursor-pointer shrink-0">
+                        <i class="fa-solid fa-lock text-amber-300"></i>
+                        <span class="hidden sm:inline">Lock</span>
+                    </button>
+
+                    <button type="button" onclick="downloadExcelReport()" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-themeWhite text-xs font-bold transition cursor-pointer shadow-sm shrink-0">
+                        <i class="fa-solid fa-file-excel"></i>
+                        <span class="hidden sm:inline">Excel</span>
+                    </button>
+
+                    <button type="button" id="refreshSummaryBtn" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-themeAccent text-themeWhite text-xs font-bold hover:bg-themeAccentHover transition cursor-pointer shrink-0">
                         <i class="fa-solid fa-rotate-right"></i>
-                        <span class="hidden sm:inline">Refresh</span>
                     </button>
                 </div>
             </div>
@@ -554,6 +674,46 @@
             </div>
 
             <div id="monthlyHistoryBody" class="p-4 sm:p-5 overflow-y-auto flex-1 space-y-3 bg-themeSubtle/40"></div>
+        </div>
+    </div>
+
+
+    <!-- ==================== MODAL 4: CHANGE SUMMARY PIN ==================== -->
+    <div id="changePinModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-slate-900/75 backdrop-blur-sm p-0 sm:p-5">
+        <div class="bg-themeWhite w-full max-w-sm rounded-t-3xl sm:rounded-3xl border-t-2 sm:border-2 border-themeAccent shadow-2xl overflow-hidden modal-animate">
+            <div class="px-5 py-4 bg-themeBlue text-themeWhite flex items-center justify-between border-b-2 border-themeAccent">
+                <div>
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-amber-200 block">Security Settings</span>
+                    <h3 class="font-heading text-lg font-extrabold">Change Summary PIN</h3>
+                </div>
+                <button type="button" onclick="closeChangePinModal()" aria-label="Close" class="w-8 h-8 rounded-xl bg-white/15 hover:bg-white/25 text-themeWhite flex items-center justify-center text-sm cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form id="changePinForm" onsubmit="handleChangeSummaryPin(event)" class="p-5 space-y-3.5">
+                <div>
+                    <label for="oldPinInput" class="block text-[10px] font-bold uppercase tracking-wider text-themeText mb-1">Current PIN *</label>
+                    <input type="password" id="oldPinInput" inputmode="numeric" pattern="[0-9]{4,8}" maxlength="8" required autocomplete="off" placeholder="Enter current PIN" class="w-full px-3.5 py-2.5 rounded-xl border border-themeBorder bg-themeSubtle/40 focus:bg-themeWhite focus:outline-none focus:border-themeAccent text-sm font-extrabold tracking-widest text-themeBlue">
+                </div>
+
+                <div>
+                    <label for="newPinInput" class="block text-[10px] font-bold uppercase tracking-wider text-themeText mb-1">New PIN (4–8 Digits) *</label>
+                    <input type="password" id="newPinInput" inputmode="numeric" pattern="[0-9]{4,8}" maxlength="8" required autocomplete="new-password" placeholder="Enter new PIN" class="w-full px-3.5 py-2.5 rounded-xl border border-themeBorder bg-themeSubtle/40 focus:bg-themeWhite focus:outline-none focus:border-themeAccent text-sm font-extrabold tracking-widest text-themeBlue">
+                </div>
+
+                <div>
+                    <label for="confirmNewPinInput" class="block text-[10px] font-bold uppercase tracking-wider text-themeText mb-1">Confirm New PIN *</label>
+                    <input type="password" id="confirmNewPinInput" inputmode="numeric" pattern="[0-9]{4,8}" maxlength="8" required autocomplete="new-password" placeholder="Re-enter new PIN" class="w-full px-3.5 py-2.5 rounded-xl border border-themeBorder bg-themeSubtle/40 focus:bg-themeWhite focus:outline-none focus:border-themeAccent text-sm font-extrabold tracking-widest text-themeBlue">
+                </div>
+
+                <p id="changePinStatusMsg" class="hidden text-xs font-bold p-2.5 rounded-xl text-center"></p>
+
+                <div class="flex items-center justify-end gap-2 pt-1">
+                    <button type="button" onclick="closeChangePinModal()" class="px-4 py-2 rounded-xl bg-themeSubtle border border-themeBorder text-xs font-bold text-themeMuted cursor-pointer">Cancel</button>
+                    <button type="submit" id="changePinSubmitBtn" class="px-5 py-2 rounded-xl bg-themeAccent hover:bg-themeAccentHover text-themeWhite text-xs font-bold shadow-sm cursor-pointer">Update PIN</button>
+                </div>
+            </form>
         </div>
     </div>
 
@@ -1415,10 +1575,276 @@
         window.downloadExcelReport = downloadExcelReport;
         window.downloadSpecificMonthExcel = downloadSpecificMonthExcel;
 
+       // ==================== SECURE SHA-256 PIN LOCK ENGINE ====================
+        const PIN_SALT = "MAHAVEER_LIB_SUMMARY_V1::";
+        let storedPinHash = null;
+        let isSummaryUnlocked = false;
+        let wrongPinAttempts = 0;
+        let lockoutUntilTs = 0;
+
+        async function hashPinSHA256(rawPin) {
+            const encoder = new TextEncoder();
+            const data = encoder.encode(PIN_SALT + String(rawPin).trim());
+            const hashBuffer = await crypto.subtle.digest("SHA-256", data);
+            return Array.from(new Uint8Array(hashBuffer))
+                .map(b => b.toString(16).padStart(2, "0"))
+                .join("");
+        }
+
+        function showPinScreenState(mode) {
+            const lockScreen = document.getElementById("summaryPinLockScreen");
+            const loading = document.getElementById("pinLoadingState");
+            const unlockForm = document.getElementById("pinUnlockForm");
+            const setupForm = document.getElementById("pinSetupForm");
+            const title = document.getElementById("pinLockTitle");
+            const subtitle = document.getElementById("pinLockSubtitle");
+            const icon = document.getElementById("pinLockIcon");
+
+            setProtectedShellVisible(false);
+            lockScreen.classList.remove("hidden");
+            lockScreen.classList.add("flex");
+
+            loading.classList.toggle("hidden", mode !== "loading");
+            unlockForm.classList.toggle("hidden", mode !== "unlock");
+            setupForm.classList.toggle("hidden", mode !== "setup");
+
+            if (mode === "loading") {
+                title.innerText = "Summary Locked";
+                subtitle.innerText = "Checking security settings...";
+                icon.className = "fa-solid fa-lock";
+            } else if (mode === "setup") {
+                title.innerText = "Set Summary PIN";
+                subtitle.innerText = "Create a 4–8 digit owner PIN (stored encrypted in Firebase)";
+                icon.className = "fa-solid fa-shield-halved";
+                setTimeout(() => document.getElementById("setupNewPin")?.focus(), 100);
+            } else if (mode === "unlock") {
+                title.innerText = "Summary Locked";
+                subtitle.innerText = "Enter your owner PIN to view revenue & student records";
+                icon.className = "fa-solid fa-lock";
+                document.getElementById("enterPinInput").value = "";
+                document.getElementById("pinUnlockError").classList.add("hidden");
+                setTimeout(() => document.getElementById("enterPinInput")?.focus(), 100);
+            }
+        }
+
+        function revealUnlockedSummary() {
+            isSummaryUnlocked = true;
+            const lockScreen = document.getElementById("summaryPinLockScreen");
+            lockScreen.classList.add("hidden");
+            lockScreen.classList.remove("flex");
+            setProtectedShellVisible(true);
+            loadAndRenderSummary();
+        }
+
+        async function initSummaryPinGate() {
+            isSummaryUnlocked = false;
+            showPinScreenState("loading");
+
+            try {
+                const snap = await getDocs(collection(db, "admin_settings"));
+                const lockDoc = snap.docs.find(d => d.id === "summary_lock");
+                if (lockDoc && lockDoc.data()?.pinHash) {
+                    storedPinHash = lockDoc.data().pinHash;
+                    showPinScreenState("unlock");
+                } else {
+                    storedPinHash = null;
+                    showPinScreenState("setup");
+                }
+            } catch (err) {
+                console.error("PIN check error:", err);
+                showPinScreenState("unlock");
+                const errBox = document.getElementById("pinUnlockError");
+                errBox.innerText = "Unable to connect to Firebase. Check internet or Firestore rules.";
+                errBox.classList.remove("hidden");
+            }
+        }
+
+        async function handleSetupSummaryPin(e) {
+            e.preventDefault();
+            const pin1 = document.getElementById("setupNewPin").value.trim();
+            const pin2 = document.getElementById("setupConfirmPin").value.trim();
+            const errBox = document.getElementById("pinSetupError");
+            const btn = document.getElementById("setupPinBtn");
+
+            if (!/^\d{4,8}$/.test(pin1)) {
+                errBox.innerText = "PIN must be 4 to 8 numeric digits.";
+                errBox.classList.remove("hidden");
+                return;
+            }
+            if (pin1 !== pin2) {
+                errBox.innerText = "Both PIN fields do not match.";
+                errBox.classList.remove("hidden");
+                return;
+            }
+
+            errBox.classList.add("hidden");
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>Encrypting & Saving...</span>';
+
+            try {
+                const pinHash = await hashPinSHA256(pin1);
+                await setDoc(doc(db, "admin_settings", "summary_lock"), {
+                    pinHash,
+                    updatedAt: new Date().toISOString()
+                });
+                storedPinHash = pinHash;
+                document.getElementById("pinSetupForm").reset();
+                revealUnlockedSummary();
+            } catch (err) {
+                console.error("Save PIN error:", err);
+                errBox.innerText = "Could not save PIN. Check Firestore rules for admin_settings.";
+                errBox.classList.remove("hidden");
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fa-solid fa-shield-halved"></i><span>Save PIN & Open Summary</span>';
+            }
+        }
+
+        async function handleUnlockSummary(e) {
+            e.preventDefault();
+            const errBox = document.getElementById("pinUnlockError");
+            const input = document.getElementById("enterPinInput");
+            const now = Date.now();
+
+            if (now < lockoutUntilTs) {
+                const secs = Math.ceil((lockoutUntilTs - now) / 1000);
+                errBox.innerText = `Too many wrong attempts. Try again in ${secs}s.`;
+                errBox.classList.remove("hidden");
+                return;
+            }
+
+            if (!storedPinHash) {
+                errBox.innerText = "Security lock not loaded. Reload the page.";
+                errBox.classList.remove("hidden");
+                return;
+            }
+
+            const enteredHash = await hashPinSHA256(input.value.trim());
+            if (enteredHash === storedPinHash) {
+                wrongPinAttempts = 0;
+                errBox.classList.add("hidden");
+                input.value = "";
+                revealUnlockedSummary();
+            } else {
+                wrongPinAttempts++;
+                input.value = "";
+                if (wrongPinAttempts >= 5) {
+                    lockoutUntilTs = Date.now() + 30000;
+                    wrongPinAttempts = 0;
+                    errBox.innerText = "5 wrong PINs entered. Locked for 30 seconds.";
+                } else {
+                    errBox.innerText = `Incorrect PIN! (${5 - wrongPinAttempts} attempt${5 - wrongPinAttempts === 1 ? "" : "s"} left)`;
+                }
+                errBox.classList.remove("hidden");
+                input.focus();
+            }
+        }
+
+        function lockSummaryNow() {
+            isSummaryUnlocked = false;
+            closeCategoryModal();
+            closeEnquiriesModal();
+            closeMonthlyHistoryModal();
+            closeChangePinModal();
+            showPinScreenState("unlock");
+        }
+
+        function openChangePinModal() {
+            document.getElementById("changePinForm").reset();
+            document.getElementById("changePinStatusMsg").classList.add("hidden");
+            const modal = document.getElementById("changePinModal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function closeChangePinModal() {
+            const modal = document.getElementById("changePinModal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        async function handleChangeSummaryPin(e) {
+            e.preventDefault();
+            const oldPin = document.getElementById("oldPinInput").value.trim();
+            const newPin = document.getElementById("newPinInput").value.trim();
+            const confirmPin = document.getElementById("confirmNewPinInput").value.trim();
+            const msg = document.getElementById("changePinStatusMsg");
+            const btn = document.getElementById("changePinSubmitBtn");
+
+            if (!/^\d{4,8}$/.test(newPin)) {
+                msg.className = "text-xs font-bold p-2.5 rounded-xl text-center bg-red-50 text-red-600 border border-red-200";
+                msg.innerText = "New PIN must be 4 to 8 numeric digits.";
+                msg.classList.remove("hidden");
+                return;
+            }
+            if (newPin !== confirmPin) {
+                msg.className = "text-xs font-bold p-2.5 rounded-xl text-center bg-red-50 text-red-600 border border-red-200";
+                msg.innerText = "New PIN and Confirm PIN do not match.";
+                msg.classList.remove("hidden");
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerText = "Updating...";
+
+            try {
+                const oldHash = await hashPinSHA256(oldPin);
+                if (oldHash !== storedPinHash) {
+                    msg.className = "text-xs font-bold p-2.5 rounded-xl text-center bg-red-50 text-red-600 border border-red-200";
+                    msg.innerText = "Current PIN is incorrect.";
+                    msg.classList.remove("hidden");
+                    return;
+                }
+
+                const newHash = await hashPinSHA256(newPin);
+                await setDoc(doc(db, "admin_settings", "summary_lock"), {
+                    pinHash: newHash,
+                    updatedAt: new Date().toISOString()
+                });
+                storedPinHash = newHash;
+
+                msg.className = "text-xs font-bold p-2.5 rounded-xl text-center bg-emerald-50 text-emerald-700 border border-emerald-200";
+                msg.innerText = "PIN updated successfully!";
+                msg.classList.remove("hidden");
+                document.getElementById("changePinForm").reset();
+                setTimeout(() => closeChangePinModal(), 900);
+            } catch (err) {
+                console.error("Update PIN error:", err);
+                msg.className = "text-xs font-bold p-2.5 rounded-xl text-center bg-red-50 text-red-600 border border-red-200";
+                msg.innerText = "Failed to update PIN. Check connection.";
+                msg.classList.remove("hidden");
+            } finally {
+                btn.disabled = false;
+                btn.innerText = "Update PIN";
+            }
+        }
+
+        function togglePinEye(inputId, iconId) {
+            const inp = document.getElementById(inputId);
+            const ico = document.getElementById(iconId);
+            if (!inp || !ico) return;
+            if (inp.type === "password") {
+                inp.type = "text";
+                ico.className = "fa-regular fa-eye-slash";
+            } else {
+                inp.type = "password";
+                ico.className = "fa-regular fa-eye";
+            }
+        }
+
+        window.handleSetupSummaryPin = handleSetupSummaryPin;
+        window.handleUnlockSummary = handleUnlockSummary;
+        window.lockSummaryNow = lockSummaryNow;
+        window.openChangePinModal = openChangePinModal;
+        window.closeChangePinModal = closeChangePinModal;
+        window.handleChangeSummaryPin = handleChangeSummaryPin;
+        window.togglePinEye = togglePinEye;
+
         window.onclick = function (event) {
             if (event.target === document.getElementById("categoryListModal")) closeCategoryModal();
             if (event.target === document.getElementById("enquiriesListModal")) closeEnquiriesModal();
             if (event.target === document.getElementById("monthlyHistoryModal")) closeMonthlyHistoryModal();
+            if (event.target === document.getElementById("changePinModal")) closeChangePinModal();
         };
 
         document.addEventListener("keydown", (e) => {
@@ -1426,23 +1852,25 @@
                 closeCategoryModal();
                 closeEnquiriesModal();
                 closeMonthlyHistoryModal();
+                closeChangePinModal();
             }
         });
 
-        document.getElementById("refreshSummaryBtn")?.addEventListener("click", loadAndRenderSummary);
+        document.getElementById("refreshSummaryBtn")?.addEventListener("click", () => {
+            if (isSummaryUnlocked) loadAndRenderSummary();
+        });
 
+        // Auth Guard -> Always check PIN first before showing Summary or loading data
         setProtectedShellVisible(false);
         protectAdminPage(() => {
-            setProtectedShellVisible(true);
-            loadAndRenderSummary();
+            initSummaryPinGate();
         });
 
         window.addEventListener("pageshow", (event) => {
             if (event.persisted) {
                 setProtectedShellVisible(false);
                 protectAdminPage(() => {
-                    setProtectedShellVisible(true);
-                    loadAndRenderSummary();
+                    initSummaryPinGate();
                 });
             }
         });
