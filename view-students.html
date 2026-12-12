@@ -694,7 +694,36 @@
                         <p class="text-[10px] text-themeMuted text-right">Mode: <strong class="text-themeText">${stu.payMode || 'Cash'}</strong></p>
                     </div>
 
-                    ${lockerCardHtml}
+                 ${lockerCardHtml}
+
+                    <div class="space-y-1.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <h4 class="text-[10px] font-extrabold uppercase tracking-wider ${theme.headingText}">Aadhaar Card</h4>
+                            ${cleanPhotoUrl(stu.aadhaarPhotoUrl)
+                                ? `<a href="${cleanPhotoUrl(stu.aadhaarPhotoUrl)}" target="_blank" class="inline-flex items-center gap-1 text-[10px] font-extrabold text-themeAccent hover:underline"><i class="fa-solid fa-up-right-from-square text-[9px]"></i> View Full Image</a>`
+                                : ''}
+                        </div>
+                        ${cleanPhotoUrl(stu.aadhaarPhotoUrl)
+                            ? `
+                                <div class="p-2.5 rounded-2xl border ${theme.cardBg} space-y-2">
+                                    <a href="${cleanPhotoUrl(stu.aadhaarPhotoUrl)}" target="_blank" class="block rounded-xl overflow-hidden border border-themeBorder bg-themeSubtle">
+                                        <img
+                                            src="${cleanPhotoUrl(stu.aadhaarPhotoUrl)}"
+                                            referrerpolicy="no-referrer"
+                                            alt="${stu.name} Aadhaar Card"
+                                            class="w-full max-h-64 object-contain bg-white"
+                                            onerror="this.parentElement.innerHTML='<div class=\\'p-4 text-center text-[11px] font-bold text-red-600\\'>Unable to load Aadhaar card image. Check the link in Edit.</div>'"
+                                        >
+                                    </a>
+                                </div>
+                            `
+                            : `
+                                <div class="p-3.5 rounded-2xl border border-dashed ${theme.cardBg} flex items-center justify-between gap-2">
+                                    <span class="text-[11px] font-semibold text-themeMuted"><i class="fa-solid fa-id-card mr-1.5 opacity-70"></i>No Aadhaar card image uploaded yet.</span>
+                                    <button type="button" onclick="openStudentDetailModal('${stu.docId}', 'edit')" class="px-2.5 py-1 rounded-lg bg-themeBlue text-themeWhite text-[10px] font-bold hover:bg-themeBlueHover transition cursor-pointer shrink-0">+ Add Link</button>
+                                </div>
+                            `}
+                    </div>
                 `;
 
                 const waLocker = stu.hasLocker ? `\n*Locker Deposit (Refundable):* ₹${stu.lockerDeposit || 0}${stu.lockerNo ? ' (' + stu.lockerNo + ')' : ''}` : '';
@@ -766,6 +795,7 @@ Thank you!`
                         </div>
                         <div class="grid grid-cols-2 gap-2.5 p-3.5 rounded-2xl border ${theme.cardBg}">
                             <div class="col-span-2"><label class="block text-[10px] font-bold uppercase text-themeMuted mb-1">Postimages Direct Link (DP)</label><input type="text" id="editPhotoUrl" value="${stu.photoUrl || ''}" placeholder="https://i.postimg.cc/..." class="w-full px-3 py-2 rounded-xl border border-themeBorder bg-white text-xs font-medium"></div>
+                            <div class="col-span-2"><label class="block text-[10px] font-bold uppercase text-themeMuted mb-1">Aadhaar Card Photo Link</label><input type="text" id="editAadhaarUrl" value="${stu.aadhaarPhotoUrl || ''}" placeholder="https://i.postimg.cc/..." class="w-full px-3 py-2 rounded-xl border border-themeBorder bg-white text-xs font-medium"></div>
                             <div class="col-span-2 sm:col-span-1"><label class="block text-[10px] font-bold uppercase text-themeMuted mb-1">Student Name *</label><input type="text" id="editName" required value="${stu.name}" class="w-full px-3 py-2 rounded-xl border border-themeBorder bg-white text-xs font-bold"></div>
                             <div class="col-span-2 sm:col-span-1"><label class="block text-[10px] font-bold uppercase text-themeMuted mb-1">Mobile *</label><input type="tel" id="editPhone" required pattern="[0-9]{10}" maxlength="10" value="${stu.phone}" class="w-full px-3 py-2 rounded-xl border border-themeBorder bg-white text-xs font-bold"></div>
                             <div><label class="block text-[10px] font-bold uppercase text-themeMuted mb-1">Father's Name</label><input type="text" id="editFather" value="${stu.father || ''}" class="w-full px-3 py-2 rounded-xl border border-themeBorder bg-white text-xs font-semibold"></div>
@@ -886,6 +916,7 @@ Thank you!`
 
             const updates = {
                 photoUrl: cleanPhotoUrl(document.getElementById('editPhotoUrl').value),
+                aadhaarPhotoUrl: cleanPhotoUrl(document.getElementById('editAadhaarUrl').value),
                 name: document.getElementById('editName').value.trim(),
                 phone: document.getElementById('editPhone').value.trim(),
                 father: document.getElementById('editFather').value.trim(),

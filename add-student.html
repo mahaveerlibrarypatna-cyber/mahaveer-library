@@ -182,6 +182,26 @@
                     </div>
                 </div>
 
+                <!-- Aadhaar Card Photo URL + Live Preview Bar -->
+                <div class="p-3.5 rounded-2xl bg-themeSubtle/70 border border-themeBorder flex items-center gap-3.5">
+                    <div class="w-20 h-14 sm:w-24 sm:h-16 rounded-xl bg-themeLightBlue border-2 border-themeBlue overflow-hidden flex items-center justify-center shrink-0 shadow-xs">
+                        <img id="aadhaarPreviewImg" src="" referrerpolicy="no-referrer" alt="Aadhaar Card" class="hidden w-full h-full object-cover" onerror="handleAadhaarError()">
+                        <i id="aadhaarPreviewIcon" class="fa-solid fa-id-card text-xl sm:text-2xl text-themeBlue/60"></i>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <label for="stuAadhaarUrl" class="block text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-themeBlue mb-1">
+                            <i class="fa-solid fa-id-card text-themeAccent mr-1"></i> Aadhaar Card Direct Link (Optional)
+                        </label>
+                        <input 
+                            type="text" 
+                            id="stuAadhaarUrl" 
+                            oninput="previewAadhaarUrl()" 
+                            placeholder="Paste Aadhaar image direct link (https://i.postimg.cc/...)" 
+                            class="w-full px-3 py-2 rounded-xl border border-themeBorder bg-themeWhite focus:outline-none focus:border-themeAccent text-xs sm:text-sm font-medium"
+                        >
+                    </div>
+                </div>
+
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4">
                     <div>
                         <label class="block text-[11px] font-bold uppercase tracking-wider text-themeText mb-1.5">
@@ -785,6 +805,25 @@
             document.getElementById('photoPreviewIcon').classList.remove('hidden');
         }
 
+        function previewAadhaarUrl() {
+            const url = cleanPhotoUrl(document.getElementById('stuAadhaarUrl').value);
+            const img = document.getElementById('aadhaarPreviewImg');
+            const icon = document.getElementById('aadhaarPreviewIcon');
+
+            if (url) {
+                img.src = url;
+                img.classList.remove('hidden');
+                icon.classList.add('hidden');
+            } else {
+                handleAadhaarError();
+            }
+        }
+
+        function handleAadhaarError() {
+            document.getElementById('aadhaarPreviewImg').classList.add('hidden');
+            document.getElementById('aadhaarPreviewIcon').classList.remove('hidden');
+        }
+
         function toggleLockerBox() {
             const checked = document.getElementById('stuLockerToggle').checked;
             document.getElementById('lockerDetailsBox').classList.toggle('hidden', !checked);
@@ -1105,6 +1144,7 @@
             try {
                 const customId = document.getElementById('stuIdInput').value.trim().toUpperCase() || generateNextStudentId(studentsCache);
                 const photoUrl = cleanPhotoUrl(document.getElementById('stuPhotoUrl').value);
+                const aadhaarPhotoUrl = cleanPhotoUrl(document.getElementById('stuAadhaarUrl').value);
                 const name = document.getElementById('stuName').value.trim();
                 const phone = document.getElementById('stuPhone').value.trim();
                 const father = document.getElementById('stuFather').value.trim();
@@ -1139,6 +1179,7 @@
                 const newStudent = {
                     id: customId,
                     photoUrl,
+                    aadhaarPhotoUrl,
                     name,
                     phone,
                     father,
@@ -1225,6 +1266,7 @@ Thank you for joining!`
             document.getElementById('successModal').classList.remove('flex');
             document.getElementById('addStudentForm').reset();
             handlePhotoError();
+            handleAadhaarError();
             toggleLockerBox();
             chosenSeatCode = "";
             updateSelectedSeatUI();
@@ -1236,6 +1278,8 @@ Thank you for joining!`
         // Expose functions for HTML event handlers
         window.previewPhotoUrl = previewPhotoUrl;
         window.handlePhotoError = handlePhotoError;
+        window.previewAadhaarUrl = previewAadhaarUrl;
+        window.handleAadhaarError = handleAadhaarError;
         window.toggleLockerBox = toggleLockerBox;
         window.onTimeRangeChange = onTimeRangeChange;
         window.applyQuickTimePreset = applyQuickTimePreset;
