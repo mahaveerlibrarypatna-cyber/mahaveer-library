@@ -62,13 +62,13 @@
 
         @keyframes pulseAlert {
             0%, 100% { opacity: 1; transform: scale(1); }
-            50% { opacity: 0.45; transform: scale(0.97); }
+            50% { opacity: 0.42; transform: scale(0.96); }
         }
         .overdue-blink {
-            animation: pulseAlert 1.3s infinite ease-in-out;
+            animation: pulseAlert 1.35s infinite ease-in-out;
         }
         .orange-blink {
-            animation: pulseAlert 1.2s infinite ease-in-out;
+            animation: pulseAlert 1.15s infinite ease-in-out;
         }
 
         .seat-box {
@@ -354,29 +354,26 @@
 
             <div class="p-3 sm:p-5 overflow-y-auto flex-1 space-y-3.5">
 
-                <!-- 3-Mode Map Controls: ALL | TIME SEARCH (AM/PM) | SHIFT SEARCH -->
+                <!-- 2-Mode Map Controls: ALL SEATS | TIME SEARCH (AM/PM) -->
                 <div class="rounded-2xl bg-themeSubtle/80 border border-themeBorder p-3 sm:p-3.5 space-y-3">
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <div class="inline-flex items-center gap-1.5 bg-themeWhite p-1 rounded-xl border border-themeBorder">
-                            <button type="button" id="modeBtnAll" onclick="setMapViewMode('all')" class="px-3 py-1.5 rounded-lg bg-themeBlue text-themeWhite text-[11px] font-extrabold transition cursor-pointer">
+                            <button type="button" id="modeBtnAll" onclick="setMapViewMode('all')" class="px-3.5 py-1.5 rounded-lg bg-themeBlue text-themeWhite text-[11px] font-extrabold transition cursor-pointer">
                                 <i class="fa-solid fa-border-all mr-1"></i>All Seats
                             </button>
-                            <button type="button" id="modeBtnTime" onclick="setMapViewMode('time')" class="px-3 py-1.5 rounded-lg text-themeBlue hover:bg-themeSubtle text-[11px] font-extrabold transition cursor-pointer">
+                            <button type="button" id="modeBtnTime" onclick="setMapViewMode('time')" class="px-3.5 py-1.5 rounded-lg text-themeBlue hover:bg-themeSubtle text-[11px] font-extrabold transition cursor-pointer">
                                 <i class="fa-regular fa-clock mr-1"></i>Time Search
-                            </button>
-                            <button type="button" id="modeBtnShift" onclick="setMapViewMode('shift')" class="px-3 py-1.5 rounded-lg text-themeBlue hover:bg-themeSubtle text-[11px] font-extrabold transition cursor-pointer">
-                                <i class="fa-solid fa-magnifying-glass mr-1"></i>Shift Search
                             </button>
                         </div>
 
                         <div id="mapFilterLegend" class="flex flex-wrap items-center gap-2.5 text-[10px] font-bold">
                             <span class="flex items-center gap-1 text-themeBlue"><i class="w-2.5 h-2.5 rounded-xs bg-themeWhite border border-themeBlue inline-block"></i>Empty</span>
-                            <span class="flex items-center gap-1 text-themeAccent"><i class="w-2.5 h-2.5 rounded-xs bg-themeAccent inline-block"></i>Time Free (6AM–9PM)</span>
-                            <span class="flex items-center gap-1 text-red-600"><i class="w-2.5 h-2.5 rounded-xs bg-red-600 inline-block"></i>Full (6AM–9PM)</span>
+                            <span class="flex items-center gap-1 text-themeAccent"><i class="w-2.5 h-2.5 rounded-xs bg-themeAccent inline-block"></i>Partial</span>
+                            <span class="flex items-center gap-1 text-red-600"><i class="w-2.5 h-2.5 rounded-xs bg-red-600 inline-block"></i>Full (9AM–10PM)</span>
                         </div>
                     </div>
 
-                    <!-- MODE 2 PANEL: TIME RANGE SEARCH (AM/PM) -->
+                    <!-- TIME RANGE SEARCH PANEL (AM/PM) -->
                     <div id="mapTimeSearchPanel" class="hidden pt-2.5 border-t border-themeBorder/80 space-y-2.5">
                         <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end">
                             <div class="sm:col-span-5 space-y-1">
@@ -384,8 +381,8 @@
                                 <div class="grid grid-cols-3 gap-1.5">
                                     <select id="mapSearchStartH" onchange="applyMapTimeSearch()" class="px-2 py-1.5 rounded-lg border border-themeBorder bg-themeWhite text-xs font-extrabold text-themeBlue">
                                         <option value="1">01</option><option value="2">02</option><option value="3">03</option><option value="4">04</option>
-                                        <option value="5">05</option><option value="6" selected>06</option><option value="7">07</option><option value="8">08</option>
-                                        <option value="9">09</option><option value="10">10</option><option value="11">11</option><option value="12">12</option>
+                                        <option value="5">05</option><option value="6">06</option><option value="7">07</option><option value="8">08</option>
+                                        <option value="9" selected>09</option><option value="10">10</option><option value="11">11</option><option value="12">12</option>
                                     </select>
                                     <select id="mapSearchStartM" onchange="applyMapTimeSearch()" class="px-2 py-1.5 rounded-lg border border-themeBorder bg-themeWhite text-xs font-extrabold text-themeBlue">
                                         <option value="00" selected>00</option><option value="15">15</option><option value="30">30</option><option value="45">45</option>
@@ -400,15 +397,15 @@
                                 <span class="block text-[9px] font-extrabold uppercase text-themeMuted">To Time</span>
                                 <div class="grid grid-cols-3 gap-1.5">
                                     <select id="mapSearchEndH" onchange="applyMapTimeSearch()" class="px-2 py-1.5 rounded-lg border border-themeBorder bg-themeWhite text-xs font-extrabold text-themeBlue">
-                                        <option value="1">01</option><option value="2">02</option><option value="3">03</option><option value="4">04</option>
+                                        <option value="1">01</option><option value="2" selected>02</option><option value="3">03</option><option value="4">04</option>
                                         <option value="5">05</option><option value="6">06</option><option value="7">07</option><option value="8">08</option>
-                                        <option value="9">09</option><option value="10">10</option><option value="11" selected>11</option><option value="12">12</option>
+                                        <option value="9">09</option><option value="10">10</option><option value="11">11</option><option value="12">12</option>
                                     </select>
                                     <select id="mapSearchEndM" onchange="applyMapTimeSearch()" class="px-2 py-1.5 rounded-lg border border-themeBorder bg-themeWhite text-xs font-extrabold text-themeBlue">
                                         <option value="00" selected>00</option><option value="15">15</option><option value="30">30</option><option value="45">45</option>
                                     </select>
                                     <select id="mapSearchEndMer" onchange="applyMapTimeSearch()" class="px-2 py-1.5 rounded-lg border border-themeBorder bg-themeBlue text-themeWhite text-xs font-extrabold">
-                                        <option value="AM" selected>AM</option><option value="PM">PM</option>
+                                        <option value="AM">AM</option><option value="PM" selected>PM</option>
                                     </select>
                                 </div>
                             </div>
@@ -419,32 +416,6 @@
                                 </span>
                             </div>
                         </div>
-                    </div>
-
-                    <!-- MODE 3 PANEL: SHIFT NAME SEARCH WITH AUTO-SUGGESTIONS & SPELL FIX -->
-                    <div id="mapShiftSearchPanel" class="hidden pt-2.5 border-t border-themeBorder/80 space-y-2">
-                        <div class="flex items-center gap-2">
-                            <input
-                                type="text"
-                                id="mapShiftSearchInput"
-                                oninput="onMapShiftSearchInput()"
-                                onkeydown="if(event.key==='Enter'){ event.preventDefault(); applyMapShiftSearch(); }"
-                                placeholder="Type shift name (e.g. MORNING, AFTERNOON, FULL DAY, NIGHT)..."
-                                class="flex-1 min-w-0 px-3 py-2 rounded-xl border border-themeBorder bg-themeWhite focus:outline-none focus:border-themeAccent text-xs font-extrabold text-themeBlue uppercase"
-                            >
-                            <button type="button" onclick="applyMapShiftSearch()" class="px-3.5 py-2 rounded-xl bg-themeAccent hover:bg-themeAccentHover text-themeWhite text-xs font-bold cursor-pointer shrink-0">
-                                Search
-                            </button>
-                            <button type="button" onclick="clearMapShiftSearch()" class="px-3 py-2 rounded-xl bg-themeWhite border border-themeBorder text-themeMuted hover:text-themeBlue text-xs font-bold cursor-pointer shrink-0">
-                                Clear
-                            </button>
-                        </div>
-
-                        <!-- Live Suggestions Chips -->
-                        <div id="mapShiftSuggestions" class="flex flex-wrap items-center gap-1.5"></div>
-
-                        <!-- Auto-Corrected Match Info -->
-                        <div id="mapShiftStatusLine" class="hidden text-[11px] font-bold text-themeBlue"></div>
                     </div>
                 </div>
 
@@ -512,7 +483,7 @@
         </div>
     </div>
 
-    <!-- ==================== 8. POPUP MODAL 3: FULL COLOR-THEMED STUDENT PROFILE ==================== -->
+    <!-- ==================== 8. POPUP MODAL 3: STUDENT PROFILE ==================== -->
     <div id="studentDetailModal" class="fixed inset-0 z-[60] hidden items-end sm:items-center justify-center bg-slate-900/75 backdrop-blur-xs p-0 sm:p-5">
         <div id="detailModalContainer" class="bg-themeWhite w-full max-w-xl rounded-t-3xl sm:rounded-3xl border-t-2 sm:border-2 border-emerald-500 shadow-2xl overflow-hidden modal-animate max-h-[90dvh] flex flex-col">
             
@@ -523,7 +494,6 @@
                         <div class="flex flex-wrap items-center gap-1.5">
                             <span id="detailIdBadge" class="px-2 py-0.5 rounded bg-black/20 text-[9px] sm:text-[10px] font-bold uppercase">S.NO: 001</span>
                             <span id="detailSeatPill" class="px-2 py-0.5 rounded bg-black/25 text-[9px] sm:text-[10px] font-extrabold uppercase">SEAT #12</span>
-                            <span id="detailPlanBadge" class="hidden px-2 py-0.5 rounded bg-black/25 text-[9px] sm:text-[10px] font-extrabold uppercase">1 MONTH</span>
                             <span id="detailStatusBadge" class="px-2 py-0.5 rounded bg-white text-emerald-700 text-[9px] sm:text-[10px] font-extrabold uppercase">PAID</span>
                         </div>
                         <h2 id="detailNameText" class="font-heading text-base sm:text-xl font-extrabold mt-0.5 truncate">Student Name</h2>
@@ -571,9 +541,9 @@
 
                 <div>
                     <label for="enqVisitorNote" class="block text-[11px] font-bold uppercase tracking-wider text-themeText mb-1.5">
-                        Preferred Shift / Note (Optional)
+                        Preferred Timing / Note (Optional)
                     </label>
-                    <input type="text" id="enqVisitorNote" placeholder="e.g. Morning shift, Full day, Exam prep" class="w-full px-3.5 py-2.5 rounded-xl border border-themeBorder bg-themeSubtle/40 focus:bg-themeWhite focus:outline-none focus:border-themeAccent text-sm font-medium">
+                    <input type="text" id="enqVisitorNote" placeholder="e.g. 9 AM - 2 PM, Full day, Exam prep" class="w-full px-3.5 py-2.5 rounded-xl border border-themeBorder bg-themeSubtle/40 focus:bg-themeWhite focus:outline-none focus:border-themeAccent text-sm font-medium">
                 </div>
 
                 <div id="enqSaveStatus" class="hidden text-xs font-bold p-2.5 rounded-xl text-center"></div>
@@ -607,40 +577,13 @@
 
         const PREMIUM_SEATS = new Set([154, 155, 156, 157, 158, 164, 163, 162, 161, 160, 159, 176, 177, 178, 179, 180, 181]);
         const LARGE_SEATS   = new Set([26, 27, 65, 64, 1, 54, 128]);
-
-        const SHIFT_OPTIONS = [
-            { id: "morning", name: "Morning Shift", time: "06:00 AM - 11:00 AM" },
-            { id: "afternoon", name: "Afternoon Shift", time: "11:00 AM - 04:00 PM" },
-            { id: "evening", name: "Evening Shift", time: "04:00 PM - 09:00 PM" },
-            { id: "fullday", name: "Full-Day Reserved", time: "Open 24 Hours" },
-            { id: "custom", name: "Customize Shift", time: "Custom Time" }
-        ];
-
-        const LIB_SETTINGS = {
-            libraryName: "Mahaveer Library",
-            address: "1, Bahadurpur Rd, Rajendra Nagar, Patna 800006",
-            whatsapp: "919296085123",
-            totalSeats: 181,
-            shifts: SHIFT_OPTIONS
-        };
+        const LIB_NAME      = "Mahaveer Library";
 
         let studentsCache = [];
         let selectedSeatInspector = null;
         let activeFeeModalType = 'overdue';
         let activeModalStudentId = null;
-        const STANDARD_SHIFTS = ["MORNING", "AFTERNOON", "EVENING", "FULL DAY", "NIGHT", "DOUBLE SHIFT", "CUSTOM"];
-        const SHIFT_ALIASES = {
-            "MRNG": "MORNING", "MOR": "MORNING", "MORN": "MORNING", "MORINING": "MORNING", "MORNIG": "MORNING", "MORINIG": "MORNING",
-            "AFT": "AFTERNOON", "AFTR": "AFTERNOON", "AFTERNON": "AFTERNOON", "AFTRNOON": "AFTERNOON", "NOON": "AFTERNOON",
-            "EVE": "EVENING", "EVNG": "EVENING", "EVNING": "EVENING", "EVENIG": "EVENING",
-            "FULL": "FULL DAY", "FULLDAY": "FULL DAY", "FULDAY": "FULL DAY", "FUL DAY": "FULL DAY", "24HR": "FULL DAY", "24X7": "FULL DAY",
-            "NGHT": "NIGHT", "NITE": "NIGHT", "NIGT": "NIGHT",
-            "DBL": "DOUBLE SHIFT", "DOUBLE": "DOUBLE SHIFT", "DUBBLE": "DOUBLE SHIFT"
-        };
-
-        let mapViewMode = 'all'; // 'all' | 'time' | 'shift'
-        let mapShiftSearchActiveTerm = '';
-        let mapShiftMatchedSeats = new Set();
+        let mapViewMode = 'all'; // 'all' | 'time'
 
         function cleanPhotoUrl(rawUrl) {
             if (!rawUrl) return "";
@@ -658,131 +601,6 @@
             }
             if (Number(stu.dueAmount) > 0) return "dues";
             return "paid";
-        }
-
-        async function loadStudentsFromFirebase() {
-            try {
-                const snap = await getDocs(collection(db, "students"));
-                studentsCache = snap.docs.map(d => {
-                    const data = d.data();
-                    return {
-                        ...data,
-                        docId: d.id,
-                        id: data.id || d.id,
-                        feeStatus: computeEffectiveStatus(data)
-                    };
-                });
-                syncAllDashboardViews();
-            } catch (err) {
-                console.error("Firestore load error:", err);
-            }
-        }
-
-        function getShiftDisplay(stu, full = false) {
-            const name = getStudentShiftName(stu);
-            const time = getStudentTimeLabel(stu);
-            return full ? `${name} (${time})` : name;
-        }
-
-        // 5-Day Grace Period & Expiry Info for both Overdue and Dues
-        function getStudentGraceInfo(stu) {
-            const today = new Date();
-            today.setHours(0, 0, 0, 0);
-
-            let diffDays = 0;
-            if (stu.validTill) {
-                const exp = new Date(stu.validTill);
-                exp.setHours(0, 0, 0, 0);
-                diffDays = Math.floor((today - exp) / (1000 * 60 * 60 * 24));
-            }
-
-            if (stu.feeStatus === 'overdue') {
-                const daysExpired = Math.max(0, diffDays);
-                const graceLeft = Math.max(0, 5 - daysExpired);
-                const subText = daysExpired === 0
-                    ? `Expires today • 5d grace period`
-                    : (graceLeft > 0
-                        ? `Expired ${daysExpired}d ago • ${graceLeft}d grace left`
-                        : `Expired ${daysExpired}d ago • Grace period over`);
-                return {
-                    shouldBlink: true,
-                    daysExpired,
-                    graceLeft,
-                    badgeLabel: graceLeft > 0 ? `${graceLeft}d Grace Left` : `Expired ${daysExpired}d`,
-                    subText
-                };
-            }
-
-            if (stu.feeStatus === 'dues') {
-                const refDateStr = stu.dueSinceDate || stu.joinDate;
-                let daysSinceDue = 0;
-                if (refDateStr) {
-                    const ref = new Date(refDateStr);
-                    ref.setHours(0, 0, 0, 0);
-                    daysSinceDue = Math.max(0, Math.floor((today - ref) / (1000 * 60 * 60 * 24)));
-                }
-                const graceLeft = Math.max(0, 5 - daysSinceDue);
-                const expiryNote = diffDays < 0 ? ` • Plan ends in ${Math.abs(diffDays)}d` : '';
-                return {
-                    shouldBlink: true,
-                    daysExpired: 0,
-                    graceLeft,
-                    badgeLabel: graceLeft > 0 ? `Dues • ${graceLeft}d Grace` : `Dues Pending`,
-                    subText: `${graceLeft > 0 ? graceLeft + 'd seat grace left' : '5d grace crossed'}${expiryNote}`
-                };
-            }
-
-            const daysLeft = Math.max(0, Math.abs(diffDays));
-            return {
-                shouldBlink: false,
-                daysExpired: 0,
-                graceLeft: 5,
-                badgeLabel: 'PAID',
-                subText: stu.validTill ? `Expires in ${daysLeft}d (${stu.validTill})` : 'Active'
-            };
-        }
-
-       function levenshtein(a, b) {
-            const m = a.length, n = b.length;
-            const dp = Array.from({ length: m + 1 }, () => Array(n + 1).fill(0));
-            for (let i = 0; i <= m; i++) dp[i][0] = i;
-            for (let j = 0; j <= n; j++) dp[0][j] = j;
-            for (let i = 1; i <= m; i++) {
-                for (let j = 1; j <= n; j++) {
-                    const cost = a[i - 1] === b[j - 1] ? 0 : 1;
-                    dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost);
-                }
-            }
-            return dp[m][n];
-        }
-
-        function getAllUniqueShiftNames() {
-            const fromDb = studentsCache
-                .map(s => getStudentShiftName(s))
-                .filter(Boolean);
-            return [...new Set([...STANDARD_SHIFTS, ...fromDb])];
-        }
-
-        function fixShiftSpelling(rawInput) {
-            const cleaned = String(rawInput || "").trim().toUpperCase().replace(/\s+/g, " ");
-            if (!cleaned) return { corrected: "", wasFixed: false };
-            if (SHIFT_ALIASES[cleaned]) {
-                return { corrected: SHIFT_ALIASES[cleaned], wasFixed: SHIFT_ALIASES[cleaned] !== cleaned };
-            }
-            const candidates = getAllUniqueShiftNames();
-            if (candidates.includes(cleaned)) return { corrected: cleaned, wasFixed: false };
-
-            let bestMatch = cleaned;
-            let bestDist = Infinity;
-            for (const cand of candidates) {
-                const dist = levenshtein(cleaned, cand);
-                const maxAllowed = cand.length >= 6 ? 2 : 1;
-                if (dist <= maxAllowed && dist < bestDist) {
-                    bestDist = dist;
-                    bestMatch = cand;
-                }
-            }
-            return { corrected: bestMatch, wasFixed: bestMatch !== cleaned };
         }
 
         function toMinutes12h(hour, min, mer) {
@@ -858,6 +676,12 @@
             return "Time Not Set";
         }
 
+        function getShiftDisplay(stu, full = false) {
+            const name = getStudentShiftName(stu);
+            const time = getStudentTimeLabel(stu);
+            return full ? `${name} (${time})` : name;
+        }
+
         function toTimeSegments(start, end) {
             if (start === end) return [[0, 1440]];
             if (start < end) return [[start, end]];
@@ -875,13 +699,18 @@
             return false;
         }
 
-        // Library daytime window: 6:00 AM (360) to 9:00 PM (1260)
-        function getDaytimeCoverage6to9(occupants) {
-            const DAY_START = 360;  // 06:00 AM
-            const DAY_END   = 1260; // 09:00 PM
+        // Daytime Full Check: 9:00 AM (540) to 10:00 PM (1320) -> 13 hours
+        // If 2 hours or less (<= 120 mins) remain free in this window, treat seat as ALMOST FULL / FULL (Red)
+        function getDaytimeCoverage9to10(occupants) {
+            const DAY_START = 540;  // 09:00 AM
+            const DAY_END   = 1320; // 10:00 PM
             const clipped = [];
 
             for (const occ of occupants) {
+                const sh = String(occ.shift || occ.shiftName || "").toLowerCase();
+                if (sh === "fullday" || sh === "full day") {
+                    return { isFull: true, freeSlots: [], totalFreeMin: 0 };
+                }
                 const r = getStudentTimeRange(occ);
                 if (!r) continue;
                 const segs = toTimeSegments(r[0], r[1]);
@@ -893,7 +722,7 @@
             }
 
             if (clipped.length === 0) {
-                return { isFull: false, freeSlots: [[DAY_START, DAY_END]] };
+                return { isFull: false, freeSlots: [[DAY_START, DAY_END]], totalFreeMin: DAY_END - DAY_START };
             }
 
             clipped.sort((x, y) => x[0] - y[0]);
@@ -909,29 +738,115 @@
 
             const freeSlots = [];
             let cursor = DAY_START;
+            let totalFreeMin = 0;
+
             for (const [a, b] of merged) {
-                if (a > cursor) freeSlots.push([cursor, a]);
+                if (a > cursor) {
+                    freeSlots.push([cursor, a]);
+                    totalFreeMin += (a - cursor);
+                }
                 cursor = Math.max(cursor, b);
             }
-            if (cursor < DAY_END) freeSlots.push([cursor, DAY_END]);
+            if (cursor < DAY_END) {
+                freeSlots.push([cursor, DAY_END]);
+                totalFreeMin += (DAY_END - cursor);
+            }
 
-            return { isFull: freeSlots.length === 0, freeSlots };
+            // Almost full rule: if <= 120 minutes (2 hours) left between 9 AM and 10 PM -> Red
+            const isFull = totalFreeMin <= 120;
+            return { isFull, freeSlots, totalFreeMin };
         }
 
         function getSeatState(seatNum) {
             const code = String(seatNum);
             const seatOccupants = studentsCache.filter(s => String(s.seat || '').trim() === code);
             if (seatOccupants.length === 0) {
-                return { status: 'free', hasAlert: false, occupants: [], freeSlots: [[360, 1260]] };
+                return { status: 'free', hasAlert: false, occupants: [], freeSlots: [[540, 1320]] };
             }
 
             const hasAlert = seatOccupants.some(s => s.feeStatus === 'overdue' || s.feeStatus === 'dues');
-            const cov = getDaytimeCoverage6to9(seatOccupants);
+            const cov = getDaytimeCoverage9to10(seatOccupants);
 
             if (cov.isFull) {
-                return { status: 'full', hasAlert, occupants: seatOccupants, freeSlots: [] };
+                return { status: 'full', hasAlert, occupants: seatOccupants, freeSlots: cov.freeSlots };
             }
             return { status: 'partial', hasAlert, occupants: seatOccupants, freeSlots: cov.freeSlots };
+        }
+
+        // 5-Day Grace Period & Expiry Info for both Overdue and Dues
+        function getStudentGraceInfo(stu) {
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+
+            let diffDays = 0;
+            if (stu.validTill) {
+                const exp = new Date(stu.validTill);
+                exp.setHours(0, 0, 0, 0);
+                diffDays = Math.floor((today - exp) / (1000 * 60 * 60 * 24));
+            }
+
+            if (stu.feeStatus === 'overdue') {
+                const daysExpired = Math.max(0, diffDays);
+                const graceLeft = Math.max(0, 5 - daysExpired);
+                const subText = daysExpired === 0
+                    ? `Expires today • 5d grace period`
+                    : (graceLeft > 0
+                        ? `Expired ${daysExpired}d ago • ${graceLeft}d grace left`
+                        : `Expired ${daysExpired}d ago • Grace over`);
+                return {
+                    shouldBlink: true,
+                    daysExpired,
+                    graceLeft,
+                    badgeLabel: graceLeft > 0 ? `${graceLeft}d Grace Left` : `Expired ${daysExpired}d`,
+                    subText
+                };
+            }
+
+            if (stu.feeStatus === 'dues') {
+                const refDateStr = stu.dueSinceDate || stu.joinDate;
+                let daysSinceDue = 0;
+                if (refDateStr) {
+                    const ref = new Date(refDateStr);
+                    ref.setHours(0, 0, 0, 0);
+                    daysSinceDue = Math.max(0, Math.floor((today - ref) / (1000 * 60 * 60 * 24)));
+                }
+                const graceLeft = Math.max(0, 5 - daysSinceDue);
+                const expiryNote = diffDays < 0 ? ` • Ends in ${Math.abs(diffDays)}d` : '';
+                return {
+                    shouldBlink: true,
+                    daysExpired: 0,
+                    graceLeft,
+                    badgeLabel: graceLeft > 0 ? `Dues • ${graceLeft}d Grace` : `Dues Pending`,
+                    subText: `${graceLeft > 0 ? graceLeft + 'd grace left' : '5d grace crossed'}${expiryNote}`
+                };
+            }
+
+            const daysLeft = Math.max(0, Math.abs(diffDays));
+            return {
+                shouldBlink: false,
+                daysExpired: 0,
+                graceLeft: 5,
+                badgeLabel: 'PAID',
+                subText: stu.validTill ? `Valid till ${stu.validTill} (${daysLeft}d left)` : 'Active'
+            };
+        }
+
+        async function loadStudentsFromFirebase() {
+            try {
+                const snap = await getDocs(collection(db, "students"));
+                studentsCache = snap.docs.map(d => {
+                    const data = d.data();
+                    return {
+                        ...data,
+                        docId: d.id,
+                        id: data.id || d.id,
+                        feeStatus: computeEffectiveStatus(data)
+                    };
+                });
+                syncAllDashboardViews();
+            } catch (err) {
+                console.error("Firestore load error:", err);
+            }
         }
 
         function refreshDashboardKPIs() {
@@ -959,7 +874,6 @@
             const modal = document.getElementById('seatMapModal');
             modal.classList.remove('hidden');
             modal.classList.add('flex');
-            renderShiftSuggestions('');
             renderOwnerSeatMap();
             loadStudentsFromFirebase();
         }
@@ -971,12 +885,12 @@
         }
 
         function getMapSearchTimeData() {
-            const sh = document.getElementById('mapSearchStartH')?.value || '6';
+            const sh = document.getElementById('mapSearchStartH')?.value || '9';
             const sm = document.getElementById('mapSearchStartM')?.value || '00';
             const smer = document.getElementById('mapSearchStartMer')?.value || 'AM';
-            const eh = document.getElementById('mapSearchEndH')?.value || '11';
+            const eh = document.getElementById('mapSearchEndH')?.value || '2';
             const em = document.getElementById('mapSearchEndM')?.value || '00';
-            const emer = document.getElementById('mapSearchEndMer')?.value || 'AM';
+            const emer = document.getElementById('mapSearchEndMer')?.value || 'PM';
             return {
                 startMin: toMinutes12h(sh, sm, smer),
                 endMin: toMinutes12h(eh, em, emer),
@@ -1003,125 +917,42 @@
         function setMapViewMode(mode) {
             mapViewMode = mode;
 
-            const activeCls = 'px-3 py-1.5 rounded-lg bg-themeBlue text-themeWhite text-[11px] font-extrabold transition cursor-pointer';
-            const idleCls   = 'px-3 py-1.5 rounded-lg text-themeBlue hover:bg-themeSubtle text-[11px] font-extrabold transition cursor-pointer';
+            const activeCls = 'px-3.5 py-1.5 rounded-lg bg-themeBlue text-themeWhite text-[11px] font-extrabold transition cursor-pointer';
+            const idleCls   = 'px-3.5 py-1.5 rounded-lg text-themeBlue hover:bg-themeSubtle text-[11px] font-extrabold transition cursor-pointer';
 
             document.getElementById('modeBtnAll').className = mode === 'all' ? activeCls : idleCls;
             document.getElementById('modeBtnTime').className = mode === 'time' ? activeCls : idleCls;
-            document.getElementById('modeBtnShift').className = mode === 'shift' ? activeCls : idleCls;
-
             document.getElementById('mapTimeSearchPanel').classList.toggle('hidden', mode !== 'time');
-            document.getElementById('mapShiftSearchPanel').classList.toggle('hidden', mode !== 'shift');
 
             const legend = document.getElementById('mapFilterLegend');
             if (mode === 'all') {
                 legend.innerHTML = `
                     <span class="flex items-center gap-1 text-themeBlue"><i class="w-2.5 h-2.5 rounded-xs bg-themeWhite border border-themeBlue inline-block"></i>Empty</span>
-                    <span class="flex items-center gap-1 text-themeAccent"><i class="w-2.5 h-2.5 rounded-xs bg-themeAccent inline-block"></i>Time Free (6AM–9PM)</span>
-                    <span class="flex items-center gap-1 text-red-600"><i class="w-2.5 h-2.5 rounded-xs bg-red-600 inline-block"></i>Full (6AM–9PM)</span>
+                    <span class="flex items-center gap-1 text-themeAccent"><i class="w-2.5 h-2.5 rounded-xs bg-themeAccent inline-block"></i>Partial</span>
+                    <span class="flex items-center gap-1 text-red-600"><i class="w-2.5 h-2.5 rounded-xs bg-red-600 inline-block"></i>Full (9AM–10PM)</span>
                 `;
-            } else if (mode === 'time') {
-                legend.innerHTML = `
-                    <span class="flex items-center gap-1 text-themeAccent"><i class="w-2.5 h-2.5 rounded-xs bg-themeAccent orange-blink inline-block"></i>Free in Searched Time</span>
-                    <span class="flex items-center gap-1 text-red-600"><i class="w-2.5 h-2.5 rounded-xs bg-red-600 inline-block"></i>Booked in Searched Time</span>
-                `;
-                applyMapTimeSearch();
-                return;
+                renderOwnerSeatMap();
             } else {
                 legend.innerHTML = `
-                    <span class="flex items-center gap-1 text-themeAccent"><i class="w-2.5 h-2.5 rounded-xs bg-themeAccent orange-blink inline-block"></i>Matching Shift Seat</span>
-                    <span class="flex items-center gap-1 text-themeMuted"><i class="w-2.5 h-2.5 rounded-xs bg-themeWhite border border-themeBorder inline-block"></i>Other Seats</span>
+                    <span class="flex items-center gap-1 text-themeBlue"><i class="w-2.5 h-2.5 rounded-xs bg-themeWhite border border-themeBlue inline-block"></i>Empty Seat</span>
+                    <span class="flex items-center gap-1 text-themeAccent"><i class="w-2.5 h-2.5 rounded-xs bg-themeAccent orange-blink inline-block"></i>Shared & Free Now</span>
+                    <span class="flex items-center gap-1 text-themeAccent"><i class="w-2.5 h-2.5 rounded-xs bg-themeAccent inline-block"></i>Busy Now</span>
+                    <span class="flex items-center gap-1 text-red-600"><i class="w-2.5 h-2.5 rounded-xs bg-red-600 inline-block"></i>Full (9AM–10PM)</span>
                 `;
-                renderShiftSuggestions(document.getElementById('mapShiftSearchInput')?.value || '');
+                applyMapTimeSearch();
             }
-
-            renderOwnerSeatMap();
         }
 
         function applyMapTimeSearch() {
             let freeCount = 0;
             for (let i = 1; i <= 181; i++) {
-                if (!isSeatBookedInSearchedTime(i)) freeCount++;
+                const st = getSeatState(i);
+                if (st.status === 'free' || (st.status === 'partial' && !isSeatBookedInSearchedTime(i))) {
+                    freeCount++;
+                }
             }
             const countEl = document.getElementById('mapTimeResultCount');
             if (countEl) countEl.innerText = `${freeCount} / 181 Free`;
-            renderOwnerSeatMap();
-        }
-
-        function renderShiftSuggestions(rawVal) {
-            const box = document.getElementById('mapShiftSuggestions');
-            if (!box) return;
-            const query = String(rawVal || '').trim().toUpperCase();
-            const allNames = getAllUniqueShiftNames();
-
-            const filtered = query
-                ? allNames.filter(name => name.includes(query) || levenshtein(query, name) <= 2)
-                : allNames;
-
-            box.innerHTML = filtered.slice(0, 8).map(name => `
-                <button type="button" onclick="selectMapShiftSuggestion('${name}')" class="px-2.5 py-1 rounded-lg bg-themeWhite hover:bg-themeBlue hover:text-themeWhite border border-themeBorder text-[10px] font-extrabold text-themeBlue transition cursor-pointer">
-                    ${name}
-                </button>
-            `).join('');
-        }
-
-        function onMapShiftSearchInput() {
-            const el = document.getElementById('mapShiftSearchInput');
-            const pos = el.selectionStart;
-            el.value = el.value.toUpperCase();
-            try { el.setSelectionRange(pos, pos); } catch (_) {}
-            renderShiftSuggestions(el.value);
-            if (!el.value.trim()) {
-                mapShiftSearchActiveTerm = '';
-                mapShiftMatchedSeats.clear();
-                document.getElementById('mapShiftStatusLine').classList.add('hidden');
-                renderOwnerSeatMap();
-            } else {
-                applyMapShiftSearch(false);
-            }
-        }
-
-        function selectMapShiftSuggestion(val) {
-            document.getElementById('mapShiftSearchInput').value = val;
-            applyMapShiftSearch(true);
-        }
-
-        function applyMapShiftSearch(replaceInputText = true) {
-            const inputEl = document.getElementById('mapShiftSearchInput');
-            const statusLine = document.getElementById('mapShiftStatusLine');
-            const raw = inputEl.value.trim();
-
-            if (!raw) {
-                clearMapShiftSearch();
-                return;
-            }
-
-            const { corrected, wasFixed } = fixShiftSpelling(raw);
-            if (replaceInputText && wasFixed) {
-                inputEl.value = corrected;
-            }
-            mapShiftSearchActiveTerm = corrected;
-
-            const matchedStudents = studentsCache.filter(stu => {
-                const sName = getStudentShiftName(stu);
-                return sName === corrected || sName.includes(corrected);
-            });
-
-            mapShiftMatchedSeats = new Set(matchedStudents.map(s => String(s.seat || '').trim().toUpperCase()));
-
-            statusLine.classList.remove('hidden');
-            const fixNote = wasFixed ? ` (auto-corrected from "${raw.toUpperCase()}")` : '';
-            statusLine.innerHTML = `Showing <span class="text-themeAccent">${matchedStudents.length}</span> student${matchedStudents.length === 1 ? '' : 's'} on <span class="text-themeAccent">${mapShiftMatchedSeats.size}</span> seat${mapShiftMatchedSeats.size === 1 ? '' : 's'} for <strong>${corrected}</strong>${fixNote}`;
-
-            renderOwnerSeatMap();
-        }
-
-        function clearMapShiftSearch() {
-            document.getElementById('mapShiftSearchInput').value = '';
-            mapShiftSearchActiveTerm = '';
-            mapShiftMatchedSeats.clear();
-            document.getElementById('mapShiftStatusLine').classList.add('hidden');
-            renderShiftSuggestions('');
             renderOwnerSeatMap();
         }
 
@@ -1149,40 +980,32 @@
                             const blinkClass = state.hasAlert ? 'overdue-blink' : '';
                             if (state.status === 'free') {
                                 isLightBg = true;
-                            } else if (state.status === 'partial') {
-                                colorClass = `bg-themeAccent border border-themeAccent text-themeWhite shadow-2xs ${blinkClass}`;
-                                isLightBg = false;
                             } else if (state.status === 'full') {
                                 colorClass = `bg-red-600 border border-red-700 text-themeWhite shadow-xs ${blinkClass}`;
                                 isLightBg = false;
+                            } else {
+                                colorClass = `bg-themeAccent border border-themeAccent text-themeWhite shadow-2xs ${blinkClass}`;
+                                isLightBg = false;
                             }
                         } else if (mapViewMode === 'time') {
-                            const booked = isSeatBookedInSearchedTime(num);
-                            if (booked) {
-                                colorClass = 'bg-red-600 border border-red-700 text-themeWhite';
+                            if (state.status === 'free') {
+                                // Completely empty seat -> Simple White (NO orange, NO blink)
+                                isLightBg = true;
+                            } else if (state.status === 'full') {
+                                // Almost full / full (9 AM - 10 PM) -> Red
+                                colorClass = 'bg-red-600 border border-red-700 text-themeWhite shadow-xs';
                                 isLightBg = false;
                             } else {
-                                // Free in searched time -> Orange Blinking (NOT white)
-                                colorClass = 'bg-themeAccent border border-themeAccent text-themeWhite shadow-2xs orange-blink';
-                                isLightBg = false;
-                            }
-                        } else if (mapViewMode === 'shift') {
-                            if (mapShiftSearchActiveTerm) {
-                                if (mapShiftMatchedSeats.has(code)) {
-                                    colorClass = 'bg-themeAccent border-2 border-themeBlue text-themeWhite shadow-xs orange-blink';
-                                    isLightBg = false;
+                                // Partially occupied seat (has >= 1 student)
+                                const booked = isSeatBookedInSearchedTime(num);
+                                if (!booked) {
+                                    // Searched time is FREE -> Orange Blinking
+                                    colorClass = 'bg-themeAccent border border-themeAccent text-themeWhite shadow-2xs orange-blink';
                                 } else {
-                                    colorClass = 'bg-themeWhite/60 border border-themeBorder/70 text-themeMuted/60';
-                                    isLightBg = true;
+                                    // Searched time is BUSY -> Solid Orange (no blink)
+                                    colorClass = 'bg-themeAccent border border-themeAccent text-themeWhite shadow-2xs';
                                 }
-                            } else {
-                                if (state.status === 'partial') {
-                                    colorClass = 'bg-themeAccent border border-themeAccent text-themeWhite';
-                                    isLightBg = false;
-                                } else if (state.status === 'full') {
-                                    colorClass = 'bg-red-600 border border-red-700 text-themeWhite';
-                                    isLightBg = false;
-                                }
+                                isLightBg = false;
                             }
                         }
 
@@ -1350,13 +1173,10 @@
             const badge = document.getElementById('inspectorStatusBadge');
             const body = document.getElementById('inspectorBody');
 
-            // Build pre-filled Assign link (includes searched time if Time Search mode is open)
             let assignHref = `add-student.html?seat=${encodeURIComponent(seatCode)}`;
             if (mapViewMode === 'time') {
                 const q = getMapSearchTimeData();
                 assignHref += `&start=${encodeURIComponent(q.startStr)}&end=${encodeURIComponent(q.endStr)}`;
-            } else if (mapViewMode === 'shift' && mapShiftSearchActiveTerm) {
-                assignHref += `&shift=${encodeURIComponent(mapShiftSearchActiveTerm)}`;
             }
 
             if (String(seatCode || '').trim().toUpperCase() === 'OPEN') {
@@ -1385,7 +1205,7 @@
 
                 openHtml += `
                     <a href="${assignHref}" class="w-full py-2.5 px-3 rounded-xl bg-themeBlue hover:bg-themeAccent text-themeWhite text-xs font-extrabold flex items-center justify-center gap-1.5 transition shadow-xs">
-                        <i class="fa-solid fa-user-plus"></i> + Assign Student to Open Seat
+                        <i class="fa-solid fa-user-plus"></i> + Assign Student
                     </a>
                 </div>`;
                 body.innerHTML = openHtml;
@@ -1418,15 +1238,14 @@
                 badge.innerText = `${state.occupants.length} Booked`;
             } else {
                 badge.className = 'px-2 py-0.5 rounded-md bg-red-600 text-themeWhite text-[10px] font-extrabold uppercase shrink-0';
-                badge.innerText = 'Full (6AM–9PM)';
+                badge.innerText = 'Full (9AM–10PM)';
             }
 
-            // Free time slots summary (6:00 AM - 9:00 PM)
             const freeSlotsHtml = state.freeSlots.length > 0
                 ? `
                     <div class="p-2.5 rounded-xl bg-themeWhite border border-themeBorder space-y-1">
                         <span class="block text-[9px] font-extrabold uppercase tracking-wider text-emerald-700">
-                            <i class="fa-regular fa-clock mr-1"></i>Available Slots (6 AM – 9 PM)
+                            <i class="fa-regular fa-clock mr-1"></i>Available Time (9 AM – 10 PM)
                         </span>
                         <div class="flex flex-wrap gap-1">
                             ${state.freeSlots.map(([a, b]) => `
@@ -1439,7 +1258,7 @@
                 `
                 : `
                     <div class="p-2 rounded-xl bg-red-50 border border-red-200 text-[10px] font-extrabold text-red-600 text-center">
-                        Full Day Covered (06:00 AM – 09:00 PM)
+                        Full (09:00 AM – 10:00 PM)
                     </div>
                 `;
 
@@ -1459,61 +1278,44 @@
                 html += `</div>`;
             }
 
-            // Single Assign button at the bottom
             html += `
                 <a href="${assignHref}" class="w-full py-2.5 px-3 rounded-xl bg-themeBlue hover:bg-themeAccent text-themeWhite text-xs font-extrabold flex items-center justify-center gap-1.5 transition shadow-xs">
-                    <i class="fa-solid fa-user-plus"></i> + Assign Student to Seat #${seatCode}
+                    <i class="fa-solid fa-user-plus"></i> + Assign Student
                 </a>
             </div>`;
 
             body.innerHTML = html;
         }
 
+        // Clean classic occupant card
         function buildInspectorOccupantCard(occupant) {
             const grace = getStudentGraceInfo(occupant);
-            const months = getSubscriptionMonths(occupant);
             const shiftLabel = getStudentShiftName(occupant);
             const timeLabel = getStudentTimeLabel(occupant);
 
-            // 1-Month Plan -> Full Yellow ID Card | 3-Month Plan -> Full Green ID Card
-            let cardClass = 'bg-themeWhite border border-themeBorder text-themeText';
-            let nameClass = 'text-themeBlue';
-            let metaClass = 'text-themeMuted';
-            let planPill = '';
+            const cardStyle = occupant.feeStatus === 'overdue'
+                ? 'border-l-4 border-l-red-600 bg-red-50/40 border-red-200'
+                : (occupant.feeStatus === 'dues'
+                    ? 'border-l-4 border-l-orange-500 bg-orange-50/35 border-orange-200'
+                    : 'border-l-4 border-l-emerald-500 bg-themeWhite border-themeBorder');
 
-            if (months === 1) {
-                cardClass = 'bg-yellow-300 border-2 border-yellow-600 text-stone-950 shadow-xs';
-                nameClass = 'text-stone-950';
-                metaClass = 'text-stone-800';
-                planPill = `<span class="px-1.5 py-0.5 rounded bg-stone-900 text-yellow-300 text-[9px] font-extrabold uppercase">1M PLAN</span>`;
-            } else if (months === 3) {
-                cardClass = 'bg-emerald-600 border-2 border-emerald-800 text-themeWhite shadow-xs';
-                nameClass = 'text-themeWhite';
-                metaClass = 'text-emerald-100';
-                planPill = `<span class="px-1.5 py-0.5 rounded bg-white text-emerald-800 text-[9px] font-extrabold uppercase">3M PLAN</span>`;
-            }
-
-            const alertBadge = occupant.feeStatus === 'overdue'
+            const statusBadge = occupant.feeStatus === 'overdue'
                 ? `<span class="overdue-blink px-1.5 py-0.5 rounded bg-red-600 text-themeWhite text-[9px] font-extrabold uppercase">${grace.badgeLabel}</span>`
                 : (occupant.feeStatus === 'dues'
-                    ? `<span class="overdue-blink px-1.5 py-0.5 rounded bg-orange-600 text-themeWhite text-[9px] font-extrabold uppercase">DUES ₹${occupant.dueAmount} • ${grace.graceLeft}d</span>`
-                    : `<span class="px-1.5 py-0.5 rounded bg-black/15 text-[9px] font-extrabold uppercase">PAID</span>`);
+                    ? `<span class="overdue-blink px-1.5 py-0.5 rounded bg-orange-100 text-orange-800 text-[9px] font-extrabold uppercase">DUES ₹${occupant.dueAmount} • ${grace.graceLeft}d</span>`
+                    : `<span class="px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 text-[9px] font-extrabold uppercase">PAID</span>`);
 
             return `
-                <div onclick="openStudentDetailModal('${occupant.docId}', 'profile')" class="p-2.5 rounded-xl ${cardClass} hover:scale-[1.01] cursor-pointer transition space-y-1">
-                    <div class="flex flex-wrap justify-between items-center gap-1">
-                        <div class="flex items-center gap-1 flex-wrap">
-                            <span class="px-1.5 py-0.5 rounded bg-black/15 text-[9px] font-extrabold uppercase">S.NO: ${occupant.id}</span>
-                            <span class="px-1.5 py-0.5 rounded bg-black/15 text-[9px] font-extrabold uppercase">${shiftLabel}</span>
-                            ${planPill}
-                        </div>
-                        ${alertBadge}
+                <div onclick="openStudentDetailModal('${occupant.docId}', 'profile')" class="p-2.5 rounded-xl border ${cardStyle} hover:border-themeAccent cursor-pointer transition space-y-1">
+                    <div class="flex justify-between items-center gap-1">
+                        <span class="text-[9px] font-extrabold uppercase text-themeMuted truncate">S.NO: ${occupant.id} • ${shiftLabel}</span>
+                        ${statusBadge}
                     </div>
-                    <p class="text-xs sm:text-sm font-extrabold truncate ${nameClass}">${occupant.name}</p>
-                    <p class="text-[10px] font-bold ${metaClass}">
+                    <p class="text-xs font-extrabold truncate ${occupant.feeStatus === 'overdue' ? 'text-red-600 overdue-blink' : 'text-themeBlue'}">${occupant.name}</p>
+                    <p class="text-[10px] font-bold text-themeAccent">
                         <i class="fa-regular fa-clock text-[9px] mr-1"></i>${timeLabel}
                     </p>
-                    <p class="text-[10px] font-semibold ${metaClass}">
+                    <p class="text-[10px] text-themeMuted">
                         <i class="fa-solid fa-phone text-[8px] mr-1"></i>${occupant.phone} • ${grace.subText}
                     </p>
                 </div>
@@ -1621,35 +1423,9 @@
             }).join('');
         }
 
-        // Detect 1-Month vs 3-Month Subscription
-        function getSubscriptionMonths(stu) {
-            if (stu.durationUnit === 'months') {
-                const n = Number(stu.durationNum);
-                if (n === 1) return 1;
-                if (n === 3) return 3;
-            }
-            if (stu.durationUnit === 'days') {
-                const d = Number(stu.durationNum);
-                if (d >= 28 && d <= 31) return 1;
-                if (d >= 85 && d <= 95) return 3;
-            }
-            if (stu.joinDate && stu.validTill) {
-                const start = new Date(stu.joinDate);
-                const end = new Date(stu.validTill);
-                const days = Math.round((end - start) / (1000 * 60 * 60 * 24));
-                if (days >= 25 && days <= 35) return 1;
-                if (days >= 80 && days <= 100) return 3;
-            }
-            return null;
-        }
-
-        function getStudentProfileTheme(stu) {
-            const months = getSubscriptionMonths(stu);
-            const planBadgeText = months === 1 ? '1 MONTH' : (months === 3 ? '3 MONTH' : '');
-
-            if (stu.feeStatus === 'overdue') {
+        function getStatusThemePalette(feeStatus) {
+            if (feeStatus === 'overdue') {
                 return {
-                    planBadgeText,
                     modalBorder: 'border-t-2 sm:border-2 border-red-600',
                     headerBg: 'bg-red-600 text-themeWhite',
                     badgeClass: 'bg-white text-red-600 overdue-blink',
@@ -1659,9 +1435,8 @@
                     headingText: 'text-red-600',
                     footerBg: 'bg-red-50 border-red-200'
                 };
-            } else if (stu.feeStatus === 'dues') {
+            } else if (feeStatus === 'dues') {
                 return {
-                    planBadgeText,
                     modalBorder: 'border-t-2 sm:border-2 border-orange-500',
                     headerBg: 'bg-orange-500 text-themeWhite',
                     badgeClass: 'bg-white text-orange-700',
@@ -1673,7 +1448,6 @@
                 };
             } else {
                 return {
-                    planBadgeText,
                     modalBorder: 'border-t-2 sm:border-2 border-emerald-600',
                     headerBg: 'bg-emerald-600 text-themeWhite',
                     badgeClass: 'bg-white text-emerald-700',
@@ -1691,11 +1465,10 @@
             const stu = studentsCache.find(s => String(s.docId) === activeModalStudentId);
             if (!stu) return;
 
-            const theme = getStudentProfileTheme(stu);
+            const theme = getStatusThemePalette(stu.feeStatus);
             const grace = getStudentGraceInfo(stu);
             const container = document.getElementById('detailModalContainer');
             const header = document.getElementById('detailModalHeader');
-            const planBadge = document.getElementById('detailPlanBadge');
             const statusBadge = document.getElementById('detailStatusBadge');
             const body = document.getElementById('detailModalBody');
             const footer = document.getElementById('detailModalFooter');
@@ -1703,14 +1476,6 @@
 
             container.className = `bg-themeWhite w-full max-w-xl rounded-t-3xl sm:rounded-3xl ${theme.modalBorder} shadow-2xl overflow-hidden modal-animate max-h-[90dvh] flex flex-col`;
             header.className = `px-4 sm:px-6 py-3.5 sm:py-4 ${theme.headerBg} flex items-center justify-between gap-2 shrink-0`;
-
-            if (theme.planBadgeText) {
-                planBadge.classList.remove('hidden');
-                planBadge.innerText = theme.planBadgeText;
-            } else {
-                planBadge.classList.add('hidden');
-            }
-
             statusBadge.className = `px-2 py-0.5 rounded ${theme.badgeClass} text-[9px] sm:text-[10px] font-extrabold uppercase`;
             statusBadge.innerText = theme.badgeText;
             body.className = `p-3.5 sm:p-5 overflow-y-auto space-y-3.5 text-xs flex-1 ${theme.bodyBg}`;
@@ -1737,7 +1502,7 @@
                     ? `
                         <div class="space-y-1.5">
                             <h4 class="text-[10px] font-extrabold uppercase tracking-wider ${theme.headingText}">Locker Facility (Refundable)</h4>
-                            <div class="p-3 rounded-2xl border ${theme.cardBg} flex items-center justify-between gap-2">
+                            <div class="p-3 rounded-2xl bg-blue-50/70 border border-blue-200 flex items-center justify-between gap-2">
                                 <div class="flex items-center gap-2.5">
                                     <span class="w-8 h-8 rounded-lg bg-themeBlue text-themeWhite flex items-center justify-center text-xs shrink-0"><i class="fa-solid fa-vault"></i></span>
                                     <div>
@@ -1759,16 +1524,16 @@
                             <div><span class="text-[10px] font-bold uppercase text-themeMuted block">Father's Name</span><span class="font-bold text-themeText text-xs sm:text-sm">${stu.father || 'Not Provided'}</span></div>
                             <div><span class="text-[10px] font-bold uppercase text-themeMuted block">Exam Goal</span><span class="font-bold text-themeBlue text-xs sm:text-sm">${stu.exam || 'General Study'}</span></div>
                             <div><span class="text-[10px] font-bold uppercase text-themeMuted block">ID Proof</span><span class="font-bold text-themeText text-xs sm:text-sm">${stu.idProof || 'Verified'}</span></div>
-                            <div class="col-span-2 pt-1.5 border-t border-black/10"><span class="text-[10px] font-bold uppercase text-themeMuted block">Address</span><span class="font-semibold text-themeText">${stu.address || 'Patna, Bihar'}</span></div>
+                            <div class="col-span-2 pt-1.5 border-t border-themeBorder/60"><span class="text-[10px] font-bold uppercase text-themeMuted block">Address</span><span class="font-semibold text-themeText">${stu.address || 'Patna, Bihar'}</span></div>
                         </div>
                     </div>
 
                     <div class="space-y-1.5">
                         <h4 class="text-[10px] font-extrabold uppercase tracking-wider ${theme.headingText}">Seat & Schedule</h4>
                         <div class="p-3 sm:p-4 rounded-2xl border ${theme.cardBg} space-y-2">
-                            <div class="flex justify-between items-center gap-2"><span class="text-themeMuted font-medium">Shift:</span><span class="font-bold text-themeBlue text-right">${shiftFullLabel}</span></div>
+                            <div class="flex justify-between items-center gap-2"><span class="text-themeMuted font-medium">Shift & Time:</span><span class="font-bold text-themeBlue text-right">${shiftFullLabel}</span></div>
                             <div class="flex justify-between items-center"><span class="text-themeMuted font-medium">Joining Date:</span><span class="font-bold text-themeText">${stu.joinDate || 'N/A'}</span></div>
-                            <div class="p-2.5 rounded-xl bg-white/85 border border-red-300 flex flex-wrap justify-between items-center gap-1">
+                            <div class="p-2.5 rounded-xl bg-red-50 border border-red-300 flex flex-wrap justify-between items-center gap-1">
                                 <span class="font-bold text-red-600"><i class="fa-regular fa-calendar-xmark mr-1"></i> Valid Till: ${stu.validTill || 'N/A'}</span>
                                 <span class="text-[11px] font-extrabold ${grace.shouldBlink ? 'text-red-600 overdue-blink' : 'text-emerald-700'}">${grace.subText}</span>
                             </div>
@@ -1779,8 +1544,8 @@
                         <h4 class="text-[10px] font-extrabold uppercase tracking-wider ${theme.headingText}">Fee Summary</h4>
                         <div class="grid grid-cols-3 gap-2 text-center">
                             <div class="p-2.5 rounded-xl border ${theme.cardBg}"><span class="text-[9px] font-bold uppercase text-themeMuted block">Total</span><span class="font-heading text-sm sm:text-base font-extrabold text-themeText">₹${stu.totalFee ?? 500}</span></div>
-                            <div class="p-2.5 rounded-xl bg-white/85 border border-emerald-300"><span class="text-[9px] font-bold uppercase text-emerald-700 block">Paid</span><span class="font-heading text-sm sm:text-base font-extrabold text-emerald-700">₹${stu.paidFee ?? 0}</span></div>
-                            <div class="p-2.5 rounded-xl bg-white/85 border border-red-300"><span class="text-[9px] font-bold uppercase text-red-600 block">Dues</span><span class="font-heading text-sm sm:text-base font-extrabold text-red-600">₹${stu.dueAmount ?? 0}</span></div>
+                            <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200"><span class="text-[9px] font-bold uppercase text-emerald-700 block">Paid</span><span class="font-heading text-sm sm:text-base font-extrabold text-emerald-700">₹${stu.paidFee ?? 0}</span></div>
+                            <div class="p-2.5 rounded-xl bg-red-50 border border-red-200"><span class="text-[9px] font-bold uppercase text-red-600 block">Dues</span><span class="font-heading text-sm sm:text-base font-extrabold text-red-600">₹${stu.dueAmount ?? 0}</span></div>
                         </div>
                         <p class="text-[10px] text-themeMuted text-right">Mode: <strong class="text-themeText">${stu.payMode || 'Cash'}</strong></p>
                     </div>
@@ -1791,9 +1556,9 @@
                 const waLocker = stu.hasLocker ? `\n*Locker Deposit (Refundable):* ₹${stu.lockerDeposit || 0}${stu.lockerNo ? ' (' + stu.lockerNo + ')' : ''}` : '';
                 const waText = encodeURIComponent(
 `Hello *${stu.name}* (S.NO: ${stu.id}),
-Greetings from *${LIB_SETTINGS.libraryName}*!
+Greetings from *${LIB_NAME}*!
 
-*Seat:* ${isOpenSeat ? 'Open Seat' : '#' + stu.seat} | *Shift:* ${shiftFullLabel}
+*Seat:* ${isOpenSeat ? 'Open Seat' : '#' + stu.seat} | *Time:* ${shiftFullLabel}
 *Valid Till:* ${stu.validTill}
 *Paid:* ₹${stu.paidFee ?? 0} | *Pending Dues:* ₹${stu.dueAmount ?? 0}${waLocker}
 
@@ -1825,20 +1590,20 @@ Thank you!`
                             <h4 class="text-xs font-extrabold uppercase tracking-wider ${theme.headingText}">Clear Previous Dues</h4>
                             <button type="button" onclick="openStudentDetailModal('${stu.docId}', 'profile')" class="text-xs font-bold text-themeMuted hover:text-themeText cursor-pointer">Cancel</button>
                         </div>
-                        <div class="p-3 rounded-xl bg-white/80 border border-orange-200 flex items-center justify-between text-xs">
+                        <div class="p-3 rounded-xl bg-orange-50 border border-orange-200 flex items-center justify-between text-xs">
                             <span class="font-bold text-orange-900">Current Valid Till:</span>
                             <span class="font-heading font-extrabold text-themeBlue">${stu.validTill}</span>
                         </div>
                         <div class="p-3.5 rounded-2xl border ${theme.cardBg} space-y-3">
-                            <div class="flex items-center justify-between border-b border-black/10 pb-2">
+                            <div class="flex items-center justify-between border-b border-themeBorder pb-2">
                                 <h5 class="font-heading text-sm font-extrabold text-themeBlue">Payment Settlement</h5>
                                 <span id="duesModalStatusBadge" class="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-extrabold uppercase">Paid</span>
                             </div>
                             <div class="grid grid-cols-2 gap-2.5">
-                                <div><label class="block text-[10px] font-bold uppercase text-themeText mb-1">Previous Dues (₹)</label><input type="number" id="duesTotalInput" readonly value="${pendingAmount}" class="w-full px-3 py-2 rounded-xl border border-themeBorder bg-white text-xs font-extrabold text-themeText"></div>
-                                <div><label class="block text-[10px] font-bold uppercase text-themeText mb-1">Paying Now (₹) *</label><input type="number" id="duesPayingInput" required min="1" max="${pendingAmount}" value="${pendingAmount}" oninput="recalcPayDuesOnly()" class="w-full px-3 py-2 rounded-xl border border-themeBorder bg-white text-xs font-bold text-emerald-700"></div>
-                                <div><label class="block text-[10px] font-bold uppercase text-themeText mb-1">Remaining (₹)</label><input type="number" id="duesRemainingInput" readonly value="0" class="w-full px-3 py-2 rounded-xl border border-themeBorder bg-white text-xs font-extrabold text-orange-600"></div>
-                                <div><label class="block text-[10px] font-bold uppercase text-themeText mb-1">Mode</label><select id="duesPayMode" class="w-full px-2.5 py-2 rounded-xl border border-themeBorder bg-white text-xs font-semibold"><option value="Cash">Cash</option><option value="UPI / QR">UPI / QR</option><option value="Bank Transfer">Bank</option></select></div>
+                                <div><label class="block text-[10px] font-bold uppercase text-themeText mb-1">Previous Dues (₹)</label><input type="number" id="duesTotalInput" readonly value="${pendingAmount}" class="w-full px-3 py-2 rounded-xl border border-themeBorder bg-themeSubtle text-xs font-extrabold text-themeText"></div>
+                                <div><label class="block text-[10px] font-bold uppercase text-themeText mb-1">Paying Now (₹) *</label><input type="number" id="duesPayingInput" required min="1" max="${pendingAmount}" value="${pendingAmount}" oninput="recalcPayDuesOnly()" class="w-full px-3 py-2 rounded-xl border border-themeBorder bg-themeSubtle/40 focus:bg-themeWhite text-xs font-bold text-emerald-700"></div>
+                                <div><label class="block text-[10px] font-bold uppercase text-themeText mb-1">Remaining (₹)</label><input type="number" id="duesRemainingInput" readonly value="0" class="w-full px-3 py-2 rounded-xl border border-themeBorder bg-themeSubtle text-xs font-extrabold text-orange-600"></div>
+                                <div><label class="block text-[10px] font-bold uppercase text-themeText mb-1">Mode</label><select id="duesPayMode" class="w-full px-2.5 py-2 rounded-xl border border-themeBorder bg-themeSubtle/40 text-xs font-semibold"><option value="Cash">Cash</option><option value="UPI / QR">UPI / QR</option><option value="Bank Transfer">Bank</option></select></div>
                             </div>
                         </div>
                     </form>
@@ -1849,7 +1614,6 @@ Thank you!`
                 `;
 
             } else if (mode === 'edit') {
-                const shiftOptions = LIB_SETTINGS.shifts.map(sh => `<option value="${sh.id}" ${sh.id === stu.shift ? 'selected' : ''}>${sh.name}</option>`).join('');
                 body.innerHTML = `
                     <form id="editStudentForm" onsubmit="saveEditedStudent(event)" class="space-y-3">
                         <div class="flex items-center justify-between">
@@ -1864,11 +1628,11 @@ Thank you!`
                             <div><label class="block text-[10px] font-bold uppercase text-themeMuted mb-1">Exam Goal</label><input type="text" id="editExam" value="${stu.exam || ''}" class="w-full px-3 py-2 rounded-xl border border-themeBorder bg-white text-xs font-semibold"></div>
                             <div><label class="block text-[10px] font-bold uppercase text-themeMuted mb-1">ID Proof</label><input type="text" id="editIdProof" value="${stu.idProof || ''}" class="w-full px-3 py-2 rounded-xl border border-themeBorder bg-white text-xs font-semibold"></div>
                             <div><label class="block text-[10px] font-bold uppercase text-themeMuted mb-1">Seat (1–181 or OPEN) *</label><input type="text" id="editSeat" required value="${stu.seat}" placeholder="1-181 or OPEN" class="w-full px-3 py-2 rounded-xl border border-themeBorder bg-white text-xs font-extrabold text-themeBlue uppercase"></div>
-                            <div><label class="block text-[10px] font-bold uppercase text-themeMuted mb-1">Shift Label</label><input type="text" id="editShiftName" value="${getStudentShiftName(stu)}" onblur="this.value = fixShiftSpelling(this.value).corrected" class="w-full px-3 py-2 rounded-xl border border-themeBorder bg-white text-xs font-extrabold text-themeBlue uppercase"></div>
+                            <div><label class="block text-[10px] font-bold uppercase text-themeMuted mb-1">Shift Label</label><input type="text" id="editShiftName" value="${getStudentShiftName(stu)}" class="w-full px-3 py-2 rounded-xl border border-themeBorder bg-white text-xs font-extrabold text-themeBlue uppercase"></div>
                             <div><label class="block text-[10px] font-bold uppercase text-red-600 mb-1">Valid Till *</label><input type="date" id="editValidTill" required value="${stu.validTill || ''}" class="w-full px-2.5 py-2 rounded-xl border border-red-300 bg-white text-xs font-extrabold text-red-600"></div>
-                            <div class="col-span-2"><label class="block text-[10px] font-bold uppercase text-themeAccent mb-1">Study Time (e.g. 06:00 AM - 11:00 AM) *</label><input type="text" id="editTimeRange" required value="${getStudentTimeLabel(stu).replace('–', '-')}" class="w-full px-3 py-2 rounded-xl border border-themeAccent/40 bg-white text-xs font-bold text-themeBlue"></div>
+                            <div class="col-span-2"><label class="block text-[10px] font-bold uppercase text-themeAccent mb-1">Study Time (e.g. 09:00 AM - 02:00 PM) *</label><input type="text" id="editTimeRange" required value="${getStudentTimeLabel(stu).replace('–', '-')}" class="w-full px-3 py-2 rounded-xl border border-themeAccent/40 bg-white text-xs font-bold text-themeBlue"></div>
                             <div class="col-span-2"><label class="block text-[10px] font-bold uppercase text-themeMuted mb-1">Address</label><input type="text" id="editAddress" value="${stu.address || ''}" class="w-full px-3 py-2 rounded-xl border border-themeBorder bg-white text-xs font-semibold"></div>
-                            <div class="col-span-2 pt-2 border-t border-black/10 space-y-2">
+                            <div class="col-span-2 pt-2 border-t border-themeBorder space-y-2">
                                 <label class="flex items-center justify-between cursor-pointer"><span class="text-[10px] font-extrabold uppercase text-themeBlue"><i class="fa-solid fa-vault mr-1 text-themeAccent"></i> Personal Locker (Refundable)</span><input type="checkbox" id="editHasLocker" ${stu.hasLocker ? 'checked' : ''} onchange="toggleEditLockerFields()" class="w-4 h-4 accent-blue-600"></label>
                                 <div id="editLockerFields" class="grid grid-cols-2 gap-2 ${stu.hasLocker ? '' : 'hidden'}">
                                     <div><label class="block text-[9px] font-bold uppercase text-themeMuted mb-0.5">Locker No</label><input type="text" id="editLockerNo" value="${stu.lockerNo || ''}" class="w-full px-2.5 py-1.5 rounded-lg border border-themeBorder bg-white text-xs font-bold uppercase"></div>
@@ -1900,17 +1664,17 @@ Thank you!`
                                 <input type="number" id="renewQty" min="1" max="365" value="1" oninput="updateRenewPreview('${stu.validTill}', ${baseMonthlyFee}, ${previousDues})" class="col-span-5 px-3 py-2 rounded-xl border border-themeBorder bg-white text-xs font-extrabold text-center text-themeBlue">
                                 <select id="renewUnit" onchange="updateRenewPreview('${stu.validTill}', ${baseMonthlyFee}, ${previousDues})" class="col-span-7 px-3 py-2 rounded-xl border border-themeBorder bg-white text-xs font-bold"><option value="days">Days</option><option value="months" selected>Months</option><option value="years">Year(s)</option></select>
                             </div>
-                            <div class="p-2 rounded-xl bg-white/85 border border-red-200 flex justify-between items-center text-xs"><span class="font-bold text-red-600">New Valid Till:</span><span id="renewNewDateText" class="font-heading font-extrabold text-red-600">--</span></div>
+                            <div class="p-2 rounded-xl bg-red-50 border border-red-200 flex justify-between items-center text-xs"><span class="font-bold text-red-600">New Valid Till:</span><span id="renewNewDateText" class="font-heading font-extrabold text-red-600">--</span></div>
                         </div>
                         <div class="p-3.5 rounded-2xl border ${theme.cardBg} space-y-3">
-                            <div class="flex items-center justify-between border-b border-black/10 pb-2">
+                            <div class="flex items-center justify-between border-b border-themeBorder pb-2">
                                 <h5 class="font-heading text-sm font-extrabold text-themeBlue">2. Fee & Payment</h5>
                                 <span id="renewFeeStatusBadge" class="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-extrabold uppercase">Paid</span>
                             </div>
                             <div class="grid grid-cols-2 gap-2.5">
                                 <div><label class="block text-[10px] font-bold uppercase text-themeText mb-1">Total Fee (₹) *</label><input type="number" id="renewTotalPayable" required min="0" value="${initialTotal}" oninput="recalcRenewDues()" class="w-full px-3 py-2 rounded-xl border border-themeBorder bg-white text-xs font-bold"></div>
                                 <div><label class="block text-[10px] font-bold uppercase text-themeText mb-1">Amount Paid (₹) *</label><input type="number" id="renewPayingNow" required min="0" value="${initialTotal}" oninput="recalcRenewDues()" class="w-full px-3 py-2 rounded-xl border border-themeBorder bg-white text-xs font-bold text-emerald-700"></div>
-                                <div><label class="block text-[10px] font-bold uppercase text-themeText mb-1">Pending Dues (₹)</label><input type="number" id="renewBalanceDuesInput" readonly value="0" class="w-full px-3 py-2 rounded-xl border border-themeBorder bg-white text-xs font-extrabold text-orange-600"></div>
+                                <div><label class="block text-[10px] font-bold uppercase text-themeText mb-1">Pending Dues (₹)</label><input type="number" id="renewBalanceDuesInput" readonly value="0" class="w-full px-3 py-2 rounded-xl border border-themeBorder bg-themeSubtle text-xs font-extrabold text-orange-600"></div>
                                 <div><label class="block text-[10px] font-bold uppercase text-themeText mb-1">Mode</label><select id="renewPayMode" class="w-full px-2.5 py-2 rounded-xl border border-themeBorder bg-white text-xs font-semibold"><option value="Cash">Cash</option><option value="UPI / QR">UPI / QR</option><option value="Bank Transfer">Bank</option></select></div>
                             </div>
                         </div>
@@ -1933,7 +1697,6 @@ Thank you!`
             document.getElementById('studentDetailModal').classList.remove('flex');
         }
 
-        // Enquiry Modal Handlers
         function openEnquiryModal() {
             const modal = document.getElementById('addEnquiryModal');
             const status = document.getElementById('enqSaveStatus');
@@ -1976,13 +1739,11 @@ Thank you!`
                 status.classList.remove('hidden');
 
                 document.getElementById('dashboardEnquiryForm').reset();
-                setTimeout(() => {
-                    closeEnquiryModal();
-                }, 800);
+                setTimeout(() => closeEnquiryModal(), 800);
             } catch (err) {
                 console.error("Enquiry save error:", err);
                 status.className = 'text-xs font-bold p-2.5 rounded-xl text-center bg-red-50 text-red-600 border border-red-200';
-                status.innerText = 'Failed to save enquiry. Check internet connection.';
+                status.innerText = 'Failed to save enquiry. Check connection.';
                 status.classList.remove('hidden');
             } finally {
                 btn.disabled = false;
@@ -1993,7 +1754,8 @@ Thank you!`
         function syncAllDashboardViews() {
             refreshDashboardKPIs();
             if (!document.getElementById('seatMapModal').classList.contains('hidden')) {
-                renderOwnerSeatMap();
+                if (mapViewMode === 'time') applyMapTimeSearch();
+                else renderOwnerSeatMap();
                 if (selectedSeatInspector) inspectSeat(selectedSeatInspector);
             }
             if (!document.getElementById('feeListModal').classList.contains('hidden')) {
@@ -2039,7 +1801,7 @@ Thank you!`
 
         async function saveEditedStudent(e) {
             e.preventDefault();
-            const shiftName = fixShiftSpelling(document.getElementById('editShiftName').value).corrected || 'CUSTOM';
+            const shiftName = document.getElementById('editShiftName').value.trim().toUpperCase() || 'CUSTOM';
             const timeText = document.getElementById('editTimeRange').value.trim();
             const parsed = parseCustomShiftRange(timeText);
             const hasLocker = document.getElementById('editHasLocker').checked;
@@ -2148,9 +1910,7 @@ Thank you!`
 
         function setProtectedShellVisible(visible) {
             const shell = document.getElementById("protectedPageShell");
-            if (shell) {
-                shell.style.display = visible ? "block" : "none";
-            }
+            if (shell) shell.style.display = visible ? "block" : "none";
         }
 
         function lockBackToIndexAfterLogout() {
@@ -2176,11 +1936,6 @@ Thank you!`
         window.closeSeatMapModal = closeSeatMapModal;
         window.setMapViewMode = setMapViewMode;
         window.applyMapTimeSearch = applyMapTimeSearch;
-        window.onMapShiftSearchInput = onMapShiftSearchInput;
-        window.selectMapShiftSuggestion = selectMapShiftSuggestion;
-        window.applyMapShiftSearch = applyMapShiftSearch;
-        window.clearMapShiftSearch = clearMapShiftSearch;
-        window.fixShiftSpelling = fixShiftSpelling;
         window.inspectSeat = inspectSeat;
         window.openFeeListModal = openFeeListModal;
         window.closeFeeListModal = closeFeeListModal;
@@ -2196,10 +1951,6 @@ Thank you!`
         window.recalcRenewDues = recalcRenewDues;
         window.processStudentRenewal = processStudentRenewal;
         window.removeStudentRecord = removeStudentRecord;
-        window.toggleEditCustomShift = () => {
-            const val = document.getElementById('editShift').value;
-            document.getElementById('editCustomShiftWrap').classList.toggle('hidden', val !== 'custom');
-        };
         window.toggleEditLockerFields = () => {
             const checked = document.getElementById('editHasLocker').checked;
             document.getElementById('editLockerFields').classList.toggle('hidden', !checked);
@@ -2212,7 +1963,6 @@ Thank you!`
             if (event.target === document.getElementById('addEnquiryModal')) closeEnquiryModal();
         };
 
-        // Auth Guard -> Show page & load Firestore data once verified
         setProtectedShellVisible(false);
         protectAdminPage(() => {
             setProtectedShellVisible(true);
