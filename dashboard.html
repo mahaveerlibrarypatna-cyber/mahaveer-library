@@ -159,9 +159,10 @@
             </div>
 
             <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-                <button type="button" onclick="openEnquiryModal()" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-lg sm:rounded-xl bg-themeAccent text-themeWhite text-xs font-bold hover:bg-themeAccentHover transition cursor-pointer shrink-0 shadow-2xs">
+                <button type="button" onclick="openEnquiryModal()" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-lg sm:rounded-xl bg-themeAccent text-themeWhite text-xs font-bold hover:bg-themeAccentHover transition cursor-pointer shrink-0 shadow-sm">
                     <i class="fa-solid fa-user-pen"></i>
                     <span>Enquiry</span>
+                    <span id="dashEnquiryBadge" class="px-1.5 py-0.5 rounded-md bg-white/20 text-themeWhite text-[10px] font-extrabold leading-none">0</span>
                 </button>
 
                 <a href="summary.html" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-lg sm:rounded-xl bg-themeSubtle border border-themeBorder text-themeBlue text-xs font-bold hover:bg-themeBlue hover:text-themeWhite transition shrink-0">
@@ -511,53 +512,42 @@
         </div>
     </div>
 
-    <!-- ==================== 9. POPUP MODAL 4: ADD WALK-IN STUDENT ENQUIRY ==================== -->
-    <div id="addEnquiryModal" class="fixed inset-0 z-[65] hidden items-end sm:items-center justify-center bg-slate-900/75 backdrop-blur-xs p-0 sm:p-5">
-        <div class="bg-themeWhite w-full max-w-md rounded-t-3xl sm:rounded-3xl border-t-2 sm:border-2 border-themeAccent shadow-2xl overflow-hidden modal-animate">
-            <div class="px-5 py-4 bg-themeBlue text-themeWhite flex items-center justify-between border-b-2 border-themeAccent">
-                <div>
-                    <span class="text-[10px] font-bold uppercase tracking-widest text-amber-200 block">Walk-In Visitor</span>
-                    <h3 class="font-heading text-lg font-extrabold">Add Student Enquiry</h3>
+<!-- ==================== 9. POPUP MODAL 4: WALK-IN STUDENT ENQUIRIES ==================== -->
+    <div id="addEnquiryModal" class="fixed inset-0 z-[65] hidden items-end sm:items-center justify-center bg-slate-900/75 backdrop-blur-sm p-0 sm:p-4 lg:p-6">
+        <div class="bg-themeWhite w-full max-w-3xl rounded-t-3xl sm:rounded-3xl border-t-2 sm:border-2 border-purple-500 shadow-2xl overflow-hidden modal-animate max-h-[90vh] flex flex-col">
+            <div class="px-4 sm:px-6 py-4 bg-purple-700 text-themeWhite flex items-center justify-between gap-3 shrink-0">
+                <div class="min-w-0">
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-purple-200 block">Walk-In Visitor Leads</span>
+                    <h3 class="font-heading text-lg sm:text-xl font-extrabold truncate">Student Enquiries</h3>
                 </div>
-                <button type="button" onclick="closeEnquiryModal()" aria-label="Close" class="w-8 h-8 rounded-xl bg-white/15 hover:bg-white/25 text-themeWhite flex items-center justify-center text-sm cursor-pointer">
+                <button type="button" onclick="closeEnquiryModal()" aria-label="Close" class="w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 text-themeWhite flex items-center justify-center text-base cursor-pointer shrink-0 transition">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
 
-            <form id="dashboardEnquiryForm" onsubmit="saveStudentEnquiry(event)" class="p-5 space-y-4">
-                <div>
-                    <label for="enqVisitorName" class="block text-[11px] font-bold uppercase tracking-wider text-themeText mb-1.5">
-                        Student Name <span class="text-red-500">*</span>
-                    </label>
-                    <input type="text" id="enqVisitorName" required placeholder="Enter student full name" class="w-full px-3.5 py-2.5 rounded-xl border border-themeBorder bg-themeSubtle/40 focus:bg-themeWhite focus:outline-none focus:border-themeAccent text-sm font-semibold">
-                </div>
-
-                <div>
-                    <label for="enqVisitorPhone" class="block text-[11px] font-bold uppercase tracking-wider text-themeText mb-1.5">
-                        Mobile Number <span class="text-red-500">*</span>
-                    </label>
-                    <input type="tel" id="enqVisitorPhone" required pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number" class="w-full px-3.5 py-2.5 rounded-xl border border-themeBorder bg-themeSubtle/40 focus:bg-themeWhite focus:outline-none focus:border-themeAccent text-sm font-semibold">
-                </div>
-
-                <div>
-                    <label for="enqVisitorNote" class="block text-[11px] font-bold uppercase tracking-wider text-themeText mb-1.5">
-                        Preferred Timing / Note (Optional)
-                    </label>
-                    <input type="text" id="enqVisitorNote" placeholder="e.g. 9 AM - 2 PM, Full day, Exam prep" class="w-full px-3.5 py-2.5 rounded-xl border border-themeBorder bg-themeSubtle/40 focus:bg-themeWhite focus:outline-none focus:border-themeAccent text-sm font-medium">
-                </div>
-
-                <div id="enqSaveStatus" class="hidden text-xs font-bold p-2.5 rounded-xl text-center"></div>
-
-                <div class="flex items-center justify-end gap-2 pt-1">
-                    <button type="button" onclick="closeEnquiryModal()" class="px-4 py-2.5 rounded-xl bg-themeSubtle border border-themeBorder text-xs font-bold text-themeMuted cursor-pointer">
-                        Cancel
+            <!-- Quick Add Enquiry Form + Live Search -->
+            <div class="p-4 bg-purple-50/70 border-b border-purple-200 space-y-3 shrink-0">
+                <form id="dashboardEnquiryForm" onsubmit="saveStudentEnquiry(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+                    <input type="text" id="enqVisitorName" required placeholder="Visitor Name *" class="sm:col-span-4 px-3 py-2 rounded-xl border border-purple-200 bg-themeWhite text-xs font-semibold focus:outline-none focus:border-purple-500">
+                    <input type="tel" id="enqVisitorPhone" required pattern="[0-9]{10}" maxlength="10" placeholder="10-digit Mobile *" class="sm:col-span-3 px-3 py-2 rounded-xl border border-purple-200 bg-themeWhite text-xs font-semibold focus:outline-none focus:border-purple-500">
+                    <input type="text" id="enqVisitorNote" placeholder="Shift / Note (Optional)" class="sm:col-span-3 px-3 py-2 rounded-xl border border-purple-200 bg-themeWhite text-xs font-medium focus:outline-none focus:border-purple-500">
+                    <button type="submit" id="saveEnquiryBtn" class="sm:col-span-2 px-3 py-2 rounded-xl bg-purple-700 hover:bg-purple-800 text-themeWhite text-xs font-extrabold cursor-pointer transition">
+                        + Save
                     </button>
-                    <button type="submit" id="saveEnquiryBtn" class="px-5 py-2.5 rounded-xl bg-themeAccent hover:bg-themeAccentHover text-themeWhite font-heading font-bold text-xs shadow-sm cursor-pointer flex items-center gap-1.5">
-                        <i class="fa-solid fa-floppy-disk"></i>
-                        <span>Save Enquiry</span>
-                    </button>
+                </form>
+
+                <div id="enqSaveStatus" class="hidden text-xs font-bold p-2 rounded-xl text-center"></div>
+
+                <div class="relative">
+                    <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-themeMuted text-xs pointer-events-none">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </span>
+                    <input type="text" id="dashEnqSearchInput" oninput="renderDashboardEnquiriesList()" placeholder="Search enquiry by name, mobile, or note..." class="w-full pl-8 pr-3 py-2 rounded-xl border border-purple-200 bg-themeWhite text-xs font-medium focus:outline-none focus:border-purple-500">
                 </div>
-            </form>
+            </div>
+
+            <!-- Live Enquiries List -->
+            <div id="dashEnquiriesBody" class="p-4 overflow-y-auto flex-1 space-y-2.5 bg-themeSubtle/40"></div>
         </div>
     </div>
 
@@ -584,6 +574,7 @@
         let activeFeeModalType = 'overdue';
         let activeModalStudentId = null;
         let mapViewMode = 'all'; // 'all' | 'time'
+        let enquiriesCache = [];
 
         function cleanPhotoUrl(rawUrl) {
             if (!rawUrl) return "";
@@ -1697,30 +1688,107 @@ Thank you!`
             document.getElementById('studentDetailModal').classList.remove('flex');
         }
 
+        async function loadEnquiriesFromFirebase() {
+            try {
+                const snap = await getDocs(collection(db, "enquiries"));
+                enquiriesCache = snap.docs
+                    .map(d => ({ ...d.data(), docId: d.id }))
+                    .sort((a, b) => String(b.createdAt || "").localeCompare(String(a.createdAt || "")));
+            } catch (err) {
+                console.error("Enquiries load error:", err);
+                enquiriesCache = [];
+            }
+
+            const badge = document.getElementById("dashEnquiryBadge");
+            if (badge) badge.innerText = enquiriesCache.length;
+
+            if (!document.getElementById("addEnquiryModal").classList.contains("hidden")) {
+                renderDashboardEnquiriesList();
+            }
+        }
+
         function openEnquiryModal() {
-            const modal = document.getElementById('addEnquiryModal');
-            const status = document.getElementById('enqSaveStatus');
-            if (status) status.classList.add('hidden');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
+            const modal = document.getElementById("addEnquiryModal");
+            const status = document.getElementById("enqSaveStatus");
+            const search = document.getElementById("dashEnqSearchInput");
+            if (status) status.classList.add("hidden");
+            if (search) search.value = "";
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+            renderDashboardEnquiriesList();
+            loadEnquiriesFromFirebase();
         }
 
         function closeEnquiryModal() {
-            const modal = document.getElementById('addEnquiryModal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
+            const modal = document.getElementById("addEnquiryModal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        function renderDashboardEnquiriesList() {
+            const q = (document.getElementById("dashEnqSearchInput")?.value || "").trim().toLowerCase();
+            const body = document.getElementById("dashEnquiriesBody");
+            if (!body) return;
+
+            const filtered = enquiriesCache.filter(enq =>
+                !q ||
+                String(enq.name || "").toLowerCase().includes(q) ||
+                String(enq.phone || "").includes(q) ||
+                String(enq.note || "").toLowerCase().includes(q)
+            );
+
+            if (filtered.length === 0) {
+                body.innerHTML = `
+                    <div class="py-10 text-center space-y-1.5 bg-themeWhite rounded-2xl border border-themeBorder">
+                        <i class="fa-solid fa-address-book text-2xl text-purple-400"></i>
+                        <p class="text-sm font-bold text-themeBlue">No Enquiries Found</p>
+                        <p class="text-xs text-themeMuted">Add walk-in student enquiries using the form above.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            body.innerHTML = filtered.map(enq => {
+                const waMsg = encodeURIComponent(`Hello *${enq.name}*, thank you for visiting *Mahaveer Library*, Rajendra Nagar, Patna! Let us know when you would like to confirm your study desk.`);
+                return `
+                    <div class="bg-themeWhite rounded-2xl border border-purple-200 p-3.5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-2">
+                                <h4 class="font-heading text-sm font-extrabold text-themeBlue truncate">${enq.name}</h4>
+                                <span class="px-2 py-0.5 rounded bg-purple-50 text-purple-700 text-[10px] font-bold shrink-0">${enq.dateStr || "Recent"}</span>
+                            </div>
+                            <p class="text-xs font-semibold text-themeText mt-0.5">
+                                <i class="fa-solid fa-phone text-purple-600 text-[10px] mr-1"></i>${enq.phone}
+                            </p>
+                            ${enq.note ? `<p class="text-[11px] text-themeMuted mt-1">${enq.note}</p>` : ""}
+                        </div>
+
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <a href="tel:+91${enq.phone}" class="px-2.5 py-1.5 rounded-lg bg-themeBlue text-themeWhite text-[11px] font-bold hover:bg-themeBlueHover transition">
+                                <i class="fa-solid fa-phone mr-1"></i>Call
+                            </a>
+                            <a href="https://wa.me/91${enq.phone}?text=${waMsg}" target="_blank" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 text-themeWhite text-[11px] font-bold hover:bg-emerald-700 transition">
+                                <i class="fa-brands fa-whatsapp mr-1"></i>WhatsApp
+                            </a>
+                            <button type="button" onclick="deleteDashboardEnquiry('${enq.docId}')" title="Delete Enquiry" class="px-2.5 py-1.5 rounded-lg bg-red-50 border border-red-200 text-red-600 hover:bg-red-600 hover:text-white text-[11px] font-bold transition cursor-pointer">
+                                <i class="fa-solid fa-trash-can"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join("");
         }
 
         async function saveStudentEnquiry(e) {
             e.preventDefault();
-            const name = document.getElementById('enqVisitorName').value.trim();
-            const phone = document.getElementById('enqVisitorPhone').value.trim();
-            const note = document.getElementById('enqVisitorNote').value.trim();
-            const btn = document.getElementById('saveEnquiryBtn');
-            const status = document.getElementById('enqSaveStatus');
+            const name = document.getElementById("enqVisitorName").value.trim();
+            const phone = document.getElementById("enqVisitorPhone").value.trim();
+            const note = document.getElementById("enqVisitorNote").value.trim();
+            const btn = document.getElementById("saveEnquiryBtn");
+            const status = document.getElementById("enqSaveStatus");
 
             btn.disabled = true;
-            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>Saving...</span>';
+            btn.innerText = "Saving...";
 
             try {
                 const now = new Date();
@@ -1730,24 +1798,35 @@ Thank you!`
                     name,
                     phone,
                     note,
-                    dateStr: now.toISOString().split('T')[0],
+                    dateStr: now.toISOString().split("T")[0],
                     createdAt: now.toISOString()
                 });
 
-                status.className = 'text-xs font-bold p-2.5 rounded-xl text-center bg-emerald-50 text-emerald-700 border border-emerald-200';
-                status.innerText = 'Enquiry saved to database!';
-                status.classList.remove('hidden');
+                document.getElementById("dashboardEnquiryForm").reset();
+                status.className = "text-xs font-bold p-2 rounded-xl text-center bg-emerald-50 text-emerald-700 border border-emerald-200";
+                status.innerText = "Enquiry saved! Synced with Summary.";
+                status.classList.remove("hidden");
+                setTimeout(() => status.classList.add("hidden"), 2000);
 
-                document.getElementById('dashboardEnquiryForm').reset();
-                setTimeout(() => closeEnquiryModal(), 800);
+                await loadEnquiriesFromFirebase();
             } catch (err) {
                 console.error("Enquiry save error:", err);
-                status.className = 'text-xs font-bold p-2.5 rounded-xl text-center bg-red-50 text-red-600 border border-red-200';
-                status.innerText = 'Failed to save enquiry. Check connection.';
-                status.classList.remove('hidden');
+                status.className = "text-xs font-bold p-2 rounded-xl text-center bg-red-50 text-red-600 border border-red-200";
+                status.innerText = "Failed to save enquiry. Check connection or Firestore rules.";
+                status.classList.remove("hidden");
             } finally {
                 btn.disabled = false;
-                btn.innerHTML = '<i class="fa-solid fa-floppy-disk"></i><span>Save Enquiry</span>';
+                btn.innerText = "+ Save";
+            }
+        }
+
+        async function deleteDashboardEnquiry(docId) {
+            if (!confirm("Delete this student enquiry?")) return;
+            try {
+                await deleteDoc(doc(db, "enquiries", docId));
+                await loadEnquiriesFromFirebase();
+            } catch (err) {
+                console.error("Delete enquiry error:", err);
             }
         }
 
@@ -1944,6 +2023,8 @@ Thank you!`
         window.openEnquiryModal = openEnquiryModal;
         window.closeEnquiryModal = closeEnquiryModal;
         window.saveStudentEnquiry = saveStudentEnquiry;
+        window.renderDashboardEnquiriesList = renderDashboardEnquiriesList;
+        window.deleteDashboardEnquiry = deleteDashboardEnquiry;
         window.recalcPayDuesOnly = recalcPayDuesOnly;
         window.processPayDuesOnly = processPayDuesOnly;
         window.saveEditedStudent = saveEditedStudent;
@@ -1963,10 +2044,11 @@ Thank you!`
             if (event.target === document.getElementById('addEnquiryModal')) closeEnquiryModal();
         };
 
-        setProtectedShellVisible(false);
+       setProtectedShellVisible(false);
         protectAdminPage(() => {
             setProtectedShellVisible(true);
             loadStudentsFromFirebase();
+            loadEnquiriesFromFirebase();
         });
 
         window.addEventListener("pageshow", () => {
@@ -1974,6 +2056,7 @@ Thank you!`
             protectAdminPage(() => {
                 setProtectedShellVisible(true);
                 loadStudentsFromFirebase();
+                loadEnquiriesFromFirebase();
             });
         });
     </script>
