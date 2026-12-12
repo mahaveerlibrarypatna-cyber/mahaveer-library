@@ -1,44 +1,41 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>All Students Directory | Mahaveer Library</title>
+    <link rel="icon" type="image/png" href="favicon.png">
 
     <!-- Tailwind CSS Framework -->
-    <script src="[https://cdn.tailwindcss.com](https://cdn.tailwindcss.com)"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
 
     <!-- Google Fonts: Plus Jakarta Sans & Inter -->
-    <link
-        href="[https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap](https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap)"
-        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 
     <!-- FontAwesome Icons -->
-    <link rel="stylesheet" href="[https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css](https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css)">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
-    <!-- MASTER COLOR VARIABLES & TRUE ALL-SCREEN SCALING (320px to 2560px+) -->
+    <!-- MASTER COLOR VARIABLES & ALL-SCREEN SCALING -->
     <style>
         :root {
-            --bg-white: #fffdf9;
-            --bg-subtle: #fff1e6;
-            --primary-blue: #7c2d12;
-            --blue-hover: #9a3412;
-            --accent-blue: #ea580c;
-            --accent-hover: #c2410c;
-            --light-blue: #fed7aa;
-            --text-main: #1c1917;
-            --text-muted: #57534e;
-            --border-color: #fdba74;
-            --partial-amber: #f59e0b;
+            --bg-white: #fffdf9;          /* Warm Ivory-White Surface */
+            --bg-subtle: #fff1e6;         /* Soft Warm Orange Background */
+            --primary-blue: #7c2d12;      /* Deep Rich Burnt Orange (Main Dark) */
+            --blue-hover: #9a3412;        /* Elevated Deep Orange Hover */
+            --accent-blue: #ea580c;       /* Vibrant Warm Orange Accent */
+            --accent-hover: #c2410c;      /* Rich Darker Orange Hover */
+            --light-blue: #fed7aa;        /* Soft Peach-Orange Tint */
+            --text-main: #1c1917;         /* Warm Dark Charcoal Text */
+            --text-muted: #57534e;        /* Warm Slate-Gray Muted Text */
+            --border-color: #fdba74;      /* Soft Orange Hairline Border */
+            --partial-amber: #f59e0b;     /* Warm Amber Highlight */
         }
 
-        html { font-size: 13.5px; }
+        html { font-size: 14px; }
         @media (min-width: 640px)  { html { font-size: 15px; } }
         @media (min-width: 1024px) { html { font-size: 16px; } }
         @media (min-width: 1440px) { html { font-size: 17px; } }
         @media (min-width: 1920px) { html { font-size: 19px; } }
-        @media (min-width: 2400px) { html { font-size: 22px; } }
 
         html, body {
             font-family: 'Inter', sans-serif;
@@ -47,6 +44,8 @@
             -webkit-tap-highlight-color: transparent;
             overflow-x: hidden;
             width: 100%;
+            margin: 0;
+            padding: 0;
         }
 
         .app-container {
@@ -57,7 +56,6 @@
         }
         @media (min-width: 1440px) { .app-container { max-width: 1440px; } }
         @media (min-width: 1920px) { .app-container { max-width: 1720px; } }
-        @media (min-width: 2400px) { .app-container { max-width: 2100px; } }
 
         h1, h2, h3, h4, .font-heading {
             font-family: 'Plus Jakarta Sans', sans-serif;
@@ -68,7 +66,7 @@
             50% { opacity: 0.45; }
         }
         .overdue-blink {
-            animation: pulseRed 1.6s infinite ease-in-out;
+            animation: pulseRed 1.5s infinite ease-in-out;
         }
 
         @keyframes modalPop {
@@ -104,31 +102,31 @@
     </script>
 </head>
 
-<body class="min-h-[100dvh] flex flex-col justify-between antialiased selection:bg-themeAccent selection:text-themeWhite">
+<body class="min-h-screen flex flex-col justify-between antialiased selection:bg-themeAccent selection:text-themeWhite">
 
-    <!-- ==================== 1. SLEEK ADAPTIVE TOP HEADER ==================== -->
-    <header class="sticky top-0 z-40 w-full bg-themeWhite/95 backdrop-blur-md border-b border-themeBorder">
-        <div class="app-container px-3 sm:px-6 lg:px-10 h-13 sm:h-15 py-2 flex items-center justify-between gap-2">
+    <!-- ==================== 1. TOP HEADER ==================== -->
+    <header class="sticky top-0 z-40 w-full bg-themeWhite border-b border-themeBorder shadow-sm">
+        <div class="app-container px-3 sm:px-6 lg:px-10 py-2.5 flex items-center justify-between gap-2">
 
-            <div class="flex items-center gap-2 sm:gap-3 select-none min-w-0">
-                <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl bg-themeBlue text-themeWhite flex items-center justify-center text-xs sm:text-sm shadow-sm relative overflow-hidden shrink-0">
+            <div class="flex items-center gap-2.5 sm:gap-3 select-none min-w-0">
+                <div class="w-9 h-9 rounded-xl bg-themeBlue text-themeWhite flex items-center justify-center text-sm shadow-sm relative overflow-hidden shrink-0">
                     <i class="fa-solid fa-users-viewfinder"></i>
                     <span class="absolute bottom-0 inset-x-0 h-1 bg-themeAccent"></span>
                 </div>
                 <div class="leading-tight min-w-0">
-                    <span class="font-heading text-sm sm:text-lg lg:text-xl font-extrabold text-themeBlue tracking-tight block truncate">
+                    <span class="font-heading text-base sm:text-lg lg:text-xl font-extrabold text-themeBlue tracking-tight block truncate">
                         Student <span class="text-themeAccent">Directory</span>
                     </span>
-                    <p class="text-[9px] font-semibold text-themeMuted tracking-widest uppercase truncate">Mahaveer Library</p>
+                    <p class="text-[10px] font-semibold text-themeMuted tracking-widest uppercase truncate">Mahaveer Library</p>
                 </div>
             </div>
 
-            <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
-                <a href="add-student.html" class="inline-flex items-center justify-center gap-1.5 px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg sm:rounded-xl bg-themeAccent text-themeWhite text-xs font-bold hover:bg-themeAccentHover shadow-xs transition">
+            <div class="flex items-center gap-2 shrink-0">
+                <a href="add-student.html" class="inline-flex items-center justify-center gap-1.5 px-3 sm:px-4 py-2 rounded-xl bg-themeAccent text-themeWhite text-xs font-bold hover:bg-themeAccentHover shadow-sm transition">
                     <i class="fa-solid fa-user-plus"></i>
                     <span>Add</span>
                 </a>
-                <a href="dashboard.html" class="inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-lg sm:rounded-xl bg-themeSubtle border border-themeBorder text-themeBlue text-xs font-bold hover:border-themeAccent hover:text-themeAccent transition">
+                <a href="dashboard.html" class="inline-flex items-center justify-center gap-1.5 px-3 sm:px-4 py-2 rounded-xl bg-themeSubtle border border-themeBorder text-themeBlue text-xs font-bold hover:border-themeAccent hover:text-themeAccent transition">
                     <i class="fa-solid fa-arrow-left text-themeAccent"></i>
                     <span class="hidden sm:inline">Dashboard</span>
                 </a>
@@ -138,43 +136,53 @@
     </header>
 
     <!-- ==================== 2. MAIN DIRECTORY WORKSPACE ==================== -->
-    <main class="flex-1 app-container px-3 sm:px-6 lg:px-10 py-3.5 sm:py-6 lg:py-8 space-y-3.5 sm:space-y-5">
+    <main class="flex-1 app-container px-3 sm:px-6 lg:px-10 py-4 sm:py-6 lg:py-8 space-y-4 sm:space-y-5">
 
-        <!-- Compact Filter Tabs & Search Box -->
-        <div class="bg-themeWhite rounded-2xl border border-themeBorder p-3 sm:p-4 lg:p-5 shadow-xs space-y-3">
+        <!-- Filter Tabs & Search Box -->
+        <div class="bg-themeWhite rounded-2xl border border-themeBorder p-3.5 sm:p-5 shadow-sm space-y-3.5">
 
-            <div class="grid grid-cols-4 gap-1.5 sm:gap-3" id="statusFilterTabs">
-                <button type="button" onclick="setStatusFilter('all', this)" class="status-tab py-2 px-2 sm:p-3 rounded-xl border-2 border-themeBlue bg-themeBlue text-themeWhite text-center sm:text-left transition cursor-pointer">
-                    <span class="block text-[9px] sm:text-[10px] font-bold uppercase opacity-80 truncate">All</span>
+            <div class="grid grid-cols-4 gap-2 sm:gap-3" id="statusFilterTabs">
+                <button type="button" onclick="setStatusFilter('all', this)" class="status-tab py-2.5 px-2 sm:p-3 rounded-xl border-2 border-themeBlue bg-themeBlue text-themeWhite text-center sm:text-left transition cursor-pointer shadow-sm">
+                    <span class="block text-[10px] font-bold uppercase opacity-85 truncate">All</span>
                     <span id="countAll" class="font-heading text-base sm:text-xl font-extrabold leading-tight">0</span>
                 </button>
 
-                <button type="button" onclick="setStatusFilter('paid', this)" class="status-tab py-2 px-2 sm:p-3 rounded-xl border border-themeBorder bg-themeSubtle text-themeText hover:border-emerald-500 text-center sm:text-left transition cursor-pointer">
-                    <span class="block text-[9px] sm:text-[10px] font-bold uppercase text-emerald-700 truncate">Paid</span>
+                <button type="button" onclick="setStatusFilter('paid', this)" class="status-tab py-2.5 px-2 sm:p-3 rounded-xl border border-themeBorder bg-themeSubtle text-themeText hover:border-emerald-500 text-center sm:text-left transition cursor-pointer">
+                    <span class="block text-[10px] font-bold uppercase text-emerald-700 truncate">Paid</span>
                     <span id="countPaid" class="font-heading text-base sm:text-xl font-extrabold text-emerald-700 leading-tight">0</span>
                 </button>
 
-                <button type="button" onclick="setStatusFilter('dues', this)" class="status-tab py-2 px-2 sm:p-3 rounded-xl border border-themeBorder bg-themeSubtle text-themeText hover:border-orange-500 text-center sm:text-left transition cursor-pointer">
-                    <span class="block text-[9px] sm:text-[10px] font-bold uppercase text-orange-700 truncate">Dues</span>
+                <button type="button" onclick="setStatusFilter('dues', this)" class="status-tab py-2.5 px-2 sm:p-3 rounded-xl border border-themeBorder bg-themeSubtle text-themeText hover:border-orange-500 text-center sm:text-left transition cursor-pointer">
+                    <span class="block text-[10px] font-bold uppercase text-orange-700 truncate">Dues</span>
                     <span id="countDues" class="font-heading text-base sm:text-xl font-extrabold text-orange-600 leading-tight">0</span>
                 </button>
 
-                <button type="button" onclick="setStatusFilter('overdue', this)" class="status-tab py-2 px-2 sm:p-3 rounded-xl border border-themeBorder bg-themeSubtle text-themeText hover:border-red-500 text-center sm:text-left transition cursor-pointer">
-                    <span class="block text-[9px] sm:text-[10px] font-bold uppercase text-red-600 truncate">Overdue</span>
+                <button type="button" onclick="setStatusFilter('overdue', this)" class="status-tab py-2.5 px-2 sm:p-3 rounded-xl border border-themeBorder bg-themeSubtle text-themeText hover:border-red-500 text-center sm:text-left transition cursor-pointer">
+                    <span class="block text-[10px] font-bold uppercase text-red-600 truncate">Overdue</span>
                     <span id="countOverdue" class="font-heading text-base sm:text-xl font-extrabold text-red-600 leading-tight">0</span>
                 </button>
             </div>
 
-            <div class="grid grid-cols-12 gap-2 sm:gap-3">
+            <div class="grid grid-cols-12 gap-2.5 sm:gap-3">
                 <div class="col-span-7 sm:col-span-8 relative">
-                    <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-themeMuted text-xs pointer-events-none">
+                    <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-themeMuted text-xs pointer-events-none">
                         <i class="fa-solid fa-magnifying-glass"></i>
                     </span>
-                    <input type="text" id="searchInput" oninput="renderStudentsList()" placeholder="Search Name, Seat, Phone, Time, Locker..." class="w-full pl-8 pr-3 py-2 sm:py-2.5 rounded-xl border border-themeBorder bg-themeSubtle/50 focus:bg-themeWhite focus:outline-none focus:border-themeAccent text-xs sm:text-sm font-medium">
+                    <input
+                        type="text"
+                        id="searchInput"
+                        oninput="renderStudentsList()"
+                        placeholder="Search Name, Seat, Phone, Time, Locker..."
+                        class="w-full pl-9 pr-3 py-2.5 rounded-xl border border-themeBorder bg-themeSubtle focus:bg-themeWhite focus:outline-none focus:border-themeAccent text-xs sm:text-sm font-medium text-themeText"
+                    >
                 </div>
 
                 <div class="col-span-5 sm:col-span-4">
-                    <select id="shiftFilterSelect" onchange="renderStudentsList()" class="w-full px-2.5 sm:px-3.5 py-2 sm:py-2.5 rounded-xl border border-themeBorder bg-themeSubtle/50 focus:bg-themeWhite focus:outline-none focus:border-themeAccent text-xs sm:text-sm font-bold text-themeBlue">
+                    <select
+                        id="shiftFilterSelect"
+                        onchange="renderStudentsList()"
+                        class="w-full px-3 py-2.5 rounded-xl border border-themeBorder bg-themeSubtle focus:bg-themeWhite focus:outline-none focus:border-themeAccent text-xs sm:text-sm font-bold text-themeBlue"
+                    >
                         <option value="all">All Shifts</option>
                     </select>
                 </div>
@@ -182,22 +190,24 @@
 
         </div>
 
+        <!-- Count Strip -->
         <div class="flex flex-wrap items-center justify-between gap-2 px-0.5">
-            <span id="showingCountLabel" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-themeBlue text-themeWhite text-[11px] sm:text-xs font-extrabold tracking-wide shadow-xs">
+            <span id="showingCountLabel" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-themeBlue text-themeWhite text-xs font-extrabold tracking-wide shadow-sm">
                 <i class="fa-solid fa-users text-amber-300 text-[10px]"></i>
                 <span>Loading Students...</span>
             </span>
-            <span class="text-[10px] sm:text-[11px] font-medium text-themeMuted">
-                Tap card to view, pay dues, edit or renew
+            <span class="text-[11px] font-medium text-themeMuted">
+                Tap any card to view, pay dues, edit or renew
             </span>
         </div>
 
-        <div id="studentsGridContainer" class="grid grid-cols-1 md:grid-cols-2 2xl:grid-cols-3 gap-2.5 sm:gap-4"></div>
+        <!-- Students Grid -->
+        <div id="studentsGridContainer" class="grid grid-cols-1 md:grid-cols-2 2xl:grid-cols-3 gap-3 sm:gap-4"></div>
 
     </main>
 
     <!-- ==================== 3. COMPACT FOOTER ==================== -->
-    <footer class="bg-themeBlue text-themeWhite border-t-2 border-themeAccent py-3 mt-5 w-full">
+    <footer class="bg-themeBlue text-themeWhite border-t-2 border-themeAccent py-3.5 mt-6 w-full">
         <div class="app-container px-4 sm:px-6 lg:px-10 flex flex-col sm:flex-row justify-between items-center gap-1 text-[11px] text-orange-200 text-center">
             <p><strong class="text-themeWhite">Mahaveer Library</strong> • Student Records</p>
             <p>&copy; 2026 Rajendra Nagar, Patna</p>
@@ -205,29 +215,29 @@
     </footer>
 
     <!-- ==================== 4. STUDENT PROFILE MODAL ==================== -->
-    <div id="studentDetailModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-slate-900/70 backdrop-blur-xs p-0 sm:p-5">
-        <div id="detailModalContainer" class="bg-themeWhite w-full max-w-xl rounded-t-3xl sm:rounded-3xl border-t-2 sm:border-2 border-emerald-500 shadow-2xl overflow-hidden modal-animate max-h-[90dvh] flex flex-col">
+    <div id="studentDetailModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-slate-900/70 backdrop-blur-sm p-0 sm:p-5">
+        <div id="detailModalContainer" class="bg-themeWhite w-full max-w-xl rounded-t-3xl sm:rounded-3xl border-t-2 sm:border-2 border-emerald-600 shadow-2xl overflow-hidden modal-animate max-h-[90vh] flex flex-col">
 
-            <div id="detailModalHeader" class="px-4 sm:px-6 py-3.5 sm:py-4 bg-emerald-600 text-themeWhite flex items-center justify-between gap-2 shrink-0">
-                <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
-                    <div id="detailAvatarBox" class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-white/20 flex flex-col items-center justify-center font-heading font-extrabold shrink-0 overflow-hidden border border-white/30"></div>
+            <div id="detailModalHeader" class="px-4 sm:px-6 py-4 bg-emerald-600 text-themeWhite flex items-center justify-between gap-2 shrink-0">
+                <div class="flex items-center gap-3 min-w-0">
+                    <div id="detailAvatarBox" class="w-12 h-12 rounded-2xl bg-white/20 flex flex-col items-center justify-center font-heading font-extrabold shrink-0 overflow-hidden border border-white/30"></div>
                     <div class="min-w-0">
                         <div class="flex flex-wrap items-center gap-1.5">
-                            <span id="detailIdBadge" class="px-2 py-0.5 rounded bg-black/20 text-[9px] sm:text-[10px] font-bold uppercase">S.NO: 001</span>
-                            <span id="detailSeatPill" class="px-2 py-0.5 rounded bg-black/25 text-[9px] sm:text-[10px] font-extrabold uppercase">SEAT #12</span>
-                            <span id="detailStatusBadge" class="px-2 py-0.5 rounded bg-white text-emerald-700 text-[9px] sm:text-[10px] font-extrabold uppercase">PAID</span>
+                            <span id="detailIdBadge" class="px-2 py-0.5 rounded bg-black/20 text-[10px] font-bold uppercase">S.NO: 001</span>
+                            <span id="detailSeatPill" class="px-2 py-0.5 rounded bg-black/25 text-[10px] font-extrabold uppercase">SEAT #12</span>
+                            <span id="detailStatusBadge" class="px-2 py-0.5 rounded bg-white text-emerald-700 text-[10px] font-extrabold uppercase">PAID</span>
                         </div>
                         <h2 id="detailNameText" class="font-heading text-base sm:text-xl font-extrabold mt-0.5 truncate">Student Name</h2>
                     </div>
                 </div>
-                <button type="button" onclick="closeStudentModal()" aria-label="Close" class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-white/20 hover:bg-white/30 text-themeWhite flex items-center justify-center text-sm sm:text-base shrink-0 cursor-pointer">
+                <button type="button" onclick="closeStudentModal()" aria-label="Close" class="w-9 h-9 rounded-xl bg-white/20 hover:bg-white/30 text-themeWhite flex items-center justify-center text-base shrink-0 cursor-pointer transition">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
 
-            <div id="detailModalBody" class="p-3.5 sm:p-5 overflow-y-auto space-y-3.5 text-xs flex-1"></div>
+            <div id="detailModalBody" class="p-4 sm:p-5 overflow-y-auto space-y-4 text-xs flex-1"></div>
 
-            <div id="detailModalFooter" class="px-3.5 sm:px-5 py-3 border-t flex flex-wrap items-center justify-between gap-2 shrink-0"></div>
+            <div id="detailModalFooter" class="px-4 sm:px-5 py-3.5 border-t flex flex-wrap items-center justify-between gap-2 shrink-0"></div>
 
         </div>
     </div>
@@ -323,6 +333,50 @@
             return time ? `${name} • ${time}` : name;
         }
 
+        function getStudentGraceInfo(stu) {
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+
+            let diffDays = 0;
+            if (stu.validTill) {
+                const exp = new Date(stu.validTill);
+                exp.setHours(0, 0, 0, 0);
+                diffDays = Math.floor((today - exp) / (1000 * 60 * 60 * 24));
+            }
+
+            if (stu.feeStatus === 'overdue') {
+                const daysExpired = Math.max(0, diffDays);
+                const graceLeft = Math.max(0, 5 - daysExpired);
+                return {
+                    shouldBlink: true,
+                    subText: daysExpired === 0
+                        ? 'Expires today • 5d grace'
+                        : (graceLeft > 0 ? `Expired ${daysExpired}d ago • ${graceLeft}d grace left` : `Expired ${daysExpired}d ago • Grace over`)
+                };
+            }
+
+            if (stu.feeStatus === 'dues') {
+                const refDateStr = stu.dueSinceDate || stu.joinDate;
+                let daysSinceDue = 0;
+                if (refDateStr) {
+                    const ref = new Date(refDateStr);
+                    ref.setHours(0, 0, 0, 0);
+                    daysSinceDue = Math.max(0, Math.floor((today - ref) / (1000 * 60 * 60 * 24)));
+                }
+                const graceLeft = Math.max(0, 5 - daysSinceDue);
+                return {
+                    shouldBlink: true,
+                    subText: graceLeft > 0 ? `Dues • ${graceLeft}d seat grace left` : 'Dues • 5d grace crossed'
+                };
+            }
+
+            const daysLeft = Math.max(0, Math.abs(diffDays));
+            return {
+                shouldBlink: false,
+                subText: stu.validTill ? `Valid till ${stu.validTill} (${daysLeft}d left)` : 'Active'
+            };
+        }
+
         function populateDynamicShiftFilter() {
             const shiftSelect = document.getElementById('shiftFilterSelect');
             if (!shiftSelect) return;
@@ -386,17 +440,17 @@
             currentStatusFilter = status;
 
             document.querySelectorAll('.status-tab').forEach(btn => {
-                btn.className = 'status-tab py-2 px-2 sm:p-3 rounded-xl border border-themeBorder bg-themeSubtle text-themeText hover:border-themeAccent text-center sm:text-left transition cursor-pointer';
+                btn.className = 'status-tab py-2.5 px-2 sm:p-3 rounded-xl border border-themeBorder bg-themeSubtle text-themeText hover:border-themeAccent text-center sm:text-left transition cursor-pointer';
             });
 
             if (status === 'all') {
-                btnElement.className = 'status-tab py-2 px-2 sm:p-3 rounded-xl border-2 border-themeBlue bg-themeBlue text-themeWhite text-center sm:text-left transition cursor-pointer shadow-xs';
+                btnElement.className = 'status-tab py-2.5 px-2 sm:p-3 rounded-xl border-2 border-themeBlue bg-themeBlue text-themeWhite text-center sm:text-left transition cursor-pointer shadow-sm';
             } else if (status === 'paid') {
-                btnElement.className = 'status-tab py-2 px-2 sm:p-3 rounded-xl border-2 border-emerald-600 bg-emerald-50 text-emerald-900 text-center sm:text-left transition cursor-pointer shadow-xs';
+                btnElement.className = 'status-tab py-2.5 px-2 sm:p-3 rounded-xl border-2 border-emerald-600 bg-emerald-50 text-emerald-900 text-center sm:text-left transition cursor-pointer shadow-sm';
             } else if (status === 'dues') {
-                btnElement.className = 'status-tab py-2 px-2 sm:p-3 rounded-xl border-2 border-orange-500 bg-orange-50 text-orange-900 text-center sm:text-left transition cursor-pointer shadow-xs';
+                btnElement.className = 'status-tab py-2.5 px-2 sm:p-3 rounded-xl border-2 border-orange-500 bg-orange-50 text-orange-900 text-center sm:text-left transition cursor-pointer shadow-sm';
             } else if (status === 'overdue') {
-                btnElement.className = 'status-tab py-2 px-2 sm:p-3 rounded-xl border-2 border-red-600 bg-red-50 text-red-700 text-center sm:text-left transition cursor-pointer shadow-xs';
+                btnElement.className = 'status-tab py-2.5 px-2 sm:p-3 rounded-xl border-2 border-red-600 bg-red-50 text-red-700 text-center sm:text-left transition cursor-pointer shadow-sm';
             }
 
             renderStudentsList();
@@ -431,8 +485,8 @@
             const grid = document.getElementById('studentsGridContainer');
             if (filtered.length === 0) {
                 grid.innerHTML = `
-                    <div class="md:col-span-2 2xl:col-span-3 bg-themeWhite rounded-2xl border border-themeBorder p-8 text-center space-y-1.5">
-                        <i class="fa-solid fa-user-slash text-2xl text-themeMuted/40"></i>
+                    <div class="md:col-span-2 2xl:col-span-3 bg-themeWhite rounded-2xl border border-themeBorder p-8 text-center space-y-1.5 shadow-sm">
+                        <i class="fa-solid fa-user-slash text-2xl text-themeMuted opacity-50"></i>
                         <h3 class="font-heading text-sm font-bold text-themeText">No Students Found</h3>
                         <p class="text-xs text-themeMuted">Add a new student or clear your search/filter.</p>
                     </div>
@@ -446,46 +500,46 @@
                 const isOpenSeat = String(stu.seat || '').trim().toUpperCase() === 'OPEN';
                 const seatShortLabel = isOpenSeat ? 'OPEN' : `#${stu.seat}`;
 
-                let borderAccent = 'border-l-4 border-l-emerald-500';
+                let cardBgAccent = 'bg-themeWhite border-l-4 border-l-emerald-500';
                 let seatBadgeClass = 'bg-emerald-600 text-themeWhite';
-                let statusBadgeHtml = `<span class="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-extrabold uppercase">PAID</span>`;
+                let statusBadgeHtml = `<span class="inline-block px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-extrabold uppercase">PAID</span>`;
 
                 if (stu.feeStatus === 'overdue') {
-                    borderAccent = 'border-l-4 border-l-red-600 bg-red-50/20';
+                    cardBgAccent = 'bg-red-50 border-l-4 border-l-red-600';
                     seatBadgeClass = 'bg-red-600 text-themeWhite';
-                    statusBadgeHtml = `<span class="overdue-blink px-2 py-0.5 rounded-md bg-red-600 text-themeWhite text-[10px] font-extrabold uppercase">OVERDUE • ₹${stu.dueAmount || stu.totalFee || 0}</span>`;
+                    statusBadgeHtml = `<span class="overdue-blink inline-block px-2 py-0.5 rounded-md bg-red-600 text-themeWhite text-[10px] font-extrabold uppercase">OVERDUE • ₹${stu.dueAmount || stu.totalFee || 0}</span>`;
                 } else if (stu.feeStatus === 'dues') {
-                    borderAccent = 'border-l-4 border-l-orange-500 bg-orange-50/20';
+                    cardBgAccent = 'bg-orange-50 border-l-4 border-l-orange-500';
                     seatBadgeClass = 'bg-orange-500 text-themeWhite';
-                    statusBadgeHtml = `<span class="px-2 py-0.5 rounded-md bg-orange-100 text-orange-800 border border-orange-300 text-[10px] font-extrabold uppercase">DUES • ₹${stu.dueAmount}</span>`;
+                    statusBadgeHtml = `<span class="inline-block px-2 py-0.5 rounded-md bg-orange-100 text-orange-800 border border-orange-300 text-[10px] font-extrabold uppercase">DUES • ₹${stu.dueAmount}</span>`;
                 }
 
                 const leftVisualHtml = photoSrc
                     ? `
                         <div class="relative shrink-0">
-                            <img src="${photoSrc}" referrerpolicy="no-referrer" alt="${stu.name}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" class="w-11 h-11 rounded-xl object-cover border-2 border-themeBorder shadow-xs bg-themeSubtle">
-                            <div style="display:none" class="w-11 h-11 rounded-xl ${seatBadgeClass} flex-col items-center justify-center shadow-xs">
+                            <img src="${photoSrc}" referrerpolicy="no-referrer" alt="${stu.name}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" class="w-11 h-11 rounded-xl object-cover border-2 border-themeBorder shadow-sm bg-themeSubtle">
+                            <div style="display:none" class="w-11 h-11 rounded-xl ${seatBadgeClass} flex-col items-center justify-center shadow-sm">
                                 <span class="text-[8px] font-bold uppercase opacity-85">Seat</span>
                                 <span class="font-heading text-xs font-extrabold leading-none">${seatShortLabel}</span>
                             </div>
-                            <span class="absolute -bottom-1 -right-1 px-1.5 py-0.5 rounded-md ${seatBadgeClass} text-[8px] font-extrabold leading-none shadow-xs border border-white">${seatShortLabel}</span>
+                            <span class="absolute -bottom-1 -right-1 px-1.5 py-0.5 rounded-md ${seatBadgeClass} text-[8px] font-extrabold leading-none shadow-sm border border-white">${seatShortLabel}</span>
                         </div>
                     `
                     : `
-                        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl ${seatBadgeClass} flex flex-col items-center justify-center shrink-0 shadow-xs">
+                        <div class="w-11 h-11 rounded-xl ${seatBadgeClass} flex flex-col items-center justify-center shrink-0 shadow-sm">
                             <span class="text-[8px] font-bold uppercase opacity-85">Seat</span>
                             <span class="font-heading text-xs sm:text-sm font-extrabold leading-none">${seatShortLabel}</span>
                         </div>
                     `;
 
                 const lockerBadgeHtml = stu.hasLocker
-                    ? `<span class="px-1.5 py-0.5 rounded bg-blue-50 border border-blue-200 text-themeAccent text-[9px] font-extrabold"><i class="fa-solid fa-key text-[8px] mr-0.5"></i>${stu.lockerNo || 'Locker'}</span>`
+                    ? `<span class="px-1.5 py-0.5 rounded bg-themeSubtle border border-themeBorder text-themeAccent text-[9px] font-extrabold"><i class="fa-solid fa-key text-[8px] mr-0.5"></i>${stu.lockerNo || 'Locker'}</span>`
                     : '';
 
                 return `
-                    <div onclick="openStudentDetailModal('${stu.docId}', 'profile')" class="bg-themeWhite rounded-xl sm:rounded-2xl border border-themeBorder ${borderAccent} p-3 sm:p-4 shadow-xs hover:shadow-md hover:border-themeAccent active:scale-[0.99] transition cursor-pointer flex items-center justify-between gap-2.5">
+                    <div onclick="openStudentDetailModal('${stu.docId}', 'profile')" class="${cardBgAccent} rounded-2xl border border-themeBorder p-3.5 sm:p-4 shadow-sm hover:shadow-md hover:border-themeAccent transition cursor-pointer flex items-center justify-between gap-3">
                         
-                        <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+                        <div class="flex items-center gap-3 min-w-0">
                             ${leftVisualHtml}
 
                             <div class="min-w-0">
@@ -494,8 +548,8 @@
                                     ${stu.exam ? `<span class="px-1.5 py-0.5 rounded bg-themeSubtle text-themeBlue text-[9px] font-bold truncate">${stu.exam}</span>` : ''}
                                     ${lockerBadgeHtml}
                                 </div>
-                                <h3 class="font-heading text-sm sm:text-base font-extrabold text-themeBlue truncate">${stu.name}</h3>
-                                <p class="text-[11px] text-themeMuted truncate">
+                                <h3 class="font-heading text-sm sm:text-base font-extrabold text-themeBlue truncate mt-0.5">${stu.name}</h3>
+                                <p class="text-[11px] text-themeMuted truncate mt-0.5">
                                     <i class="fa-solid fa-phone text-[9px] mr-1"></i>${stu.phone} • <span class="font-semibold text-themeAccent">${shiftDisplay}</span>
                                 </p>
                             </div>
@@ -520,7 +574,7 @@
                     headerBg: 'bg-red-600 text-themeWhite',
                     badgeClass: 'bg-white text-red-600 overdue-blink',
                     badgeText: 'OVERDUE',
-                    bodyBg: 'bg-red-50/45',
+                    bodyBg: 'bg-red-50',
                     cardBg: 'bg-white border-red-200',
                     headingText: 'text-red-600',
                     footerBg: 'bg-red-50 border-red-200'
@@ -531,7 +585,7 @@
                     headerBg: 'bg-orange-500 text-themeWhite',
                     badgeClass: 'bg-white text-orange-700',
                     badgeText: 'DUES PENDING',
-                    bodyBg: 'bg-orange-50/45',
+                    bodyBg: 'bg-orange-50',
                     cardBg: 'bg-white border-orange-200',
                     headingText: 'text-orange-700',
                     footerBg: 'bg-orange-50 border-orange-200'
@@ -542,7 +596,7 @@
                     headerBg: 'bg-emerald-600 text-themeWhite',
                     badgeClass: 'bg-white text-emerald-700',
                     badgeText: 'PAID • ACTIVE',
-                    bodyBg: 'bg-emerald-50/45',
+                    bodyBg: 'bg-emerald-50',
                     cardBg: 'bg-white border-emerald-200',
                     headingText: 'text-emerald-800',
                     footerBg: 'bg-emerald-50 border-emerald-200'
@@ -556,6 +610,7 @@
             if (!stu) return;
 
             const theme = getStatusThemePalette(stu.feeStatus);
+            const grace = getStudentGraceInfo(stu);
             const container = document.getElementById('detailModalContainer');
             const header = document.getElementById('detailModalHeader');
             const statusBadge = document.getElementById('detailStatusBadge');
@@ -563,12 +618,12 @@
             const footer = document.getElementById('detailModalFooter');
             const avatarBox = document.getElementById('detailAvatarBox');
 
-            container.className = `bg-themeWhite w-full max-w-xl rounded-t-3xl sm:rounded-3xl ${theme.modalBorder} shadow-2xl overflow-hidden modal-animate max-h-[90dvh] flex flex-col`;
-            header.className = `px-4 sm:px-6 py-3.5 sm:py-4 ${theme.headerBg} flex items-center justify-between gap-2 shrink-0`;
-            statusBadge.className = `px-2 py-0.5 rounded ${theme.badgeClass} text-[9px] sm:text-[10px] font-extrabold uppercase`;
+            container.className = `bg-themeWhite w-full max-w-xl rounded-t-3xl sm:rounded-3xl ${theme.modalBorder} shadow-2xl overflow-hidden modal-animate max-h-[90vh] flex flex-col`;
+            header.className = `px-4 sm:px-6 py-4 ${theme.headerBg} flex items-center justify-between gap-2 shrink-0`;
+            statusBadge.className = `px-2 py-0.5 rounded ${theme.badgeClass} text-[10px] font-extrabold uppercase`;
             statusBadge.innerText = theme.badgeText;
-            body.className = `p-3.5 sm:p-5 overflow-y-auto space-y-3.5 text-xs flex-1 ${theme.bodyBg}`;
-            footer.className = `px-3.5 sm:px-5 py-3 border-t ${theme.footerBg} flex flex-wrap items-center justify-between gap-2 shrink-0`;
+            body.className = `p-4 sm:p-5 overflow-y-auto space-y-4 text-xs flex-1 ${theme.bodyBg}`;
+            footer.className = `px-4 sm:px-5 py-3.5 border-t ${theme.footerBg} flex flex-wrap items-center justify-between gap-2 shrink-0`;
 
             const isOpenSeat = String(stu.seat || '').trim().toUpperCase() === 'OPEN';
             const seatShortLabel = isOpenSeat ? 'OPEN' : `#${stu.seat}`;
@@ -591,7 +646,7 @@
                     ? `
                         <div class="space-y-1.5">
                             <h4 class="text-[10px] font-extrabold uppercase tracking-wider ${theme.headingText}">Locker Facility (Refundable)</h4>
-                            <div class="p-3 rounded-2xl bg-blue-50/70 border border-blue-200 flex items-center justify-between gap-2">
+                            <div class="p-3 rounded-2xl bg-blue-50 border border-blue-200 flex items-center justify-between gap-2">
                                 <div class="flex items-center gap-2.5">
                                     <span class="w-8 h-8 rounded-lg bg-themeBlue text-themeWhite flex items-center justify-center text-xs shrink-0"><i class="fa-solid fa-vault"></i></span>
                                     <div>
@@ -608,30 +663,30 @@
                 body.innerHTML = `
                     <div class="space-y-1.5">
                         <h4 class="text-[10px] font-extrabold uppercase tracking-wider ${theme.headingText}">Personal & Academic Info</h4>
-                        <div class="grid grid-cols-2 gap-2.5 p-3 sm:p-4 rounded-2xl border ${theme.cardBg}">
+                        <div class="grid grid-cols-2 gap-3 p-3.5 sm:p-4 rounded-2xl border ${theme.cardBg}">
                             <div><span class="text-[10px] font-bold uppercase text-themeMuted block">Mobile</span><span class="font-bold text-themeText text-xs sm:text-sm">${stu.phone}</span></div>
                             <div><span class="text-[10px] font-bold uppercase text-themeMuted block">Father's Name</span><span class="font-bold text-themeText text-xs sm:text-sm">${stu.father || 'Not Provided'}</span></div>
                             <div><span class="text-[10px] font-bold uppercase text-themeMuted block">Exam Goal</span><span class="font-bold text-themeBlue text-xs sm:text-sm">${stu.exam || 'General Study'}</span></div>
                             <div><span class="text-[10px] font-bold uppercase text-themeMuted block">ID Proof</span><span class="font-bold text-themeText text-xs sm:text-sm">${stu.idProof || 'Verified'}</span></div>
-                            <div class="col-span-2 pt-1.5 border-t border-themeBorder/60"><span class="text-[10px] font-bold uppercase text-themeMuted block">Address</span><span class="font-semibold text-themeText">${stu.address || 'Patna, Bihar'}</span></div>
+                            <div class="col-span-2 pt-2 border-t border-themeBorder"><span class="text-[10px] font-bold uppercase text-themeMuted block">Address</span><span class="font-semibold text-themeText">${stu.address || 'Patna, Bihar'}</span></div>
                         </div>
                     </div>
 
                     <div class="space-y-1.5">
                         <h4 class="text-[10px] font-extrabold uppercase tracking-wider ${theme.headingText}">Seat & Schedule</h4>
-                        <div class="p-3 sm:p-4 rounded-2xl border ${theme.cardBg} space-y-2">
+                        <div class="p-3.5 sm:p-4 rounded-2xl border ${theme.cardBg} space-y-2.5">
                             <div class="flex justify-between items-center gap-2"><span class="text-themeMuted font-medium">Shift & Time:</span><span class="font-bold text-themeBlue text-right">${shiftFullLabel}</span></div>
                             <div class="flex justify-between items-center"><span class="text-themeMuted font-medium">Joining Date:</span><span class="font-bold text-themeText">${stu.joinDate || 'N/A'}</span></div>
-                            <div class="p-2 rounded-xl bg-red-50 border border-red-300 flex justify-between items-center">
-                                <span class="font-bold text-red-600"><i class="fa-regular fa-calendar-xmark mr-1"></i> Valid Till:</span>
-                                <span class="font-heading font-extrabold text-sm text-red-600">${stu.validTill || 'N/A'}</span>
+                            <div class="p-2.5 rounded-xl bg-red-50 border border-red-300 flex flex-wrap justify-between items-center gap-1">
+                                <span class="font-bold text-red-600"><i class="fa-regular fa-calendar-xmark mr-1"></i> Valid Till: ${stu.validTill || 'N/A'}</span>
+                                <span class="text-[11px] font-extrabold ${grace.shouldBlink ? 'text-red-600 overdue-blink' : 'text-emerald-700'}">${grace.subText}</span>
                             </div>
                         </div>
                     </div>
 
                     <div class="space-y-1.5">
                         <h4 class="text-[10px] font-extrabold uppercase tracking-wider ${theme.headingText}">Fee Summary</h4>
-                        <div class="grid grid-cols-3 gap-2 text-center">
+                        <div class="grid grid-cols-3 gap-2.5 text-center">
                             <div class="p-2.5 rounded-xl border ${theme.cardBg}"><span class="text-[9px] font-bold uppercase text-themeMuted block">Total</span><span class="font-heading text-sm sm:text-base font-extrabold text-themeText">₹${stu.totalFee ?? 500}</span></div>
                             <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200"><span class="text-[9px] font-bold uppercase text-emerald-700 block">Paid</span><span class="font-heading text-sm sm:text-base font-extrabold text-emerald-700">₹${stu.paidFee ?? 0}</span></div>
                             <div class="p-2.5 rounded-xl bg-red-50 border border-red-200"><span class="text-[9px] font-bold uppercase text-red-600 block">Dues</span><span class="font-heading text-sm sm:text-base font-extrabold text-red-600">₹${stu.dueAmount ?? 0}</span></div>
@@ -656,17 +711,17 @@ Thank you!`
 
                 const hasPendingDues = (stu.feeStatus === 'dues' || stu.feeStatus === 'overdue' || (Number(stu.dueAmount) > 0));
                 const payDuesBtnHtml = hasPendingDues ? `
-                    <button type="button" onclick="openStudentDetailModal('${stu.docId}', 'paydues')" class="px-3 py-2 rounded-xl bg-orange-500 hover:bg-orange-600 text-themeWhite text-xs font-bold transition flex items-center gap-1 cursor-pointer shadow-xs">
+                    <button type="button" onclick="openStudentDetailModal('${stu.docId}', 'paydues')" class="px-3 py-2 rounded-xl bg-orange-500 hover:bg-orange-600 text-themeWhite text-xs font-bold transition flex items-center gap-1 cursor-pointer shadow-sm">
                         <i class="fa-solid fa-indian-rupee-sign"></i> Pay (₹${stu.dueAmount})
                     </button>
                 ` : '';
 
                 footer.innerHTML = `
-                    <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                    <div class="flex flex-wrap items-center gap-2">
                         <button type="button" onclick="openStudentDetailModal('${stu.docId}', 'edit')" class="px-3 py-2 rounded-xl bg-themeBlue hover:bg-themeBlueHover text-themeWhite text-xs font-bold transition flex items-center gap-1 cursor-pointer"><i class="fa-solid fa-pen-to-square"></i> Edit</button>
                         ${payDuesBtnHtml}
                         <button type="button" onclick="openStudentDetailModal('${stu.docId}', 'renew')" class="px-3 py-2 rounded-xl bg-themeAccent hover:bg-themeAccentHover text-themeWhite text-xs font-bold transition flex items-center gap-1 cursor-pointer"><i class="fa-solid fa-rotate"></i> Renew</button>
-                        <a href="[https://wa.me/91$](https://wa.me/91$){stu.phone}?text=${waText}" target="_blank" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-themeWhite text-xs font-bold transition flex items-center gap-1"><i class="fa-brands fa-whatsapp"></i></a>
+                        <a href="https://wa.me/91${stu.phone}?text=${waText}" target="_blank" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-themeWhite text-xs font-bold transition flex items-center gap-1"><i class="fa-brands fa-whatsapp"></i></a>
                     </div>
                     <button type="button" onclick="removeStudentRecord('${stu.docId}')" title="Remove Student" class="px-3 py-2 rounded-xl bg-white border border-red-200 text-red-600 hover:bg-red-600 hover:text-themeWhite text-xs font-bold transition cursor-pointer"><i class="fa-solid fa-trash-can"></i></button>
                 `;
@@ -690,9 +745,9 @@ Thank you!`
                             </div>
                             <div class="grid grid-cols-2 gap-2.5">
                                 <div><label class="block text-[10px] font-bold uppercase text-themeText mb-1">Previous Dues (₹)</label><input type="number" id="duesTotalInput" readonly value="${pendingAmount}" class="w-full px-3 py-2 rounded-xl border border-themeBorder bg-themeSubtle text-xs font-extrabold text-themeText"></div>
-                                <div><label class="block text-[10px] font-bold uppercase text-themeText mb-1">Paying Now (₹) *</label><input type="number" id="duesPayingInput" required min="1" max="${pendingAmount}" value="${pendingAmount}" oninput="recalcPayDuesOnly()" class="w-full px-3 py-2 rounded-xl border border-themeBorder bg-themeSubtle/40 focus:bg-themeWhite text-xs font-bold text-emerald-700"></div>
+                                <div><label class="block text-[10px] font-bold uppercase text-themeText mb-1">Paying Now (₹) *</label><input type="number" id="duesPayingInput" required min="1" max="${pendingAmount}" value="${pendingAmount}" oninput="recalcPayDuesOnly()" class="w-full px-3 py-2 rounded-xl border border-themeBorder bg-white text-xs font-bold text-emerald-700"></div>
                                 <div><label class="block text-[10px] font-bold uppercase text-themeText mb-1">Remaining (₹)</label><input type="number" id="duesRemainingInput" readonly value="0" class="w-full px-3 py-2 rounded-xl border border-themeBorder bg-themeSubtle text-xs font-extrabold text-orange-600"></div>
-                                <div><label class="block text-[10px] font-bold uppercase text-themeText mb-1">Mode</label><select id="duesPayMode" class="w-full px-2.5 py-2 rounded-xl border border-themeBorder bg-themeSubtle/40 text-xs font-semibold"><option value="Cash">Cash</option><option value="UPI / QR">UPI / QR</option><option value="Bank Transfer">Bank</option></select></div>
+                                <div><label class="block text-[10px] font-bold uppercase text-themeText mb-1">Mode</label><select id="duesPayMode" class="w-full px-2.5 py-2 rounded-xl border border-themeBorder bg-white text-xs font-semibold"><option value="Cash">Cash</option><option value="UPI / QR">UPI / QR</option><option value="Bank Transfer">Bank</option></select></div>
                             </div>
                         </div>
                     </form>
@@ -710,22 +765,22 @@ Thank you!`
                             <button type="button" onclick="openStudentDetailModal('${stu.docId}', 'profile')" class="text-xs font-bold text-themeMuted hover:text-themeText cursor-pointer">Cancel</button>
                         </div>
                         <div class="grid grid-cols-2 gap-2.5 p-3.5 rounded-2xl border ${theme.cardBg}">
-                            <div class="col-span-2"><label class="block text-[10px] font-bold uppercase text-themeMuted mb-1">Postimages Direct Link (DP)</label><input type="text" id="editPhotoUrl" value="${stu.photoUrl || ''}" placeholder="[https://i.postimg.cc/](https://i.postimg.cc/)..." class="w-full px-3 py-2 rounded-xl border border-themeBorder text-xs font-medium"></div>
-                            <div class="col-span-2 sm:col-span-1"><label class="block text-[10px] font-bold uppercase text-themeMuted mb-1">Student Name *</label><input type="text" id="editName" required value="${stu.name}" class="w-full px-3 py-2 rounded-xl border border-themeBorder text-xs font-bold"></div>
-                            <div class="col-span-2 sm:col-span-1"><label class="block text-[10px] font-bold uppercase text-themeMuted mb-1">Mobile *</label><input type="tel" id="editPhone" required pattern="[0-9]{10}" maxlength="10" value="${stu.phone}" class="w-full px-3 py-2 rounded-xl border border-themeBorder text-xs font-bold"></div>
-                            <div><label class="block text-[10px] font-bold uppercase text-themeMuted mb-1">Father's Name</label><input type="text" id="editFather" value="${stu.father || ''}" class="w-full px-3 py-2 rounded-xl border border-themeBorder text-xs font-semibold"></div>
-                            <div><label class="block text-[10px] font-bold uppercase text-themeMuted mb-1">Exam Goal</label><input type="text" id="editExam" value="${stu.exam || ''}" class="w-full px-3 py-2 rounded-xl border border-themeBorder text-xs font-semibold"></div>
-                            <div><label class="block text-[10px] font-bold uppercase text-themeMuted mb-1">ID Proof</label><input type="text" id="editIdProof" value="${stu.idProof || ''}" class="w-full px-3 py-2 rounded-xl border border-themeBorder text-xs font-semibold"></div>
-                            <div><label class="block text-[10px] font-bold uppercase text-themeMuted mb-1">Seat (1–181 or OPEN) *</label><input type="text" id="editSeat" required value="${stu.seat}" placeholder="1-181 or OPEN" class="w-full px-3 py-2 rounded-xl border border-themeBorder text-xs font-extrabold text-themeBlue uppercase"></div>
-                            <div><label class="block text-[10px] font-bold uppercase text-themeMuted mb-1">Shift Label</label><input type="text" id="editShiftName" value="${getStudentShiftName(stu)}" class="w-full px-3 py-2 rounded-xl border border-themeBorder text-xs font-extrabold text-themeBlue uppercase"></div>
-                            <div><label class="block text-[10px] font-bold uppercase text-red-600 mb-1">Valid Till *</label><input type="date" id="editValidTill" required value="${stu.validTill || ''}" class="w-full px-2.5 py-2 rounded-xl border border-red-300 text-xs font-extrabold text-red-600"></div>
-                            <div class="col-span-2"><label class="block text-[10px] font-bold uppercase text-themeAccent mb-1">Study Time (e.g. 09:00 AM - 02:00 PM) *</label><input type="text" id="editTimeRange" required value="${getStudentTimeLabel(stu).replace('–', '-')}" class="w-full px-3 py-2 rounded-xl border border-themeAccent/40 text-xs font-bold text-themeBlue"></div>
-                            <div class="col-span-2"><label class="block text-[10px] font-bold uppercase text-themeMuted mb-1">Address</label><input type="text" id="editAddress" value="${stu.address || ''}" class="w-full px-3 py-2 rounded-xl border border-themeBorder text-xs font-semibold"></div>
+                            <div class="col-span-2"><label class="block text-[10px] font-bold uppercase text-themeMuted mb-1">Postimages Direct Link (DP)</label><input type="text" id="editPhotoUrl" value="${stu.photoUrl || ''}" placeholder="https://i.postimg.cc/..." class="w-full px-3 py-2 rounded-xl border border-themeBorder bg-white text-xs font-medium"></div>
+                            <div class="col-span-2 sm:col-span-1"><label class="block text-[10px] font-bold uppercase text-themeMuted mb-1">Student Name *</label><input type="text" id="editName" required value="${stu.name}" class="w-full px-3 py-2 rounded-xl border border-themeBorder bg-white text-xs font-bold"></div>
+                            <div class="col-span-2 sm:col-span-1"><label class="block text-[10px] font-bold uppercase text-themeMuted mb-1">Mobile *</label><input type="tel" id="editPhone" required pattern="[0-9]{10}" maxlength="10" value="${stu.phone}" class="w-full px-3 py-2 rounded-xl border border-themeBorder bg-white text-xs font-bold"></div>
+                            <div><label class="block text-[10px] font-bold uppercase text-themeMuted mb-1">Father's Name</label><input type="text" id="editFather" value="${stu.father || ''}" class="w-full px-3 py-2 rounded-xl border border-themeBorder bg-white text-xs font-semibold"></div>
+                            <div><label class="block text-[10px] font-bold uppercase text-themeMuted mb-1">Exam Goal</label><input type="text" id="editExam" value="${stu.exam || ''}" class="w-full px-3 py-2 rounded-xl border border-themeBorder bg-white text-xs font-semibold"></div>
+                            <div><label class="block text-[10px] font-bold uppercase text-themeMuted mb-1">ID Proof</label><input type="text" id="editIdProof" value="${stu.idProof || ''}" class="w-full px-3 py-2 rounded-xl border border-themeBorder bg-white text-xs font-semibold"></div>
+                            <div><label class="block text-[10px] font-bold uppercase text-themeMuted mb-1">Seat (1–181 or OPEN) *</label><input type="text" id="editSeat" required value="${stu.seat}" placeholder="1-181 or OPEN" class="w-full px-3 py-2 rounded-xl border border-themeBorder bg-white text-xs font-extrabold text-themeBlue uppercase"></div>
+                            <div><label class="block text-[10px] font-bold uppercase text-themeMuted mb-1">Shift Label</label><input type="text" id="editShiftName" value="${getStudentShiftName(stu)}" class="w-full px-3 py-2 rounded-xl border border-themeBorder bg-white text-xs font-extrabold text-themeBlue uppercase"></div>
+                            <div><label class="block text-[10px] font-bold uppercase text-red-600 mb-1">Valid Till *</label><input type="date" id="editValidTill" required value="${stu.validTill || ''}" class="w-full px-2.5 py-2 rounded-xl border border-red-300 bg-white text-xs font-extrabold text-red-600"></div>
+                            <div class="col-span-2"><label class="block text-[10px] font-bold uppercase text-themeAccent mb-1">Study Time (e.g. 09:00 AM - 02:00 PM) *</label><input type="text" id="editTimeRange" required value="${getStudentTimeLabel(stu).replace('–', '-')}" class="w-full px-3 py-2 rounded-xl border border-themeAccent bg-white text-xs font-bold text-themeBlue"></div>
+                            <div class="col-span-2"><label class="block text-[10px] font-bold uppercase text-themeMuted mb-1">Address</label><input type="text" id="editAddress" value="${stu.address || ''}" class="w-full px-3 py-2 rounded-xl border border-themeBorder bg-white text-xs font-semibold"></div>
                             <div class="col-span-2 pt-2 border-t border-themeBorder space-y-2">
-                                <label class="flex items-center justify-between cursor-pointer"><span class="text-[10px] font-extrabold uppercase text-themeBlue"><i class="fa-solid fa-vault mr-1 text-themeAccent"></i> Personal Locker (Refundable)</span><input type="checkbox" id="editHasLocker" ${stu.hasLocker ? 'checked' : ''} onchange="toggleEditLockerFields()" class="w-4 h-4 accent-blue-600"></label>
+                                <label class="flex items-center justify-between cursor-pointer"><span class="text-[10px] font-extrabold uppercase text-themeBlue"><i class="fa-solid fa-vault mr-1 text-themeAccent"></i> Personal Locker (Refundable)</span><input type="checkbox" id="editHasLocker" ${stu.hasLocker ? 'checked' : ''} onchange="toggleEditLockerFields()" class="w-4 h-4 accent-orange-600"></label>
                                 <div id="editLockerFields" class="grid grid-cols-2 gap-2 ${stu.hasLocker ? '' : 'hidden'}">
-                                    <div><label class="block text-[9px] font-bold uppercase text-themeMuted mb-0.5">Locker No</label><input type="text" id="editLockerNo" value="${stu.lockerNo || ''}" class="w-full px-2.5 py-1.5 rounded-lg border border-themeBorder text-xs font-bold uppercase"></div>
-                                    <div><label class="block text-[9px] font-bold uppercase text-themeMuted mb-0.5">Deposit (₹)</label><input type="number" id="editLockerDeposit" value="${stu.lockerDeposit || 200}" min="0" class="w-full px-2.5 py-1.5 rounded-lg border border-themeBorder text-xs font-bold text-emerald-700"></div>
+                                    <div><label class="block text-[9px] font-bold uppercase text-themeMuted mb-0.5">Locker No</label><input type="text" id="editLockerNo" value="${stu.lockerNo || ''}" class="w-full px-2.5 py-1.5 rounded-lg border border-themeBorder bg-white text-xs font-bold uppercase"></div>
+                                    <div><label class="block text-[9px] font-bold uppercase text-themeMuted mb-0.5">Deposit (₹)</label><input type="number" id="editLockerDeposit" value="${stu.lockerDeposit || 200}" min="0" class="w-full px-2.5 py-1.5 rounded-lg border border-themeBorder bg-white text-xs font-bold text-emerald-700"></div>
                                 </div>
                             </div>
                         </div>
@@ -750,8 +805,8 @@ Thank you!`
                         <div class="p-3.5 rounded-2xl border ${theme.cardBg} space-y-2.5">
                             <label class="block text-[10px] font-extrabold uppercase text-themeBlue">1. Extend Duration</label>
                             <div class="grid grid-cols-12 gap-2">
-                                <input type="number" id="renewQty" min="1" max="365" value="1" oninput="updateRenewPreview('${stu.validTill}', ${baseMonthlyFee}, ${previousDues})" class="col-span-5 px-3 py-2 rounded-xl border border-themeBorder text-xs font-extrabold text-center text-themeBlue">
-                                <select id="renewUnit" onchange="updateRenewPreview('${stu.validTill}', ${baseMonthlyFee}, ${previousDues})" class="col-span-7 px-3 py-2 rounded-xl border border-themeBorder text-xs font-bold"><option value="days">Days</option><option value="months" selected>Months</option><option value="years">Year(s)</option></select>
+                                <input type="number" id="renewQty" min="1" max="365" value="1" oninput="updateRenewPreview('${stu.validTill}', ${baseMonthlyFee}, ${previousDues})" class="col-span-5 px-3 py-2 rounded-xl border border-themeBorder bg-white text-xs font-extrabold text-center text-themeBlue">
+                                <select id="renewUnit" onchange="updateRenewPreview('${stu.validTill}', ${baseMonthlyFee}, ${previousDues})" class="col-span-7 px-3 py-2 rounded-xl border border-themeBorder bg-white text-xs font-bold"><option value="days">Days</option><option value="months" selected>Months</option><option value="years">Year(s)</option></select>
                             </div>
                             <div class="p-2 rounded-xl bg-red-50 border border-red-200 flex justify-between items-center text-xs"><span class="font-bold text-red-600">New Valid Till:</span><span id="renewNewDateText" class="font-heading font-extrabold text-red-600">--</span></div>
                         </div>
@@ -761,10 +816,10 @@ Thank you!`
                                 <span id="renewFeeStatusBadge" class="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-extrabold uppercase">Paid</span>
                             </div>
                             <div class="grid grid-cols-2 gap-2.5">
-                                <div><label class="block text-[10px] font-bold uppercase text-themeText mb-1">Total Fee (₹) *</label><input type="number" id="renewTotalPayable" required min="0" value="${initialTotal}" oninput="recalcRenewDues()" class="w-full px-3 py-2 rounded-xl border border-themeBorder bg-themeSubtle/40 text-xs font-bold"></div>
-                                <div><label class="block text-[10px] font-bold uppercase text-themeText mb-1">Amount Paid (₹) *</label><input type="number" id="renewPayingNow" required min="0" value="${initialTotal}" oninput="recalcRenewDues()" class="w-full px-3 py-2 rounded-xl border border-themeBorder bg-themeSubtle/40 text-xs font-bold text-emerald-700"></div>
+                                <div><label class="block text-[10px] font-bold uppercase text-themeText mb-1">Total Fee (₹) *</label><input type="number" id="renewTotalPayable" required min="0" value="${initialTotal}" oninput="recalcRenewDues()" class="w-full px-3 py-2 rounded-xl border border-themeBorder bg-white text-xs font-bold"></div>
+                                <div><label class="block text-[10px] font-bold uppercase text-themeText mb-1">Amount Paid (₹) *</label><input type="number" id="renewPayingNow" required min="0" value="${initialTotal}" oninput="recalcRenewDues()" class="w-full px-3 py-2 rounded-xl border border-themeBorder bg-white text-xs font-bold text-emerald-700"></div>
                                 <div><label class="block text-[10px] font-bold uppercase text-themeText mb-1">Pending Dues (₹)</label><input type="number" id="renewBalanceDuesInput" readonly value="0" class="w-full px-3 py-2 rounded-xl border border-themeBorder bg-themeSubtle text-xs font-extrabold text-orange-600"></div>
-                                <div><label class="block text-[10px] font-bold uppercase text-themeText mb-1">Mode</label><select id="renewPayMode" class="w-full px-2.5 py-2 rounded-xl border border-themeBorder bg-themeSubtle/40 text-xs font-semibold"><option value="Cash">Cash</option><option value="UPI / QR">UPI / QR</option><option value="Bank Transfer">Bank</option></select></div>
+                                <div><label class="block text-[10px] font-bold uppercase text-themeText mb-1">Mode</label><select id="renewPayMode" class="w-full px-2.5 py-2 rounded-xl border border-themeBorder bg-white text-xs font-semibold"><option value="Cash">Cash</option><option value="UPI / QR">UPI / QR</option><option value="Bank Transfer">Bank</option></select></div>
                             </div>
                         </div>
                     </form>
@@ -957,5 +1012,4 @@ Thank you!`
     </script>
 
 </body>
-
 </html>
